@@ -133,7 +133,6 @@ table.t td{padding:8px;border-bottom:1px solid #EDF0F4;vertical-align:middle}
 .drop{border:2px dashed #8A96A3;border-radius:14px;padding:18px;text-align:center;background:#FAFBFC}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid #C3CBD5;border-top-color:#1466C8;border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
-.frow{border-left:5px solid #8A96A3}.frow.amber{border-left-color:#E09B00;background:#FFFAEE}.frow.red{border-left-color:#B3261E;background:#FFF4F3}
 .folder{background:#fff;border:1px solid #D9DFE7;border-radius:12px;overflow:hidden}
 .folder .fh2{background:#ECEFF3;padding:8px 12px;font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center}
 .folder .fi{padding:7px 12px;border-top:1px solid #EDF0F4;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-word}
@@ -149,9 +148,6 @@ table.t td{padding:8px;border-bottom:1px solid #EDF0F4;vertical-align:middle}
 .pkg{border:1px solid #8A96A3;border-radius:6px;background:#fff;padding:18px 20px;box-shadow:0 3px 10px rgba(0,0,0,.08);max-width:560px}
 .pkg .big{font-size:21px;font-weight:800;letter-spacing:.01em}
 .pkg .ft{border-top:1px solid #D9DFE7;margin-top:12px;padding-top:6px;font-size:11.5px;color:#5B6877;display:flex;justify-content:space-between}
-.mock{border:2px solid #8A96A3;border-radius:8px;background:#F4F4F1;padding:12px;font-size:13.5px}
-.mock .mk{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;align-items:center}
-.mock .bx{background:#fff;border:1px solid #9AA3AD;padding:5px 8px;border-radius:3px}
 ol.steps{margin:6px 0 0;padding-left:20px}ol.steps li{margin-bottom:5px}
 a{color:#1466C8}
 @media (max-width:1100px){.logo em{display:none}.modes button{padding:0 10px;font-size:13px}}
@@ -189,7 +185,7 @@ var toMin = function (s) { var r = /^(\d+):(\d+) (AM|PM)$/.exec(s || ''); if (!r
 var now = function () { var d = new Date(); return fmt(d.getHours() * 60 + d.getMinutes()); };
 
 var DAY = 'Thu, Dec 17, 2026', DOS = '12/17/2026';
-var STAFF = { tech: 'Tess Rivers, RT', tech2: 'Cal Stone, CNMT', nurse: 'Kit Meadows, RN', desk: 'Jo Field', docs: 'Robin Lake', sup: 'Dr. Ellis Northgate', bill: 'Billie Hill' };
+var STAFF = { tech: 'Tess Rivers, RT', tech2: 'Cal Stone, CNMT', nurse: 'Kit Meadows, RN', desk: 'Jo Field', sup: 'Dr. Ellis Northgate' };
 var INT_SITE = 'Supervising provider, on site', INT_REMOTE = 'Reading physician, in the report';
 var ORD = ['Dr. Owen Eastman', 'Dr. Priya Westfield'];
 var PAYERS = ['Medicare', 'BCBS of Alabama', 'UnitedHealthcare', 'Humana', 'VIVA Health', 'Self-pay'];
@@ -237,7 +233,7 @@ function sigSvg(s, w, h) {
 }
 
 function mkP(o) {
-  var p = { vals: {}, qsrc: {}, late: {}, stage: 'sched', si: { state: 'none', pos: 1, consent: null, consentQ: false, abn: null, confirm: null }, sig: {}, pkg: null, rep: null, abn: false, auth: '', h: 68, w: 180, hr: 68, sys: 128, dia: 76 };
+  var p = { vals: {}, qsrc: {}, late: {}, stage: 'sched', si: { state: 'none', pos: 1, consent: null, consentQ: false, abn: null, confirm: null }, sig: {}, abn: false, auth: '', h: 68, w: 180, hr: 68, sys: 128, dia: 76 };
   Object.keys(o).forEach(function (k) { p[k] = o[k]; });
   if (p.pre) {
     p.stage = 'done';
@@ -250,11 +246,11 @@ function mkP(o) {
 }
 function fresh() {
   var P = [
-    mkP({ id: 'p1', time: 420, last: 'Blank', first: 'Zed', sex: 'M', dob: '12/12/1960', acct: '900100', test: 'CAC', payer: 'Self-pay', ord: ORD[1], dx: 'Z13.6', pre: true, pkg: { state: 'filed', since: '8:02 AM', by: STAFF.docs, at: '9:10 AM' }, rep: { by: STAFF.bill, at: '8:40 AM' } }),
-    mkP({ id: 'p2', time: 450, last: 'Sample', first: 'Otto', sex: 'M', dob: '01/01/1950', acct: '900101', test: 'PET', payer: 'Medicare', ord: ORD[1], dx: 'I25.10', pre: true, h: 70, w: 212, hr: 66, pkg: { state: 'filed', since: '8:34 AM', by: STAFF.docs, at: '9:12 AM' }, rep: { by: STAFF.bill, at: '10:05 AM' } }),
-    mkP({ id: 'p3', time: 495, last: 'Demo', first: 'Ima', sex: 'F', dob: '02/02/1948', acct: '900102', test: 'SPECT', payer: 'BCBS of Alabama', auth: 'BA-0000102', ord: ORD[0], dx: 'R06.02', pre: true, h: 63, w: 158, hr: 72, pkg: { state: 'tofile', since: '10:40 AM' } }),
-    mkP({ id: 'p4', time: 540, last: 'Test', first: 'Pam', sex: 'F', dob: '03/03/1952', acct: '900103', test: 'CAC', payer: 'Medicare', abn: true, ord: ORD[1], dx: 'Z13.6', pre: true, pkg: { state: 'filed', since: '10:01 AM', by: STAFF.docs, at: '10:44 AM' }, rep: { by: STAFF.bill, at: '10:30 AM' } }),
-    mkP({ id: 'p5', time: 560, last: 'Tryout', first: 'Bea', sex: 'F', dob: '09/09/1959', acct: '900109', test: 'CCTA', payer: 'Humana', auth: 'HU-0000109', ord: ORD[0], dx: 'R07.9', pre: true, vals: { outcome: 'Stopped early', reason: 'IV infiltrated before contrast. No contrast given.', cv: 0, 'Nitroglycerin 0.4 mg SL': 'Not given', 'Reason not given': 'Other' }, pkg: { state: 'filed', since: '10:22 AM', by: STAFF.docs, at: '10:46 AM' }, rep: { by: STAFF.bill, at: '10:50 AM' } }),
+    mkP({ id: 'p1', time: 420, last: 'Blank', first: 'Zed', sex: 'M', dob: '12/12/1960', acct: '900100', test: 'CAC', payer: 'Self-pay', ord: ORD[1], dx: 'Z13.6', pre: true }),
+    mkP({ id: 'p2', time: 450, last: 'Sample', first: 'Otto', sex: 'M', dob: '01/01/1950', acct: '900101', test: 'PET', payer: 'Medicare', ord: ORD[1], dx: 'I25.10', pre: true, h: 70, w: 212, hr: 66 }),
+    mkP({ id: 'p3', time: 495, last: 'Demo', first: 'Ima', sex: 'F', dob: '02/02/1948', acct: '900102', test: 'SPECT', payer: 'BCBS of Alabama', auth: 'BA-0000102', ord: ORD[0], dx: 'R06.02', pre: true, h: 63, w: 158, hr: 72 }),
+    mkP({ id: 'p4', time: 540, last: 'Test', first: 'Pam', sex: 'F', dob: '03/03/1952', acct: '900103', test: 'CAC', payer: 'Medicare', abn: true, ord: ORD[1], dx: 'Z13.6', pre: true }),
+    mkP({ id: 'p5', time: 560, last: 'Tryout', first: 'Bea', sex: 'F', dob: '09/09/1959', acct: '900109', test: 'CCTA', payer: 'Humana', auth: 'HU-0000109', ord: ORD[0], dx: 'R07.9', pre: true, vals: { outcome: 'Stopped early', reason: 'IV infiltrated before contrast. No contrast given.', cv: 0, 'Nitroglycerin 0.4 mg SL': 'Not given', 'Reason not given': 'Other' } }),
     mkP({ id: 'p6', time: 585, last: 'Example', first: 'Ray', sex: 'M', dob: '04/04/1961', acct: '900104', test: 'CCTA', payer: 'BCBS of Alabama', auth: 'BA-0000104', ord: ORD[0], dx: 'R07.89', stage: 'in', h: 71, w: 198, hr: 64 }),
     mkP({ id: 'p7', time: 630, last: 'Mockley', first: 'Eve', sex: 'F', dob: '05/05/1947', acct: '900105', test: 'SPECT', payer: 'Medicare', ord: ORD[1], dx: 'R07.9', stage: 'in', h: 62, w: 149, hr: 70 }),
     mkP({ id: 'p8', time: 675, last: 'Placeholder', first: 'Dot', sex: 'F', dob: '06/06/1955', acct: '900106', test: 'CAC', payer: 'Medicare', abn: true, ord: ORD[1], dx: 'Z13.6', stage: 'in', h: 64, w: 162 }),
@@ -270,11 +266,6 @@ function fresh() {
   dot.si.state = 'prog'; dot.si.pos = 3;
   return {
     mode: 'tech', P: P, n: 20,
-    old: [
-      { id: 'o1', last: 'Pretend', first: 'Joy', dob: '10/10/1949', acct: '900088', test: 'SPECT', dos: '12/16/2026', age: 'amber', since: 'Waiting since yesterday, 2:14 PM' },
-      { id: 'o2', last: 'Notreal', first: 'Sue', dob: '11/11/1956', acct: '900071', test: 'CCTA', dos: '12/15/2026', age: 'red', since: 'Waiting 2 working days' },
-      { id: 'o3', last: 'Faux', first: 'Ned', dob: '01/02/1953', acct: '900066', test: 'PET', dos: '12/15/2026', age: 'back', since: 'Sent back by billing today, 9:02 AM: not found in the chart' }
-    ],
     si: { scr: 'pin', pid: null, pt: null },
     pin: { buf: '', ctx: 'staff' },
     tech: { scr: 'list', pid: null, step: 0, filter: 'All' },
@@ -345,16 +336,7 @@ function flags(p) {
 }
 function name(p) { return p.last + ', ' + p.first; }
 function byId(id) { for (var i = 0; i < S.P.length; i++) if (S.P[i].id === id) return S.P[i]; return null; }
-function fileName(p, dos) { return (p.last + ', ' + p.first).toUpperCase() + ' - DOB ' + p.dob.replace(/\//g, '-') + ' - ACCT ' + (p.acct || 'NONE') + ' - ' + TESTS[p.test].name + ' - ' + (dos || DOS).replace(/\//g, '-') + '.pdf'; }
-function docName(p, dos) { return (dos || DOS) + ' ' + TESTS[p.test].name + ' tech record and consent'; }
-function billStatus(p) {
-  if (p.stage !== 'done') return null;
-  if (p.vals.outcome === 'Stopped early') return ['Problem', 'red', 'Stopped early. Billing decides.'];
-  var filed = !!p.pkg && p.pkg.state === 'filed';
-  if (!p.rep) return ['Waiting on report', 'amber', 'Billing has not yet seen the signed report in the eCW chart.' + (filed ? '' : ' The package also waits to be filed.')];
-  if (!filed) return ['Waiting on filing', 'amber', 'Billing saw the signed report in the chart. The package still waits to be filed in eCW.'];
-  return ['Ready to bill', 'green', 'Tech signed, package filed, signed report seen in the chart by billing.'];
-}
+function fileName(p, dos) { return (p.last + ', ' + p.first).toUpperCase() + ' - DOB ' + p.dob.replace(/\//g, '-') + ' - ACCT ' + (p.acct || 'NONE') + ' - ' + TESTS[p.test].name + ' - ' + (dos || DOS).replace(/\//g, '-') + ' - file in ' + TESTS[p.test].folder.replace(/\//g, '-') + '.pdf'; }
 
 /* ---------- the visit: fields per step ---------- */
 function val(p, f) {
@@ -664,7 +646,7 @@ function viewSign(p, st) {
     if (stopped && !g('reason')) blockers.push('Stopped early: add the one-line reason in step 4.');
   }
   if (p.stage === 'done') {
-    h += '<div class="okbox" style="margin-bottom:10px"><div class="b" style="font-size:17px">Signed off.' + (p.pkg.state === 'filed' ? '' : ' The PDF is on the To file list.') + '</div></div>';
+    h += '<div class="okbox" style="margin-bottom:10px"><div class="b" style="font-size:17px">Signed off. The PDF is in the Imaging - To file folder.</div></div>';
   }
   h += '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start"><div style="flex:1;min-width:320px"><div class="card pad16"><div class="b">Charge lines</div><div class="small muted" style="margin-bottom:6px">Built from what was recorded, by a fixed table. Nobody fills in a superbill.</div><table class="t"><tr><th>Code</th><th>Description</th><th>Mod</th><th>Units</th></tr>' +
     (L.length ? L.map(function (l) { return '<tr><td class="code">' + l.code + '</td><td>' + esc(l.desc) + '</td><td class="code">' + l.mod + '</td><td>' + l.units + '</td></tr>'; }).join('') : '<tr><td colspan="4" class="muted">No charge lines: stopped before contrast.</td></tr>') + '</table>' +
@@ -678,7 +660,7 @@ function viewSign(p, st) {
   h += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="flex:1"><div class="b">Technologist</div><div class="small muted">' + (p.sig.tech ? 'Signed by ' + esc(p.sig.tech.by) + ' at ' + p.sig.tech.at : 'One tap under your own login.') + '</div></div>' + (p.sig.tech ? '<span class="chip green">Signed</span>' : btn('Sign as ' + STAFF.tech, 'signTech', null, 'pri', !can)) + '</div>';
   if (!cac) h += '<div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="b">Supervising provider</div><div class="small muted">' + (p.sig.sup ? 'Signed by ' + esc(p.sig.sup.by) + ' at ' + p.sig.sup.at : 'One signature per study with stress or contrast.') + '</div></div>' + (p.sig.sup ? sigSvg(p.sig.sup.s, 120, 36) + '<span class="chip green">Signed</span>' : btn(STAFF.sup + ' signs', 'padOpen', { ctx: 'sup' }, 'pri', !p.sig.tech || p.stage === 'done')) + '</div>';
   h += '</div></div>';
-  h += '<div style="flex:1;min-width:320px"><div class="small muted b" style="margin-bottom:6px">PAGE 1 OF THE PACKAGE' + (p.stage === 'done' ? '' : ' (PREVIEW, NOT CREATED YET)') + '</div>' + pkgPage(p, st) + '<div class="small muted" style="margin-top:8px">File name: <span class="code">' + esc(fileName(p)) + '</span></div></div></div>';
+  h += '<div style="flex:1;min-width:320px"><div class="small muted b" style="margin-bottom:6px">PAGE 1 OF THE PACKAGE' + (p.stage === 'done' ? '' : ' (PREVIEW, NOT CREATED YET)') + '</div>' + pkgPage(p, st) + (p.stage === 'done' ? '<div class="folder" style="margin-top:10px"><div class="fh2"><span class="ficon"></span>Imaging - To file</div><div class="fi">' + esc(fileName(p)) + '</div></div><div class="small muted" style="margin-top:6px">Documents duty files it in eCW from this folder with Add Local, then drags it to Filed.</div>' : '<div class="small muted" style="margin-top:8px">File name: <span class="code">' + esc(fileName(p)) + '</span></div>') + '</div></div>';
   return h;
 }
 function pkgPage(p, st) {
@@ -762,9 +744,9 @@ function viewSignin() {
 
 /* desk PC */
 function viewDesk() {
-  var t = S.desk.tab, n = toFile().length;
-  var h = '<div class="desk"><div class="tabs">' + [['list', 'Day list builder'], ['checkin', 'Front desk check-in'], ['file', 'To file (Documents duty)' + (n ? ' . ' + n : '')]].map(function (x) { return '<button data-act="dtab" data-v="' + x[0] + '" class="' + (t === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '<div class="sp"></div><a class="small" href="../billing/" style="align-self:center;padding:0 6px">Billing has its own page: open the billing dashboard demo</a></div>';
-  return h + (t === 'list' ? deskList() : t === 'checkin' ? deskCheckin() : deskFile()) + '</div>';
+  var t = S.desk.tab;
+  var h = '<div class="desk"><div class="tabs">' + [['list', 'Day list builder'], ['checkin', 'Front desk check-in']].map(function (x) { return '<button data-act="dtab" data-v="' + x[0] + '" class="' + (t === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '<div class="sp"></div><a class="small" href="../billing/" style="align-self:center;padding:0 6px">Billing has its own page: open the billing dashboard demo</a></div>';
+  return h + (t === 'checkin' ? deskCheckin() : deskList()) + '</div>';
 }
 function deskList() {
   var sc = S.desk.sched, a = S.desk.add, h = '<div class="cols"><div class="col scroll" data-sc="dl1" style="flex:1.25"><h2>1. Bring in the schedule</h2><div class="small muted" style="margin:2px 0 8px">On a PC: save the imaging schedule from eCW as a PDF and drop it here, or paste its text. With only an iPad: take a photo of the eCW schedule on the PC screen, one photo per screenful. A person confirms every row.</div>';
@@ -800,36 +782,16 @@ function deskCheckin() {
     (ci.err ? '<div class="stop" style="margin-top:10px">' + esc(ci.err) + '</div>' : '') + '<div style="margin:12px 0;display:flex;gap:10px;align-items:center">' + btn(p.stage === 'sched' ? 'Check in' : 'Save changes', 'ciSave', null, 'pri big') + '<span class="small muted">' + (p.stage === 'sched' ? 'The patient then shows on the sign-in iPads and as Checked in on the tech iPads.' : 'Already checked in.') + '</span></div></div></div>';
   return h;
 }
-function toFile() {
-  var a = S.old.filter(function (o) { return !o.filed; }).map(function (o) { return { id: o.id, p: o, dos: o.dos, age: o.age, since: o.since }; });
-  S.P.forEach(function (p) { if (p.pkg && p.pkg.state === 'tofile') a.push({ id: p.id, p: p, dos: DOS, age: '', since: 'Waiting since ' + p.pkg.since }); });
-  return a;
-}
-function deskFile() {
-  var rows = toFile(), h = '<div class="cols"><div class="col scroll" data-sc="tf1" style="flex:1.7"><div class="pagehead" style="margin-bottom:6px"><div><h2>Packages to file in eCW</h2><div class="small muted">Signed in: ' + esc(STAFF.docs) + ', filing login. This login opens only this page.</div></div><div class="sp"></div>' + btn('Show the eCW step (mock)', 'mock', { id: rows.length ? rows[0].id : '' }, 'sm', !rows.length) + '</div>';
-  if (!rows.length) h += '<div class="okbox"><span class="b">Empty list, empty folder.</span> Every package is filed. Sign off a study on the Tech iPad to see a new one arrive.</div>';
-  rows.forEach(function (r) {
-    var p = r.p, cls = r.age === 'amber' ? 'amber' : (r.age === 'red' || r.age === 'back') ? 'red' : '';
-    h += '<div class="card pad16 frow ' + cls + '" style="margin-bottom:9px"><div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:1;min-width:0"><div><span class="b" style="font-size:16px">' + esc(name(p)) + '</span> <span class="muted">DOB ' + p.dob + '</span> ' + (r.age === 'back' ? '<span class="chip red">Sent back by billing</span>' : r.age === 'red' ? '<span class="chip red">2 working days</span>' : r.age === 'amber' ? '<span class="chip amber">Since yesterday</span>' : '<span class="chip">Today</span>') + '</div><div class="small" style="margin-top:2px">' + TESTS[p.test].name + ' . Date of service ' + r.dos + ' . ' + esc(r.since) + '</div><div class="small muted" style="margin-top:2px">eCW folder for this test: <span class="b">' + TESTS[p.test].folder + '</span></div><div style="margin-top:8px;display:flex;gap:7px;flex-wrap:wrap">' + btn('Copy account number ' + p.acct, 'copy', { v: p.acct, l: 'Account number' }, 'sm') + btn('Copy document name', 'copy', { v: docName(p, r.dos), l: 'Document name' }, 'sm') + btn('Download', 'dl', null, 'sm ghost') + btn('eCW step (mock)', 'mock', { id: r.id }, 'sm ghost') + '</div></div><div>' + btn('Filed in eCW', 'filed', { id: r.id }, 'good') + '</div></div></div>';
-  });
-  h += '<div class="small muted" style="margin:4px 0 12px">Normal the same day. Amber the next working morning. Red after two working days, and the study then shows as Problem on the billing dashboard. The tick is a person\'s word: the app cannot see into eCW.</div></div><div class="col scroll" data-sc="tf2"><div class="folder"><div class="fh2"><span class="ficon"></span>Imaging - To file <span class="muted" style="font-weight:500">(a picture of the folder on this PC)</span></div>' + (rows.length ? rows.map(function (r) { return '<div class="fi">' + esc(fileName(r.p, r.dos)) + '</div>'; }).join('') : '<div class="fi muted">This folder is empty.</div>') + '</div><div class="small muted" style="margin-top:8px">The page saves each waiting PDF into this folder and removes it at the tick. In this demo no file is written to your device.</div><div class="card pad16" style="margin-top:12px"><div class="b">The seven steps</div><ol class="steps small"><li>Open this page. The waiting PDFs are in the folder.</li><li>Copy the account number. In eCW, look the patient up and open Patient Docs.</li><li>Check the name and date of birth on the eCW banner against the row.</li><li>Click the eCW folder for this test, then Add Local, and pick the file.</li><li>Paste the document name, set the service date, Assigned To and Reviewed. Save.</li><li>Glance at page 1 in eCW: name and date of birth match.</li><li>Back here, tick Filed in eCW.</li></ol></div></div></div>';
-  return h;
-}
 
 /* modal */
 function viewModal() {
   var m = S.modal; if (!m) return '';
   var h = '<div id="modal"><div class="mbox">';
-  if (m.type === 'welcome') h += '<div class="mh">NovaScribe Imaging: demo for AHVM</div><div class="mb"><p style="margin-top:0">One app for the imaging day, with no connection to eCW. Every patient here is made up. Nothing you tap is saved or sent, and Reset demo puts everything back.</p><div class="b">Things to try</div><ol class="steps"><li><span class="b">Tech iPad:</span> open Example, Ray (CCTA). Read his flagged answers, then walk the five steps. Step 3 has a hard stop until an eGFR is entered. Sign off and see the package.</li><li><span class="b">Sign-in iPad:</span> enter any PIN, pick Mockley, Eve or Placeholder, Dot (she has an ABN), hand the iPad over and answer as the patient.</li><li><span class="b">Desk PC:</span> load the sample schedule (the same builder opens on the Tech iPad from Build today\'s list, with Take photo), check in Fakename, Gus, and file a package from the To file list.</li><li><span class="b">Billing:</span> has its own page, the <a href="../billing/">billing dashboard demo</a>. There a study moves from Waiting on report to Ready to bill when billing does the report check from the signed report in eCW.</li></ol><p class="small muted" style="margin-bottom:0">Best on an iPad held sideways. It also works with a mouse.</p></div><div class="mf">' + btn('Start', 'mclose', null, 'pri') + '</div>';
+  if (m.type === 'welcome') h += '<div class="mh">NovaScribe Imaging: demo for AHVM</div><div class="mb"><p style="margin-top:0">One app for the imaging day, with no connection to eCW. Every patient here is made up. Nothing you tap is saved or sent, and Reset demo puts everything back.</p><div class="b">Things to try</div><ol class="steps"><li><span class="b">Tech iPad:</span> open Example, Ray (CCTA). Read his flagged answers, then walk the five steps. Step 3 has a hard stop until an eGFR is entered. Sign off and see the package and the folder its PDF lands in.</li><li><span class="b">Sign-in iPad:</span> enter any PIN, pick Mockley, Eve or Placeholder, Dot (she has an ABN), hand the iPad over and answer as the patient.</li><li><span class="b">Desk PC:</span> load the sample schedule (the same builder opens on the Tech iPad from Build today\'s list, with Take photo) and check in Fakename, Gus.</li><li><span class="b">Billing:</span> has its own page, the <a href="../billing/">billing dashboard demo</a>. There a study moves from Waiting on report to Ready to bill when billing does the report check from the signed report in eCW.</li></ol><p class="small muted" style="margin-bottom:0">Best on an iPad held sideways. It also works with a mouse.</p></div><div class="mf">' + btn('Start', 'mclose', null, 'pri') + '</div>';
   if (m.type === 'pad') {
     var p = byId(m.pid), ok = inkOk() && (m.ctx !== 'abn' || S.abnChoice);
     var ttl = m.ctx === 'sup' ? 'Supervising provider signature' : m.ctx === 'abn' ? 'ABN: the patient chooses and signs' : 'Consent: the patient signs';
     h += '<div class="mh">' + ttl + '</div><div class="mb">' + (m.ctx === 'sup' ? '<p style="margin-top:0">' + esc(STAFF.sup) + ' signs once for this study: ' + esc(name(p)) + ', ' + esc(TESTS[p.test].long) + '.</p>' : m.ctx === 'abn' ? abnBody(p, false) : '<div class="consent" style="font-size:15px">' + CONSENT[p.test].map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>') + padBox('m' + m.ctx + m.pid, 'Sign here with a finger') + '</div><div class="mf">' + btn('Cancel', 'mclose', null, 'ghost') + btn('Clear', 'padClear', null, 'ghost') + '<button class="btn pri" id="padok" data-act="padSign"' + (ok ? '' : ' disabled') + '>Sign</button></div>';
-  }
-  if (m.type === 'mock') {
-    var r = toFile().filter(function (x) { return x.id === m.id; })[0];
-    if (r) h += '<div class="mh">Mock of the eCW step. Not a real eCW screen.</div><div class="mb"><p style="margin-top:0" class="small">This is a drawing of what Documents duty does in eCW, in their own eCW login. The app never touches eCW.</p><div class="mock"><div class="b" style="margin-bottom:8px">Patient Docs &gt; ' + TESTS[r.p.test].folder + ' &gt; Add Local &gt; Document Details</div><div class="mk"><span>Patient banner</span><span class="bx b">' + esc(name(r.p).toUpperCase()) + ' . DOB ' + r.p.dob + ' . Acct ' + r.p.acct + '</span><span>File picked</span><span class="bx" style="word-break:break-word">' + esc(fileName(r.p, r.dos)) + '</span><span>Name</span><span class="bx">' + esc(docName(r.p, r.dos)) + '</span><span>Service Date</span><span class="bx">' + r.dos + '</span><span>Assigned To</span><span class="bx">Documents duty (not a physician)</span><span>Reviewed</span><span class="bx">Ticked</span></div></div><p class="small muted" style="margin-bottom:0">Then glance at page 1 in eCW, come back to the app and tick Filed in eCW.</p></div><div class="mf">' + btn('Close', 'mclose', null, 'ghost') + btn('Filed in eCW', 'filed', { id: r.id }, 'good') + '</div>';
-    else h += '<div class="mh">Nothing to show</div><div class="mf">' + btn('Close', 'mclose', null, 'ghost') + '</div>';
   }
   return h + '</div></div>';
 }
@@ -880,8 +842,8 @@ function ptGo(i) { var p = byId(S.si.pid), pt = S.si.pt; pt.i = i; if (seq(p)[i]
 function finishSign(p) {
   if (!p.sig.tech) return;
   if (p.test !== 'CAC' && !p.sig.sup) return;
-  p.stage = 'done'; p.pkg = { state: 'tofile', since: now() };
-  toast('Signed off. The PDF is on the To file list.');
+  p.stage = 'done';
+  toast('Signed off. The PDF is in the Imaging - To file folder.');
 }
 var SAMPLE = [
   { time: 840, last: 'Trial', first: 'Hank', sex: 'M', dob: '09/09/1951', acct: '900110', test: 'SPECT' },
@@ -900,7 +862,6 @@ var ACT = {
     try { var t = document.createElement('textarea'); t.value = d.v; document.body.appendChild(t); t.select(); done = document.execCommand('copy'); document.body.removeChild(t); } catch (e2) { }
     say(done);
   },
-  dl: function () { toast('In the real app this saves the PDF. The demo writes no file.'); },
   /* tech */
   tfilter: function (d) { S.tech.filter = d.v; },
   open: function (d) { var p = byId(d.id); S.tech.pid = d.id; S.tech.scr = 'visit'; S.tech.step = p.stage === 'done' ? 4 : 0; },
@@ -954,7 +915,6 @@ var ACT = {
     S.ink = []; S.inkCtx = ''; S.modal = null; S.abnChoice = 0;
   },
   abnPick: function (d) { S.abnChoice = Number(d.v); },
-  goFile: function () { S.mode = 'desk'; S.desk.tab = 'file'; },
   /* sign-in iPad */
   pin: function (d) {
     S.pin.buf += d.d;
@@ -1043,12 +1003,6 @@ var ACT = {
     var was = p.stage; if (p.stage === 'sched') p.stage = 'in';
     toast(authText(p) === 'Missing' ? name(p) + ' is checked in, but with no authorization number. The scan cannot start without it.' : (was === 'sched' ? name(p) + ' is checked in. Ready for a sign-in iPad.' : 'Check-in saved.'));
   },
-  mock: function (d) { S.modal = { type: 'mock', id: d.id }; },
-  filed: function (d) {
-    var id = d.id, o = S.old.filter(function (x) { return x.id === id; })[0], p = byId(id); S.modal = null;
-    if (o) { o.filed = true; toast('Filed in eCW by ' + STAFF.docs + '. The row and the file are gone.', function () { o.filed = false; render(); }); }
-    else if (p && p.pkg) { var was = p.pkg; p.pkg = { state: 'filed', since: was.since, by: STAFF.docs, at: now() }; toast('Filed in eCW by ' + STAFF.docs + '. The row and the file are gone.', function () { p.pkg = was; render(); }); }
-  }
 };
 function doAct(a, d) {
   lastTouch = Date.now();

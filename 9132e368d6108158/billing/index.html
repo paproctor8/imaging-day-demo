@@ -116,7 +116,7 @@ var CPT = {
   '93017': 'Stress test, tracing only', '93018': 'Stress test, interpretation only', 'J2785': 'Regadenoson, per 0.1 mg', 'A9555': 'Rubidium Rb-82, per study dose',
   'A9500': 'Tc-99m sestamibi, per study dose', 'J0280': 'Aminophylline, up to 250 mg', '78452': 'SPECT perfusion, rest and stress'
 };
-var STATUS = { wait: ['Waiting', 'amber', 'Signed off. The report check is not done yet, or the package is not filed yet.'], ready: ['Ready to bill', 'green', 'Signed, report check done, package filed. Key it into eCW.'], prob: ['Problem', 'red', 'Something is missing or flagged. Read the reason.'], ent: ['Entered', 'grey', 'Billing keyed the claim.'] };
+var STATUS = { wait: ['Waiting', 'amber', 'Signed off. The report check is not done yet.'], ready: ['Ready to bill', 'green', 'Signed and report check done. Key it into eCW.'], prob: ['Problem', 'red', 'Something is missing or flagged. Read the reason.'], ent: ['Entered', 'grey', 'Billing keyed the claim.'] };
 var REASONS = ['No authorization number', 'No diagnosis, or the wrong one', 'A code or the units look wrong', 'Question about the ABN', 'Stopped early: how to bill', 'Other'];
 
 function L(code, units, mod, ptr) { return { code: code, units: units, mod: mod || '', ptr: ptr || 'A' }; }
@@ -124,18 +124,18 @@ function sig(seed) { var a = [], i; for (i = 0; i <= 44; i++) a.push((16 + i * 3
 function fresh() {
   var D17 = '12/17/2026', D16 = '12/16/2026', D15 = '12/15/2026';
   var B = [
-    { id: 's1', dos: D17, time: '7:00 AM', last: 'Blank', first: 'Zed', dob: '12/12/1960', acct: '900100', test: 'CAC', payer: 'Self-pay', auth: '', abn: null, ord: ORD[1], sup: '', lines: [L('75571', 1, '', 'A, B')], dx: ['Z13.6', 'E78.5'], rep: { by: USER, at: '8:40 AM', reader: READERS[0] }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. at 9:10 AM' }, entered: { by: USER, at: 'today, 11:02 AM' }, t1: true },
-    { id: 's2', dos: D17, time: '7:30 AM', last: 'Sample', first: 'Otto', dob: '01/01/1950', acct: '900101', test: 'PET', payer: 'Medicare', auth: '', abn: null, ord: ORD[1], sup: SUP, lines: [L('78431', 1), L('78434', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['I25.10'], rep: { by: USER, at: '10:05 AM', reader: READERS[0] }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. at 9:12 AM' } },
-    { id: 's3', dos: D17, time: '8:15 AM', last: 'Demo', first: 'Ima', dob: '02/02/1948', acct: '900102', test: 'SPECT', payer: 'BCBS of Alabama', auth: 'BA-0000102', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9500', 2)], dx: ['R06.02'], rep: null, pkg: { st: 'wait', text: 'Waiting to be filed since 10:40 AM' } },
-    { id: 's4', dos: D17, time: '9:00 AM', last: 'Test', first: 'Pam', dob: '03/03/1952', acct: '900103', test: 'CAC', payer: 'Medicare', auth: '', abn: { st: 'signed', choice: 1, at: '12/17/2026, 8:49 AM', seed: 4 }, ord: ORD[1], sup: '', lines: [L('75571', 1, 'GA', 'A, B')], dx: ['Z13.6', 'E78.5'], rep: null, pkg: { st: 'filed', text: 'Filed in eCW by R. L. at 10:44 AM' } },
-    { id: 's5', dos: D17, time: '9:20 AM', last: 'Tryout', first: 'Bea', dob: '09/09/1959', acct: '900109', test: 'CCTA', payer: 'Humana', auth: 'HU-0000109', abn: null, ord: ORD[0], sup: SUP, stopped: 'IV infiltrated before contrast. No contrast given.', lines: [], dx: ['R07.9'], rep: { by: USER, at: '10:50 AM', reader: READERS[0] }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. at 10:46 AM' }, tnote: 'No contrast was given, so the app lists no charge lines.' },
-    { id: 's6', dos: D16, time: '8:00 AM', last: 'Bogus', first: 'Art', dob: '04/14/1954', acct: '900090', test: 'PET', payer: 'UnitedHealthcare', auth: 'UH-0000090', abn: null, ord: ORD[0], sup: SUP, lines: [L('78431', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['I25.119'], rep: { by: USER, at: '12/16, 11:20 AM', reader: READERS[0] }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. on 12/16 at 1:05 PM' }, entered: { by: USER, at: '12/16, 4:40 PM' }, t1: true },
-    { id: 's7', dos: D16, time: '9:30 AM', last: 'Dummy', first: 'Val', dob: '05/15/1963', acct: '900093', test: 'CCTA', payer: 'BCBS of Alabama', auth: 'BA-0000093', abn: null, ord: ORD[1], sup: SUP, lines: [L('75574', 1), L('Q9967', 75)], dx: ['R07.89'], rep: null, pkg: { st: 'filed', text: 'Filed in eCW by R. L. on 12/16 at 4:05 PM' } },
-    { id: 's8', dos: D16, time: '10:45 AM', last: 'Madeup', first: 'Lou', dob: '06/16/1951', acct: '900095', test: 'CAC', payer: 'Medicare', auth: '', abn: { st: 'declined', choice: 2, at: '12/16/2026, 10:31 AM', seed: 8 }, ord: ORD[1], sup: '', lines: [L('75571', 1)], dx: ['Z13.6'], rep: { by: USER, at: '12/16, 2:10 PM', reader: READERS[0] }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. on 12/16 at 4:06 PM' } },
-    { id: 's9', dos: D16, time: '1:30 PM', last: 'Pretend', first: 'Joy', dob: '10/10/1949', acct: '900088', test: 'SPECT', payer: 'Medicare', auth: '', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93016', 1), L('93017', 1), L('93018', 1), L('J2785', 4, 'JZ'), L('A9500', 2), L('J0280', 1)], dx: ['R94.31', 'R07.9'], rep: null, pkg: { st: 'wait', text: 'Waiting to be filed since 12/16 at 2:14 PM' }, tnote: 'Stress supervised and ECG interpreted by different providers.' },
-    { id: 's10', dos: D15, time: '8:30 AM', last: 'Mock', first: 'Ada', dob: '07/17/1946', acct: '900064', test: 'SPECT', payer: 'Humana', auth: 'HU-0000064', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9500', 2)], dx: ['I20.9'], rep: { by: USER, at: '12/15, 1:15 PM', reader: READERS[0] }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. on 12/15 at 2:30 PM' }, entered: { by: USER, at: '12/16, 9:15 AM' }, t1: true },
-    { id: 's11', dos: D15, time: '10:00 AM', last: 'Faux', first: 'Ned', dob: '01/02/1953', acct: '900066', test: 'PET', payer: 'Medicare', auth: '', abn: null, ord: ORD[1], sup: SUP, lines: [L('78431', 1), L('78434', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['R94.39', 'I25.10'], rep: { by: USER, at: '12/15, 2:45 PM', reader: READERS[0] }, pkg: { st: 'back', text: 'Sent back: not found in the chart. ' + USER + ', today at 9:02 AM' } },
-    { id: 's12', dos: D15, time: '2:00 PM', last: 'Notreal', first: 'Sue', dob: '11/11/1956', acct: '900071', test: 'CCTA', payer: 'VIVA Health', auth: 'VH-0000071', abn: null, ord: ORD[0], sup: SUP, lines: [L('75574', 1), L('Q9967', 80)], dx: ['R07.9'], rep: { by: USER, at: '12/15, 4:55 PM', reader: READERS[0] }, pkg: { st: 'late', text: 'Waiting to be filed since 12/15 at 3:02 PM' }, tnote: 'Contrast wasted: none.' }
+    { id: 's1', dos: D17, time: '7:00 AM', last: 'Blank', first: 'Zed', dob: '12/12/1960', acct: '900100', test: 'CAC', payer: 'Self-pay', auth: '', abn: null, ord: ORD[1], sup: '', lines: [L('75571', 1, '', 'A, B')], dx: ['Z13.6', 'E78.5'], rep: { by: USER, at: '8:40 AM', reader: READERS[0] }, entered: { by: USER, at: 'today, 11:02 AM' }, t1: true },
+    { id: 's2', dos: D17, time: '7:30 AM', last: 'Sample', first: 'Otto', dob: '01/01/1950', acct: '900101', test: 'PET', payer: 'Medicare', auth: '', abn: null, ord: ORD[1], sup: SUP, lines: [L('78431', 1), L('78434', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['I25.10'], rep: { by: USER, at: '10:05 AM', reader: READERS[0] } },
+    { id: 's3', dos: D17, time: '8:15 AM', last: 'Demo', first: 'Ima', dob: '02/02/1948', acct: '900102', test: 'SPECT', payer: 'BCBS of Alabama', auth: 'BA-0000102', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9500', 2)], dx: ['R06.02'], rep: null },
+    { id: 's4', dos: D17, time: '9:00 AM', last: 'Test', first: 'Pam', dob: '03/03/1952', acct: '900103', test: 'CAC', payer: 'Medicare', auth: '', abn: { st: 'signed', choice: 1, at: '12/17/2026, 8:49 AM', seed: 4 }, ord: ORD[1], sup: '', lines: [L('75571', 1, 'GA', 'A, B')], dx: ['Z13.6', 'E78.5'], rep: null },
+    { id: 's5', dos: D17, time: '9:20 AM', last: 'Tryout', first: 'Bea', dob: '09/09/1959', acct: '900109', test: 'CCTA', payer: 'Humana', auth: 'HU-0000109', abn: null, ord: ORD[0], sup: SUP, stopped: 'IV infiltrated before contrast. No contrast given.', lines: [], dx: ['R07.9'], rep: { by: USER, at: '10:50 AM', reader: READERS[0] }, tnote: 'No contrast was given, so the app lists no charge lines.' },
+    { id: 's6', dos: D16, time: '8:00 AM', last: 'Bogus', first: 'Art', dob: '04/14/1954', acct: '900090', test: 'PET', payer: 'UnitedHealthcare', auth: 'UH-0000090', abn: null, ord: ORD[0], sup: SUP, lines: [L('78431', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['I25.119'], rep: { by: USER, at: '12/16, 11:20 AM', reader: READERS[0] }, entered: { by: USER, at: '12/16, 4:40 PM' }, t1: true },
+    { id: 's7', dos: D16, time: '9:30 AM', last: 'Dummy', first: 'Val', dob: '05/15/1963', acct: '900093', test: 'CCTA', payer: 'BCBS of Alabama', auth: 'BA-0000093', abn: null, ord: ORD[1], sup: SUP, lines: [L('75574', 1), L('Q9967', 75)], dx: ['R07.89'], rep: null },
+    { id: 's8', dos: D16, time: '10:45 AM', last: 'Madeup', first: 'Lou', dob: '06/16/1951', acct: '900095', test: 'CAC', payer: 'Medicare', auth: '', abn: { st: 'declined', choice: 2, at: '12/16/2026, 10:31 AM', seed: 8 }, ord: ORD[1], sup: '', lines: [L('75571', 1)], dx: ['Z13.6'], rep: { by: USER, at: '12/16, 2:10 PM', reader: READERS[0] } },
+    { id: 's9', dos: D16, time: '1:30 PM', last: 'Pretend', first: 'Joy', dob: '10/10/1949', acct: '900088', test: 'SPECT', payer: 'Medicare', auth: '', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93016', 1), L('93017', 1), L('93018', 1), L('J2785', 4, 'JZ'), L('A9500', 2), L('J0280', 1)], dx: ['R94.31', 'R07.9'], rep: null, tnote: 'Stress supervised and ECG interpreted by different providers.' },
+    { id: 's10', dos: D15, time: '8:30 AM', last: 'Mock', first: 'Ada', dob: '07/17/1946', acct: '900064', test: 'SPECT', payer: 'Humana', auth: 'HU-0000064', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9500', 2)], dx: ['I20.9'], rep: { by: USER, at: '12/15, 1:15 PM', reader: READERS[0] }, entered: { by: USER, at: '12/16, 9:15 AM' }, t1: true },
+    { id: 's11', dos: D15, time: '10:00 AM', last: 'Faux', first: 'Ned', dob: '01/02/1953', acct: '900066', test: 'PET', payer: 'Medicare', auth: '', abn: null, ord: ORD[1], sup: SUP, lines: [L('78431', 1), L('78434', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['R94.39', 'I25.10'], rep: { by: USER, at: '12/15, 2:45 PM', reader: READERS[0] }, back: { by: USER, at: 'today, 9:02 AM' } },
+    { id: 's12', dos: D15, time: '2:00 PM', last: 'Notreal', first: 'Sue', dob: '11/11/1956', acct: '900071', test: 'CCTA', payer: 'VIVA Health', auth: 'VH-0000071', abn: null, ord: ORD[0], sup: SUP, lines: [L('75574', 1), L('Q9967', 80)], dx: ['R07.9'], rep: { by: USER, at: '12/15, 4:55 PM', reader: READERS[0] }, tnote: 'Contrast wasted: none.' }
   ];
   return { auth: false, B: B, f: { day: '12/17/2026', test: 'All', status: 'open', q: '' }, modal: null, toast: null, openOnly: true };
 }
@@ -146,19 +146,18 @@ function problems(s) {
   var a = [];
   if (s.stopped && !s.ack) a.push({ t: 'Study stopped early: ' + s.stopped + ' Billing decides how to bill it.', ack: true });
   if (s.abn && s.abn.st === 'declined' && !s.ack) a.push({ t: 'ABN: the patient chose option 2, do not bill Medicare. Check before filing.', ack: true });
-  if (s.pkg.st === 'late') a.push({ t: 'Package not filed after two working days. It shows red on the To file list and the tech lead\'s log.' });
-  if (s.pkg.st === 'back') a.push({ t: 'Package not found in the chart. Sent back to the To file list.' });
+  if (s.back) a.push({ t: 'Package not found in the chart (' + s.back.by + ', ' + s.back.at + '). The tech lead has been told and the PDF is back in the Imaging - To file folder.', back: true });
   if (s.flag) a.push({ t: 'Flagged by billing: ' + s.flag.reason + (s.flag.note ? '. ' + s.flag.note : '') + ' (' + s.flag.by + ', ' + s.flag.at + ')', flag: true });
   return a;
 }
 function status(s) {
   if (s.entered) return 'ent';
   if (problems(s).length) return 'prob';
-  if (!s.rep || s.pkg.st !== 'filed') return 'wait';
+  if (!s.rep) return 'wait';
   return 'ready';
 }
-function canEnter(s) { return !!s.rep && s.pkg.st === 'filed' && !s.entered && !problems(s).length; }
-function stLabel(s) { var x = status(s); return x === 'wait' && s.rep ? 'Waiting on filing' : STATUS[x][0]; }
+function canEnter(s) { return !!s.rep && !s.entered && !problems(s).length; }
+function stLabel(s) { var x = status(s); return x === 'wait' ? 'Waiting on report' : STATUS[x][0]; }
 function linesOf(s) { var a = s.lines.slice(); if (s.rep && s.rep.r77) a.push(L('75577', 1)); if (s.rep && s.rep.r80) a.push(L('75580', 1)); return a; }
 function ptr(s, l) { var a = l.ptr.split(', ').filter(function (x) { return 'ABCD'.indexOf(x) < s.dx.length; }); return a.length ? a.join(', ') : 'A'; }
 function repText(s) { return s.rep ? 'Signed report seen in the chart by ' + s.rep.by + ', ' + s.rep.at : 'Not checked yet'; }
@@ -186,7 +185,7 @@ function viewLogin() {
   return '<div class="login"><div class="logo" style="margin-bottom:6px"><i></i>NovaScribe Imaging <small>Demo</small></div><h1 style="margin:10px 0 2px">Billing sign-in</h1><div class="muted small" style="margin-bottom:14px">AHVM imaging billing dashboard</div><label class="small b" for="u">User name</label><input class="inp" id="u" type="text" autocomplete="off" placeholder="Any name works"><label class="small b" for="pw">Password</label><input class="inp" id="pw" type="password" autocomplete="off" placeholder="Any entry works"><button class="btn pri" style="width:100%;min-height:44px" data-act="login">Sign in</button><p class="small muted" style="margin:14px 0 0">This is a demo. Any entry works, or leave both boxes empty. Nothing you type is checked, saved or sent. In the real app each billing person has their own login, and it opens only this dashboard.</p></div>';
 }
 function card(s) {
-  var st = status(s), ST = STATUS[st], pr = problems(s), ce = canEnter(s), filed = s.pkg.st === 'filed';
+  var st = status(s), ST = STATUS[st], pr = problems(s), ce = canEnter(s);
   var h = '<div class="card ' + ST[1] + '"><div class="ch"><span class="n">' + esc(name(s)) + '</span><span>DOB <span class="b">' + s.dob + '</span></span><span>Acct <span class="code">' + s.acct + '</span>' + cp(s.acct, 'account number') + '</span><span class="sp"></span><span class="muted small">' + s.dos + ' . ' + s.time + '</span><span class="chip ' + ST[1] + '">' + stLabel(s) + '</span></div>';
   h += '<div class="cb"><div><div class="kv">' +
     '<span class="k">Visit</span><span>' + s.dos + ' . <span class="b">' + esc(TLONG[s.test]) + '</span><br><span class="muted small">Place of service 11, office</span></span>' +
@@ -197,25 +196,23 @@ function card(s) {
     '<span class="k">Ordering</span><span>' + esc(s.ord) + '</span>' +
     (s.sup ? '<span class="k">Supervising</span><span>' + esc(s.sup) + '</span>' : '') +
     '<span class="k">Reading</span><span' + (s.rep ? '>' + esc(s.rep.reader) : ' class="muted">From the report, at the report check') + '</span>' +
-    '<span class="k">Report</span><span class="' + (s.rep ? '' : 'b') + '">' + esc(repText(s)) + (s.rep && !s.entered ? ' <button class="cp" data-act="repcheck" data-id="' + s.id + '">Change</button>' : '') + '</span>' +
-    '<span class="k">Package</span><span class="' + (s.pkg.st === 'filed' ? '' : 'b' + (s.pkg.st === 'wait' ? '' : ' red')) + '">' + esc(s.pkg.text) + '</span></div></div>';
+    '<span class="k">Report</span><span class="' + (s.rep ? '' : 'b') + '">' + esc(repText(s)) + (s.rep && !s.entered ? ' <button class="cp" data-act="repcheck" data-id="' + s.id + '">Change</button>' : '') + '</span>' + '</div></div>';
   h += '<div><table class="t"><tr><th>Code</th><th>Description</th><th>Mod</th><th>Units</th><th>Dx</th></tr>' + (linesOf(s).length ? '' : '<tr><td colspan="5" class="muted">No charge lines.</td></tr>') + linesOf(s).map(function (l) { return '<tr><td style="white-space:nowrap"><span class="code">' + l.code + '</span>' + cp(l.code, 'code') + '</td><td>' + esc(CPT[l.code]) + '</td><td class="code">' + l.mod + '</td><td class="b">' + l.units + '</td><td>' + ptr(s, l) + '</td></tr>'; }).join('') + '</table>' +
     (s.test === 'CCTA' && !s.rep ? '<div class="small muted" style="margin-top:6px">75577 (plaque analysis) and 75580 (FFR-CT) are added only at the report check, if the signed report includes them.</div>' : '') +
     '<div style="margin-top:8px"><div class="small muted" style="margin-bottom:4px">' + (!s.rep ? 'Diagnosis from the order. Confirm it at the report check.' : (!s.dx0 || sameDx(s.dx0, s.dx)) ? 'Diagnosis confirmed against the signed report. Same as the order.' : 'Diagnosis changed at the report check to match the signed report.') + '</div><div class="kv" style="grid-template-columns:22px 1fr">' + s.dx.map(function (d, i) { return '<span class="k">' + 'ABCD'.charAt(i) + '</span><span style="white-space:normal"><span class="code">' + d + '</span>' + cp(d, 'diagnosis') + ' <span class="muted">' + esc(DXL[d]) + '</span></span>'; }).join('') + '</div></div></div></div>';
-  pr.forEach(function (p) { h += '<div class="prob"><span style="flex:1">' + esc(p.t) + '</span>' + (p.ack ? btn('Reviewed, clear', 'ack', { id: s.id }, 'sm') : '') + (p.flag ? btn('Clear my flag', 'unflag', { id: s.id }, 'sm') : '') + '</div>'; });
+  pr.forEach(function (p) { h += '<div class="prob"><span style="flex:1">' + esc(p.t) + '</span>' + (p.ack ? btn('Reviewed, clear', 'ack', { id: s.id }, 'sm') : '') + (p.flag ? btn('Clear my flag', 'unflag', { id: s.id }, 'sm') : '') + (p.back ? btn('In the chart now, clear', 'unback', { id: s.id }, 'sm') : '') + '</div>'; });
   if (s.tnote) h += '<div class="note"><span class="b">For billing, from the tech:</span> ' + esc(s.tnote) + '</div>';
   if (s.rep && (s.rep.r77 || s.rep.r80)) h += '<div class="note"><span class="b">From the report check:</span> ' + [s.rep.r77 ? '75577 added, the signed report includes plaque analysis.' : '', s.rep.r80 ? '75580 added, the signed report includes FFR-CT.' : ''].filter(Boolean).join(' ') + '</div>';
   h += '<div class="cf">';
   if (s.entered) h += '<span class="b">Entered by ' + esc(s.entered.by) + ', ' + esc(s.entered.at) + '</span>' + btn('Undo', 'unenter', { id: s.id }, 'sm ghost');
-  else if (!s.rep) h += btn('Report check', 'repcheck', { id: s.id }, 'pri') + '<span class="small muted">Find the signed report in the eCW chart and answer from it. Mark entered stays off until then.' + (filed ? '' : ' The package also waits to be filed.') + '</span>';
+  else if (!s.rep) h += btn('Report check', 'repcheck', { id: s.id }, 'pri') + '<span class="small muted">Find the signed report in the eCW chart and answer from it. Mark entered stays off until then.</span>';
   else {
     h += '<button class="tick ' + (s.t1 ? 'on' : '') + '" data-act="tick" data-id="' + s.id + '" data-k="t1"' + (ce ? '' : ' disabled') + '><i></i>Package is in the chart</button>' + btn('Mark entered', 'enter', { id: s.id }, 'good', !(ce && s.t1));
     if (pr.length) h += '<span class="small muted">Off until the problem above is cleared.</span>';
-    else if (!ce) h += '<span class="small muted">Report check done. Off until the package is filed in eCW.</span>';
     else if (!s.t1) h += '<span class="small muted">Tick it once you see the package in the eCW chart.</span>';
   }
   h += '<span class="sp"></span>';
-  if (!s.entered && s.pkg.st === 'filed') h += btn('Package not in chart', 'sendback', { id: s.id }, 'sm ghost');
+  if (ce) h += btn('Package not in chart', 'sendback', { id: s.id }, 'sm ghost');
   if (!s.entered) h += btn('Flag a problem', 'flag', { id: s.id }, 'sm ghost');
   h += btn('Print superbill', 'print', { id: s.id }, 'sm ghost') + '</div></div>';
   return h;
@@ -230,7 +227,7 @@ function viewDash() {
     '<div><label for="fst">Status</label><select id="fst" data-sel="status">' + [['open', 'Not yet entered'], ['all', 'All'], ['wait', 'Waiting'], ['ready', 'Ready to bill'], ['prob', 'Problem'], ['ent', 'Entered']].map(function (o) { return '<option value="' + o[0] + '"' + (f.status === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
     '<div style="flex:1;min-width:180px"><label for="fq">Search</label><input id="fq" type="text" data-inp="q" value="' + esc(f.q) + '" placeholder="Name or account number" autocomplete="off" style="width:100%"></div>' +
     '<div>' + btn('Print these superbills', 'print', { id: '' }, '', !rows.length) + '</div><div style="display:flex;align-items:center;gap:8px">' + btn('Download', 'csv', null, 'pri') + '<button class="tick ' + (S.openOnly ? 'on' : '') + '" data-act="openOnly"><i></i>Not yet entered only</button></div></div>';
-  h += '<div class="tiles">' + ['wait', 'ready', 'prob', 'ent'].map(function (k) { return '<button class="tile ' + STATUS[k][1] + (f.status === k ? ' on' : '') + '" data-act="fstatus" data-v="' + k + '"><div class="n">' + cnt[k] + '</div><div class="l">' + STATUS[k][0] + '</div><div class="s">' + (k === 'ent' ? 'Hidden unless you ask for it.' : k === 'wait' ? 'On the signed report, or on filing.' : k === 'ready' ? 'Key it into eCW.' : 'Read the reason.') + '</div></button>'; }).join('') + '</div>';
+  h += '<div class="tiles">' + ['wait', 'ready', 'prob', 'ent'].map(function (k) { return '<button class="tile ' + STATUS[k][1] + (f.status === k ? ' on' : '') + '" data-act="fstatus" data-v="' + k + '"><div class="n">' + cnt[k] + '</div><div class="l">' + STATUS[k][0] + '</div><div class="s">' + (k === 'ent' ? 'Hidden unless you ask for it.' : k === 'wait' ? 'On the signed report.' : k === 'ready' ? 'Key it into eCW.' : 'Read the reason.') + '</div></button>'; }).join('') + '</div>';
   h += '<div class="small muted" style="margin:0 2px 8px">Showing ' + rows.length + ' of ' + scope.length + ' studies for this day and test.' + (f.status === 'open' && cnt.ent ? ' ' + cnt.ent + ' entered ' + (cnt.ent === 1 ? 'study is' : 'studies are') + ' hidden.' : '') + (f.status !== 'open' ? ' <button class="cp" data-act="fstatus" data-v="open">Back to not yet entered</button>' : '') + '</div>';
   h += rows.length ? rows.map(card).join('') : '<div class="card" style="padding:22px;text-align:center"><span class="b">Nothing to show.</span> <span class="muted">Change the day, the status or the search.</span></div>';
   h += '<div class="small muted" style="margin-top:14px">This login sees the billing view only: no package, no consent, no patient answers and no worksheet detail. The full package is in the chart in eCW.</div></div>';
@@ -244,7 +241,7 @@ function superbill(s) {
     '<span class="k">Ordering</span><span>' + esc(s.ord) + '</span>' + (s.sup ? '<span class="k">Supervising</span><span>' + esc(s.sup) + '</span>' : '') + '<span class="k">Reading</span><span>' + esc(s.rep ? s.rep.reader : 'From the report. Not checked yet.') + '</span></div>' +
     '<table class="t" style="margin-top:12px"><tr><th>Code</th><th>Description</th><th>Modifier</th><th>Units</th><th>Dx pointers</th></tr>' + (linesOf(s).length ? '' : '<tr><td colspan="5">No charge lines.</td></tr>') + linesOf(s).map(function (l) { return '<tr><td class="code">' + l.code + '</td><td>' + esc(CPT[l.code]) + '</td><td class="code">' + l.mod + '</td><td>' + l.units + '</td><td>' + ptr(s, l) + '</td></tr>'; }).join('') + '</table>' +
     '<table class="t" style="margin-top:12px"><tr><th style="width:40px">Dx</th><th>ICD-10</th><th>Label</th></tr>' + s.dx.map(function (d, i) { return '<tr><td>' + 'ABCD'.charAt(i) + '</td><td class="code">' + d + '</td><td>' + esc(DXL[d]) + '</td></tr>'; }).join('') + '</table>' +
-    '<div class="kv" style="margin-top:12px"><span class="k">Report</span><span>' + (s.rep ? esc(repText(s)) : 'Report check not done. Do not file yet.') + '</span><span class="k">Package</span><span>' + esc(s.pkg.text) + '</span>' + (s.tnote ? '<span class="k">For billing</span><span>' + esc(s.tnote) + '</span>' : '') + '<span class="k">Status</span><span>' + stLabel(s) + (s.entered ? ', by ' + esc(s.entered.by) + ', ' + esc(s.entered.at) : '') + '</span></div></div>';
+    '<div class="kv" style="margin-top:12px"><span class="k">Report</span><span>' + (s.rep ? esc(repText(s)) : 'Report check not done. Do not file yet.') + '</span>' + (s.tnote ? '<span class="k">For billing</span><span>' + esc(s.tnote) + '</span>' : '') + '<span class="k">Status</span><span>' + stLabel(s) + (s.entered ? ', by ' + esc(s.entered.by) + ', ' + esc(s.entered.at) : '') + '</span></div></div>';
 }
 function viewModal() {
   var m = S.modal; if (!m) return '';
@@ -284,12 +281,12 @@ function toast(msg, undo) {
 }
 function csvText() {
   var rows = S.B.filter(inScope).filter(function (s) { return !S.openOnly || !s.entered; });
-  var head = ['date_of_service', 'patient', 'date_of_birth', 'account_number', 'test', 'place_of_service', 'outcome', 'payer', 'authorization', 'abn', 'ordering', 'supervising', 'reading', 'code', 'description', 'modifier', 'units', 'dx_pointers', 'dx_a', 'dx_b', 'dx_c', 'dx_d', 'report_checked_by', 'report_checked_at', 'package', 'status', 'entered_by', 'entered_at'];
+  var head = ['date_of_service', 'patient', 'date_of_birth', 'account_number', 'test', 'place_of_service', 'outcome', 'payer', 'authorization', 'abn', 'ordering', 'supervising', 'reading', 'code', 'description', 'modifier', 'units', 'dx_pointers', 'dx_a', 'dx_b', 'dx_c', 'dx_d', 'report_checked_by', 'report_checked_at', 'status', 'entered_by', 'entered_at'];
   var q = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   var out = [head.join(',')];
   rows.forEach(function (s) {
     linesOf(s).forEach(function (l) {
-      out.push([s.dos, name(s), s.dob, s.acct, TESTS[s.test], '11', outcome(s), s.payer, s.auth || 'None needed', abnText(s), s.ord, s.sup, s.rep ? s.rep.reader : '', l.code, CPT[l.code], l.mod, l.units, ptr(s, l), s.dx[0] || '', s.dx[1] || '', s.dx[2] || '', s.dx[3] || '', s.rep ? s.rep.by : '', s.rep ? s.rep.at : '', s.pkg.text, stLabel(s), s.entered ? s.entered.by : '', s.entered ? s.entered.at : ''].map(q).join(','));
+      out.push([s.dos, name(s), s.dob, s.acct, TESTS[s.test], '11', outcome(s), s.payer, s.auth || 'None needed', abnText(s), s.ord, s.sup, s.rep ? s.rep.reader : '', l.code, CPT[l.code], l.mod, l.units, ptr(s, l), s.dx[0] || '', s.dx[1] || '', s.dx[2] || '', s.dx[3] || '', s.rep ? s.rep.by : '', s.rep ? s.rep.at : '', stLabel(s), s.entered ? s.entered.by : '', s.entered ? s.entered.at : ''].map(q).join(','));
     });
   });
   return { text: out.join('\r\n') + '\r\n', studies: rows.length, lines: out.length - 1 };
@@ -333,10 +330,11 @@ var ACT = {
   },
   unenter: function (d) { var s = byId(d.id); s.entered = null; toast(name(s) + ' is back to not entered.'); },
   sendback: function (d) {
-    var s = byId(d.id), was = s.pkg; if (s.entered) return;
-    s.pkg = { st: 'back', text: 'Sent back: not found in the chart. ' + USER + ', today at ' + now() }; s.t1 = false;
-    toast('Sent back to the To file list for Documents duty.', function () { s.pkg = was; render(); });
+    var s = byId(d.id); if (!canEnter(s)) return;
+    s.back = { by: USER, at: 'today, ' + now() }; s.t1 = false;
+    toast('The tech lead has been told. The PDF is back in the Imaging - To file folder.', function () { s.back = null; render(); });
   },
+  unback: function (d) { var s = byId(d.id); s.back = null; toast('Cleared. ' + name(s) + ' now shows as ' + stLabel(s) + '.'); },
   ack: function (d) { var s = byId(d.id); s.ack = true; toast('Cleared. ' + name(s) + ' now shows as ' + stLabel(s) + '.', function () { s.ack = false; render(); }); },
   flag: function (d) { S.modal = { type: 'flag', id: d.id, reason: '', note: '' }; },
   freason: function (d) { S.modal.reason = d.v; },
