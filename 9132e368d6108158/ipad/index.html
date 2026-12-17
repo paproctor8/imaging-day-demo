@@ -605,22 +605,20 @@ function viewTechList() {
   var done = S.P.filter(function (p) { return p.stage === 'done'; }).length;
   var h = '<div class="page"><div class="pagehead"><div><h1>Today\'s imaging list</h1><div class="small muted">' + DAY + '. Signed in: ' + esc(STAFF.tech) + '. This list is also the daily imaging log. Tap a patient to open the visit.</div></div><div class="sp"></div>' + btn('Build today\'s list', 'tbuild', null, 'ghost sm') + '<div class="filters">' +
     ['All', 'CAC', 'CCTA', 'PET', 'SPECT'].map(function (t) { return '<button data-act="tfilter" data-v="' + t + '" class="' + (fl === t ? 'on' : '') + '">' + (t === 'All' ? 'All tests' : TESTS[t].name) + '</button>'; }).join('') + '</div></div>';
-  h += '<div class="rowhead"><div>Time</div><div>Patient</div><div>Test</div><div>Payer, authorization</div><div>Sign-in and flagged answers</div><div>Visit and log</div></div><div class="scroll" data-sc="tl" style="flex:1">';
+  h += '<div class="rowhead"><div>Time</div><div>Patient</div><div>Test</div><div>Payer, authorization</div><div>Sign-in and flagged answers</div><div>Visit</div></div><div class="scroll" data-sc="tl" style="flex:1">';
   if (!S.P.length) h += '<div class="info">No patients on today\'s list yet. Tap Build today\'s list.</div>';
   rows.forEach(function (p) {
-    var fg = flags(p), st, bs = billStatus(p);
+    var fg = flags(p), st;
     if (p.stage === 'sched') st = '<span class="chip">Scheduled</span>';
     else if (p.stage === 'in') st = p.started ? '<span class="chip solid">In progress</span>' : '<span class="chip blue">Checked in</span>';
     else st = p.vals.outcome === 'Stopped early' ? '<span class="chip red">Stopped early</span>' : '<span class="chip green">Signed off</span>';
-    var log = '';
-    if (p.stage === 'done') log = '<span class="small muted">Package: ' + (p.pkg && p.pkg.state === 'filed' ? 'filed in eCW' : 'on the To file list') + '<br>Report: ' + (p.rep ? 'seen in the chart by billing' : 'billing has not seen it yet') + '</span>';
     var a = authText(p);
     h += '<button class="row" data-act="open" data-id="' + p.id + '"><span class="b">' + fmt(p.time) + '</span><span><span class="nm">' + esc(name(p)) + '</span><span class="small muted">DOB ' + p.dob + ' . Acct ' + esc(p.acct || 'none') + '</span></span><span class="b">' + TESTS[p.test].name + '</span>' +
       '<span><span>' + esc(p.payer || 'Payer at check-in') + '</span><span class="small ' + (a === 'Missing' && p.stage !== 'sched' ? 'red b' : 'muted') + '">Auth: ' + esc(a) + '</span></span>' +
       '<span>' + siChip(p) + (p.abn ? '<span class="chip purple">ABN</span>' : '') + (fg.length ? '<br>' + fg.map(function (x) { return '<span class="chip red">' + esc(x) + '</span>'; }).join('') : '') + '</span>' +
-      '<span>' + st + (taskOpen(p) ? '<span class="chip amber">Row held open</span>' : '') + log + '</span></button>';
+      '<span>' + st + (taskOpen(p) ? '<span class="chip amber">Row held open</span>' : '') + '</span></button>';
   });
-  h += '<div class="small muted" style="padding:6px 2px 14px"><span class="b">' + done + ' of ' + S.P.length + ' signed off.</span> Billing files a claim only when the signed report and the package are both in the chart. A row with an open task stays open.</div></div></div>';
+  h += '<div class="small muted" style="padding:6px 2px 14px"><span class="b">' + done + ' of ' + S.P.length + ' signed off.</span></div></div></div>';
   return h;
 }
 
@@ -630,7 +628,7 @@ function viewTechBuild() {
 }
 
 function viewVisit() {
-  var p = byId(S.tech.pid), st = steps(p), i = S.tech.step, s = st.all[i], lock = lockReason(p, i), bs = billStatus(p);
+  var p = byId(S.tech.pid), st = steps(p), i = S.tech.step, s = st.all[i], lock = lockReason(p, i);
   var h = '<div class="vhead">' + btn('Today\'s list', 'tlist', null, 'ghost') + '<div class="n">' + esc(name(p)) + '</div><div class="d">DOB ' + p.dob + '</div><div class="small muted">Acct ' + esc(p.acct || 'none') + (p.sex ? ' . ' + p.sex : '') + '</div><div class="sp"></div><div class="right"><div class="b">' + esc(TESTS[p.test].long) + '</div><div class="small muted">' + fmt(p.time) + ' . ' + esc(STAFF.tech) + '</div></div></div><div class="vbody"><div class="rail">';
   st.all.forEach(function (x, k) {
     var inf = stepInfo(p, x), ok, sub;
@@ -652,7 +650,6 @@ function viewVisit() {
   if (i < 4 && !lock && !p.pre && p.stage === 'in') h += btn('Demo shortcut: fill this step', 'fill', null, 'ghost sm');
   h += '<div class="sp"></div>';
   if (i < 4) { var inf = stepInfo(p, s); h += '<span class="small muted">' + (lock ? '' : inf.have + ' of ' + inf.need + ' entered') + '</span>' + btn('Next', 'step', { i: i + 1 }, 'pri', !!lockReason(p, i + 1)); }
-  else if (bs) h += '<span class="chip ' + bs[1] + '">Billing: ' + bs[0] + '</span>';
   return h + '</div></div></div>';
 }
 
@@ -667,7 +664,7 @@ function viewSign(p, st) {
     if (stopped && !g('reason')) blockers.push('Stopped early: add the one-line reason in step 4.');
   }
   if (p.stage === 'done') {
-    h += '<div class="okbox" style="margin-bottom:10px"><div class="b" style="font-size:17px">Package ready. ' + (p.pkg.state === 'filed' ? 'Filed in eCW by ' + esc(p.pkg.by) + ' at ' + esc(p.pkg.at) + '.' : 'On the To file list.') + '</div><div class="small">The app built one PDF for this study. Documents duty uploads it to the chart in eCW and ticks Filed in eCW. Nothing was sent anywhere.</div><div style="margin-top:8px">' + (p.pkg.state === 'filed' ? '' : btn('Open the To file list (Desk PC)', 'goFile', null, 'sm')) + ' <a class="small" href="../billing/">Next for this study: billing checks the signed report in eCW. Open the billing dashboard demo</a></div></div>';
+    h += '<div class="okbox" style="margin-bottom:10px"><div class="b" style="font-size:17px">Signed off.' + (p.pkg.state === 'filed' ? '' : ' The PDF is on the To file list.') + '</div></div>';
   }
   h += '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start"><div style="flex:1;min-width:320px"><div class="card pad16"><div class="b">Charge lines</div><div class="small muted" style="margin-bottom:6px">Built from what was recorded, by a fixed table. Nobody fills in a superbill.</div><table class="t"><tr><th>Code</th><th>Description</th><th>Mod</th><th>Units</th></tr>' +
     (L.length ? L.map(function (l) { return '<tr><td class="code">' + l.code + '</td><td>' + esc(l.desc) + '</td><td class="code">' + l.mod + '</td><td>' + l.units + '</td></tr>'; }).join('') : '<tr><td colspan="4" class="muted">No charge lines: stopped before contrast.</td></tr>') + '</table>' +
@@ -884,7 +881,7 @@ function finishSign(p) {
   if (!p.sig.tech) return;
   if (p.test !== 'CAC' && !p.sig.sup) return;
   p.stage = 'done'; p.pkg = { state: 'tofile', since: now() };
-  toast('Package ready. On the To file list.');
+  toast('Signed off. The PDF is on the To file list.');
 }
 var SAMPLE = [
   { time: 840, last: 'Trial', first: 'Hank', sex: 'M', dob: '09/09/1951', acct: '900110', test: 'SPECT' },
@@ -1050,7 +1047,7 @@ var ACT = {
   filed: function (d) {
     var id = d.id, o = S.old.filter(function (x) { return x.id === id; })[0], p = byId(id); S.modal = null;
     if (o) { o.filed = true; toast('Filed in eCW by ' + STAFF.docs + '. The row and the file are gone.', function () { o.filed = false; render(); }); }
-    else if (p && p.pkg) { var was = p.pkg; p.pkg = { state: 'filed', since: was.since, by: STAFF.docs, at: now() }; toast('Filed in eCW by ' + STAFF.docs + '. The row and the file are gone. Billing: ' + billStatus(p)[0] + '.', function () { p.pkg = was; render(); }); }
+    else if (p && p.pkg) { var was = p.pkg; p.pkg = { state: 'filed', since: was.since, by: STAFF.docs, at: now() }; toast('Filed in eCW by ' + STAFF.docs + '. The row and the file are gone.', function () { p.pkg = was; render(); }); }
   }
 };
 function doAct(a, d) {
