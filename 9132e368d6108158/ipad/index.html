@@ -80,7 +80,7 @@ h1{font-size:22px;margin:0}h2{font-size:17px;margin:0}
 .opts{display:flex;flex-wrap:wrap;gap:7px}
 .stepper{display:flex;align-items:center;gap:10px}
 .stepper button{width:48px;min-height:44px;border-radius:10px;border:1px solid #8A96A3;background:#fff;font-size:22px;font-weight:600;padding:0}
-.stepper .v{min-width:64px;text-align:center;font-size:20px;font-weight:700}
+.stepper .v{width:92px;min-height:44px;text-align:center;font-size:20px;font-weight:700;border:1px solid #8A96A3;border-radius:10px;background:#fff;color:inherit;padding:4px 6px}
 .tm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tm .v{font-size:18px;font-weight:700;min-width:84px}
 .inp{width:100%;min-height:44px;border:1px solid #8A96A3;border-radius:10px;padding:8px 12px;background:#fff;font-size:15px}
 .stop{background:#B3261E;color:#fff;border-radius:11px;padding:12px 14px;font-weight:600}
@@ -593,7 +593,7 @@ function fieldHtml(p, f) {
   if (t === 's') o += '<div class="opts">' + f.opts.map(function (x) { return btn(x, 'set', { f: f.id, v: x }, (v === x ? 'on' + ((f.q ? isFlag(f.q, x) : f.warn === x) ? ' red' : '') : '')); }).join('') + '</div>';
   if (t === 'm') o += '<div class="opts">' + f.opts.map(function (x) { return btn(x, 'tog', { f: f.id, v: x }, (Array.isArray(v) && v.indexOf(x) >= 0 ? 'on' : '')); }).join('') + '</div>';
   if (t === 't') o += '<div class="tm">' + btn('Now', 'now', D, 'pri') + '<span class="v">' + esc(has ? v : '--:--') + '</span>' + (has ? btn('-1 min', 'tadj', { f: f.id, d: -1 }, 'sm ghost') + btn('+1 min', 'tadj', { f: f.id, d: 1 }, 'sm ghost') : '') + (p.late[f.id] ? '<span class="tag late">entered later</span>' : '') + '</div>';
-  if (t === 'n') o += '<div class="stepper"><button data-act="num" data-f="' + esc(f.id) + '" data-d="-1" aria-label="Less">&minus;</button><span class="v">' + esc(has ? v : '--') + '</span><button data-act="num" data-f="' + esc(f.id) + '" data-d="1" aria-label="More">+</button><span class="muted">' + esc(f.unit || '') + '</span></div>';
+  if (t === 'n') o += '<div class="stepper"><button data-act="num" data-f="' + esc(f.id) + '" data-d="-1" aria-label="Less">&minus;</button><input class="v" type="text" inputmode="decimal" autocomplete="off" maxlength="6" data-inp="n:' + esc(f.id) + '" value="' + esc(has ? v : '') + '" placeholder="--" aria-label="' + esc(f.label) + '"' + (p.stage === 'done' ? ' disabled' : '') + '><button data-act="num" data-f="' + esc(f.id) + '" data-d="1" aria-label="More">+</button><span class="muted">' + esc(f.unit || '') + '</span></div>';
   if (t === 'x') o += '<input class="inp" type="text" autocomplete="off" data-inp="f:' + esc(f.id) + '" value="' + esc(has ? v : '') + '" placeholder="' + esc(f.ph || '') + '">';
   var note = flag && f.wnote ? f.wnote : f.note;
   if (note) o += '<div class="note' + (flag && f.wnote ? ' w' : '') + '">' + esc(note) + '</div>';
@@ -1058,9 +1058,21 @@ function doAct(a, d) {
   var fn = ACT[a]; if (!fn) return;
   if (fn(d || {}) !== false) render();
 }
-function setInput(k, v) {
+function setInput(k, v, at) {
   lastTouch = Date.now();
-  if (k.indexOf('f:') === 0) {
+  if (k.indexOf('n:') === 0) {
+    /* typed number: keep digits and one decimal point; blank means empty */
+    var np = curP(); if (!np || np.stage === 'done') return;
+    var raw = String(v).replace(/[^0-9.]/g, ''), dot = raw.indexOf('.');
+    if (dot >= 0) raw = raw.slice(0, dot + 1) + raw.slice(dot + 1).replace(/\./g, '');
+    var num = parseFloat(raw);
+    np.vals[k.slice(2)] = isNaN(num) ? '' : num; np.started = true;
+    render();
+    var napp = $('app'), nels = napp.querySelectorAll ? napp.querySelectorAll('[data-inp]') : [];
+    if (typeof at !== 'number' || raw.length !== String(v).length) at = raw.length;
+    [].forEach.call(nels, function (n) { if (n.getAttribute('data-inp') === k) { n.value = raw; n.focus(); try { n.setSelectionRange(at, at); } catch (e) { } } });
+  }
+  else if (k.indexOf('f:') === 0) {
     var p = curP(); if (!p || p.stage === 'done') return;
     var was = !!p.vals[k.slice(2)]; p.vals[k.slice(2)] = v; if (S.tech.step > 0) p.started = true;
     if (was !== !!v) {
@@ -1081,7 +1093,7 @@ function boot() {
     var d = {}, k; for (k in el.dataset) d[k] = el.dataset[k];
     doAct(d.act, d);
   });
-  document.addEventListener('input', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-inp'); if (k) setInput(k, e.target.value); });
+  document.addEventListener('input', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-inp'); if (k) setInput(k, e.target.value, e.target.selectionStart); });
   setInterval(function () {
     var pt = S.si.pt; if (S.mode !== 'signin' || S.si.scr !== 'pt' || !pt || pt.idle || pt.handback || pt.exit) return;
     var p = byId(S.si.pid); if (seq(p)[pt.i].t === 'thanks' || pt.i === 0) return;
