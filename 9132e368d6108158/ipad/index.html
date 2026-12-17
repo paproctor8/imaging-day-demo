@@ -603,9 +603,10 @@ function fieldHtml(p, f) {
 function viewTechList() {
   var fl = S.tech.filter, rows = S.P.filter(function (p) { return fl === 'All' || p.test === fl; });
   var done = S.P.filter(function (p) { return p.stage === 'done'; }).length;
-  var h = '<div class="page"><div class="pagehead"><div><h1>Today\'s imaging list</h1><div class="small muted">' + DAY + '. Signed in: ' + esc(STAFF.tech) + '. This list is also the daily imaging log. Tap a patient to open the visit.</div></div><div class="sp"></div><div class="filters">' +
+  var h = '<div class="page"><div class="pagehead"><div><h1>Today\'s imaging list</h1><div class="small muted">' + DAY + '. Signed in: ' + esc(STAFF.tech) + '. This list is also the daily imaging log. Tap a patient to open the visit.</div></div><div class="sp"></div>' + btn('Build today\'s list', 'tbuild', null, 'ghost sm') + '<div class="filters">' +
     ['All', 'CAC', 'CCTA', 'PET', 'SPECT'].map(function (t) { return '<button data-act="tfilter" data-v="' + t + '" class="' + (fl === t ? 'on' : '') + '">' + (t === 'All' ? 'All tests' : TESTS[t].name) + '</button>'; }).join('') + '</div></div>';
   h += '<div class="rowhead"><div>Time</div><div>Patient</div><div>Test</div><div>Payer, authorization</div><div>Sign-in and flagged answers</div><div>Visit and log</div></div><div class="scroll" data-sc="tl" style="flex:1">';
+  if (!S.P.length) h += '<div class="info">No patients on today\'s list yet. Tap Build today\'s list.</div>';
   rows.forEach(function (p) {
     var fg = flags(p), st, bs = billStatus(p);
     if (p.stage === 'sched') st = '<span class="chip">Scheduled</span>';
@@ -621,6 +622,11 @@ function viewTechList() {
   });
   h += '<div class="small muted" style="padding:6px 2px 14px"><span class="b">' + done + ' of ' + S.P.length + ' signed off.</span> Billing files a claim only when the signed report and the package are both in the chart. The reading physician reads remotely and does not use this app. A row with an open task stays open.</div></div></div>';
   return h;
+}
+
+/* the day list builder, opened on a tech iPad: the same screen as the Desk PC tab */
+function viewTechBuild() {
+  return '<div class="desk"><div class="tabs" style="align-items:center;gap:12px;padding-bottom:8px">' + btn('Today\'s list', 'tlist', null, 'ghost sm') + '<span class="b">Build today\'s list</span></div>' + deskList() + '</div>';
 }
 
 function viewVisit() {
@@ -764,9 +770,9 @@ function viewDesk() {
   return h + (t === 'list' ? deskList() : t === 'checkin' ? deskCheckin() : deskFile()) + '</div>';
 }
 function deskList() {
-  var sc = S.desk.sched, a = S.desk.add, h = '<div class="cols"><div class="col scroll" data-sc="dl1" style="flex:1.25"><h2>1. Bring in the schedule</h2><div class="small muted" style="margin:2px 0 8px">Save the imaging schedule from eCW as a PDF and drop it here, or paste its text. No photos. A person confirms every row.</div>';
-  if (sc.state === 'none') h += '<div class="drop"><div class="b" style="font-size:16px">Drop the schedule PDF here</div><div class="small muted" style="margin:4px 0 10px">In this demo, use the sample.</div>' + btn('Load sample schedule', 'schedLoad', null, 'pri') + '<div style="margin-top:12px"><textarea class="inp" rows="2" data-inp="paste" placeholder="Or paste the schedule text here"></textarea><div style="margin-top:6px">' + btn('Read pasted text', 'schedLoad', null, 'sm') + '</div></div></div>';
-  else if (sc.state === 'reading') h += '<div class="drop"><span class="spin"></span><span class="b">Reading AHVM-imaging-schedule-sample.pdf, 2 pages</span></div>';
+  var sc = S.desk.sched, a = S.desk.add, h = '<div class="cols"><div class="col scroll" data-sc="dl1" style="flex:1.25"><h2>1. Bring in the schedule</h2><div class="small muted" style="margin:2px 0 8px">On a PC: save the imaging schedule from eCW as a PDF and drop it here, or paste its text. With only an iPad: take a photo of the eCW schedule on the PC screen, one photo per screenful. A person confirms every row.</div>';
+  if (sc.state === 'none') h += '<div class="drop"><div class="b" style="font-size:16px">Drop the schedule PDF here</div><div class="small muted" style="margin:4px 0 10px">In this demo, use the sample.</div>' + btn('Load sample schedule', 'schedLoad', null, 'pri') + ' ' + btn('Take photo', 'schedLoad', { src: 'photo' }) + '<div style="margin-top:12px"><textarea class="inp" rows="2" data-inp="paste" placeholder="Or paste the schedule text here"></textarea><div style="margin-top:6px">' + btn('Read pasted text', 'schedLoad', null, 'sm') + '</div></div></div>';
+  else if (sc.state === 'reading') h += '<div class="drop"><span class="spin"></span><span class="b">' + (sc.src === 'photo' ? 'Reading the photo of the schedule screen (pretend photo in this demo)' : 'Reading AHVM-imaging-schedule-sample.pdf, 2 pages') + '</span></div>';
   else {
     var nw = sc.rows.filter(function (r) { return r.st === 'new'; }), ok = sc.rows.filter(function (r) { return r.st === 'ok'; }).length, dup = sc.rows.filter(function (r) { return r.st === 'dup'; }).length;
     h += '<div class="okbox" style="margin-bottom:8px"><span class="b">' + sc.rows.length + ' rows read.</span> ' + dup + ' are already on today\'s list and were not added twice. ' + (nw.length ? nw.length + ' new rows wait for a person to confirm.' : 'All new rows are confirmed (' + ok + ').') + '</div><div class="card"><table class="t"><tr><th>Time</th><th>Patient</th><th>Date of birth</th><th>Acct</th><th>Test</th><th></th></tr>';
@@ -775,7 +781,7 @@ function deskList() {
       var dob = r.flag && r.st === 'new' ? '<span class="chip red">Check date of birth</span><div class="small" style="margin:4px 0">The last digit was hard to read. Pick the right one:</div>' + r.dobOpts.map(function (d) { return btn(d, 'schedDob', { i: i, v: d }, 'sm ' + (r.dobPick === d ? 'on' : '')); }).join(' ') : esc(r.dob);
       h += '<tr style="' + (r.st === 'dup' ? 'opacity:.6' : '') + '"><td>' + fmt(r.time) + '</td><td class="b">' + esc(r.last + ', ' + r.first) + '</td><td>' + dob + '</td><td>' + r.acct + '</td><td>' + TESTS[r.test].name + '</td><td class="right">' + act + '</td></tr>';
     });
-    h += '</table></div><div class="small muted" style="margin-top:8px">A second upload the same day adds new rows, flags changes and never makes a duplicate.</div>';
+    h += '</table></div><div class="small muted" style="margin-top:8px">' + (sc.src === 'photo' ? 'The photo is kept in the app, never the camera roll, and deleted once the rows are confirmed. ' : '') + 'A second upload or photo the same day adds new rows, flags changes and never makes a duplicate.</div>';
   }
   h += '</div><div class="col scroll" data-sc="dl2"><h2>2. Add a patient</h2><div class="small muted" style="margin:2px 0 8px">For a late add-on, or when there is no schedule to read.</div><div class="card pad16"><div class="small b">Name (last, first)</div><input class="inp" data-inp="add.name" value="' + esc(a.name) + '" placeholder="Standin, Moe" autocomplete="off"><div style="display:flex;gap:8px;margin-top:8px"><div style="flex:1"><div class="small b">Date of birth</div><input class="inp" data-inp="add.dob" value="' + esc(a.dob) + '" placeholder="MM/DD/YYYY" autocomplete="off"></div><div style="flex:1"><div class="small b">Account number</div><input class="inp" data-inp="add.acct" value="' + esc(a.acct) + '" placeholder="Copy from eCW" autocomplete="off"></div><div style="flex:1"><div class="small b">Time</div><input class="inp" data-inp="add.time" value="' + esc(a.time) + '" placeholder="3:30 PM" autocomplete="off"></div></div><div class="small b" style="margin-top:8px">Test</div><div class="opts">' + Object.keys(TESTS).map(function (k) { return btn(TESTS[k].name, 'addTest', { v: k }, a.test === k ? 'on' : ''); }).join('') + '</div>' + (a.err ? '<div class="red b small" style="margin-top:8px">' + esc(a.err) + '</div>' : '') + '<div style="margin-top:12px">' + btn('Add to today\'s list', 'addPt', null, 'pri') + '</div></div><h2 style="margin-top:16px">Today\'s list</h2><div class="small muted" style="margin:2px 0 8px">' + S.P.length + ' patients. The tech iPads show the same list.</div><div class="card"><table class="t">' + S.P.map(function (p) { return '<tr><td>' + fmt(p.time) + '</td><td class="b">' + esc(name(p)) + '</td><td>' + TESTS[p.test].name + '</td><td class="right">' + (p.stage === 'sched' ? '<span class="chip">Scheduled</span>' : p.stage === 'in' ? '<span class="chip blue">Checked in</span>' : '<span class="chip green">Signed off</span>') + '</td></tr>'; }).join('') + '</table></div></div></div>';
   return h;
@@ -817,7 +823,7 @@ function deskFile() {
 function viewModal() {
   var m = S.modal; if (!m) return '';
   var h = '<div id="modal"><div class="mbox">';
-  if (m.type === 'welcome') h += '<div class="mh">NovaScribe Imaging: demo for AHVM</div><div class="mb"><p style="margin-top:0">One app for the imaging day, with no connection to eCW. Every patient here is made up. Nothing you tap is saved or sent, and Reset demo puts everything back.</p><div class="b">Things to try</div><ol class="steps"><li><span class="b">Tech iPad:</span> open Example, Ray (CCTA). Read his flagged answers, then walk the five steps. Step 3 has a hard stop until an eGFR is entered. Sign off and see the package.</li><li><span class="b">Sign-in iPad:</span> enter any PIN, pick Mockley, Eve or Placeholder, Dot (she has an ABN), hand the iPad over and answer as the patient.</li><li><span class="b">Desk PC:</span> load the sample schedule, check in Fakename, Gus, and file a package from the To file list.</li><li><span class="b">Billing:</span> has its own page, the <a href="../billing/">billing dashboard demo</a>. There a study moves from Waiting on report to Ready to bill when billing does the report check from the signed report in eCW.</li></ol><p class="small" style="margin:8px 0 0">There is no screen for the reading physician. Reads are done remotely and the signed report goes to the chart in eCW; nobody who reads studies uses this app.</p><p class="small muted" style="margin-bottom:0">Best on an iPad held sideways. It also works with a mouse.</p></div><div class="mf">' + btn('Start', 'mclose', null, 'pri') + '</div>';
+  if (m.type === 'welcome') h += '<div class="mh">NovaScribe Imaging: demo for AHVM</div><div class="mb"><p style="margin-top:0">One app for the imaging day, with no connection to eCW. Every patient here is made up. Nothing you tap is saved or sent, and Reset demo puts everything back.</p><div class="b">Things to try</div><ol class="steps"><li><span class="b">Tech iPad:</span> open Example, Ray (CCTA). Read his flagged answers, then walk the five steps. Step 3 has a hard stop until an eGFR is entered. Sign off and see the package.</li><li><span class="b">Sign-in iPad:</span> enter any PIN, pick Mockley, Eve or Placeholder, Dot (she has an ABN), hand the iPad over and answer as the patient.</li><li><span class="b">Desk PC:</span> load the sample schedule (the same builder opens on the Tech iPad from Build today\'s list, with Take photo), check in Fakename, Gus, and file a package from the To file list.</li><li><span class="b">Billing:</span> has its own page, the <a href="../billing/">billing dashboard demo</a>. There a study moves from Waiting on report to Ready to bill when billing does the report check from the signed report in eCW.</li></ol><p class="small" style="margin:8px 0 0">There is no screen for the reading physician. Reads are done remotely and the signed report goes to the chart in eCW; nobody who reads studies uses this app.</p><p class="small muted" style="margin-bottom:0">Best on an iPad held sideways. It also works with a mouse.</p></div><div class="mf">' + btn('Start', 'mclose', null, 'pri') + '</div>';
   if (m.type === 'pad') {
     var p = byId(m.pid), ok = inkOk() && (m.ctx !== 'abn' || S.abnChoice);
     var ttl = m.ctx === 'sup' ? 'Supervising provider signature' : m.ctx === 'abn' ? 'ABN: the patient chooses and signs' : 'Consent: the patient signs';
@@ -833,7 +839,7 @@ function viewModal() {
 
 function view() {
   var m = S.mode;
-  return (m === 'signin' ? viewSignin() : m === 'tech' ? (S.tech.scr === 'visit' ? viewVisit() : viewTechList()) : viewDesk()) + viewModal() + (S.toast ? '<div id="toast"><span>' + esc(S.toast.msg) + '</span>' + (S.toast.undo ? '<button data-act="undo">Undo</button>' : '') + '</div>' : '');
+  return (m === 'signin' ? viewSignin() : m === 'tech' ? (S.tech.scr === 'visit' ? viewVisit() : S.tech.scr === 'build' ? viewTechBuild() : viewTechList()) : viewDesk()) + viewModal() + (S.toast ? '<div id="toast"><span>' + esc(S.toast.msg) + '</span>' + (S.toast.undo ? '<button data-act="undo">Undo</button>' : '') + '</div>' : '');
 }
 var lastKey = '', toastT = null;
 function render() {
@@ -902,6 +908,7 @@ var ACT = {
   tfilter: function (d) { S.tech.filter = d.v; },
   open: function (d) { var p = byId(d.id); S.tech.pid = d.id; S.tech.scr = 'visit'; S.tech.step = p.stage === 'done' ? 4 : 0; },
   tlist: function () { S.tech.scr = 'list'; },
+  tbuild: function () { S.tech.scr = 'build'; },
   step: function (d) { var i = Math.max(0, Math.min(4, Number(d.i))); S.tech.step = i; },
   set: function (d) {
     var p = curP(), f = steps(p).map[d.f]; if (!f || p.stage === 'done') return;
@@ -996,13 +1003,13 @@ var ACT = {
   ptWake: function () { var pt = S.si.pt; S.ink = []; S.inkCtx = ''; pt.idle = false; pt.i = 0; pt.dob = ''; pt.msg = ''; lastTouch = Date.now(); },
   /* desk */
   dtab: function (d) { S.desk.tab = d.v; },
-  schedLoad: function () {
-    S.desk.sched = { state: 'reading', rows: [] };
+  schedLoad: function (d) {
+    S.desk.sched = { state: 'reading', rows: [], src: d && d.src };
     setTimeout(function () {
       if (S.desk.sched.state !== 'reading') return;
       var rows = S.P.filter(function (p) { return /^p\d+$/.test(p.id); }).map(function (p) { return { time: p.time, last: p.last, first: p.first, dob: p.dob, acct: p.acct, test: p.test, st: 'dup' }; });
       SAMPLE.forEach(function (r) { var o = {}; Object.keys(r).forEach(function (k) { o[k] = r[k]; }); o.st = 'new'; rows.push(o); });
-      S.desk.sched = { state: 'read', rows: rows }; render();
+      S.desk.sched = { state: 'read', rows: rows, src: S.desk.sched.src }; render();
     }, 1100);
   },
   schedDob: function (d) { S.desk.sched.rows[Number(d.i)].dobPick = d.v; },
