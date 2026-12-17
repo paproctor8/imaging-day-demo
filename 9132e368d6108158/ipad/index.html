@@ -499,7 +499,7 @@ function steps(p) {
       H('Recovery and stress providers', 'One recovery row unless symptoms persist.'),
       N('Recovery heart rate', 72, 1, 'bpm'), N('Recovery systolic BP', 124, 2, 'mmHg'),
       T('End of monitoring', sp ? 106 : 34), Sg('Symptoms resolved', ['Resolved']),
-      Sg('Stress supervised by', [STAFF.sup], { id: 'sup', d: STAFF.sup, note: 'A provider on site. Never the reading physician, who reads remotely.' }),
+      Sg('Stress supervised by', [STAFF.sup], { id: 'sup', d: STAFF.sup, note: 'A provider on site.' }),
       Sg('Stress ECG interpreted by', [INT_SITE, INT_REMOTE], { id: 'int', d: INT_SITE, wide: true, note: 'On site: 93015. In the report: 93016, 93017 and 93018. Billing checks this against the signed report.' }),
       X('Deviation, repeat acquisition or motion (optional)', '', { opt: true, wide: true })
     ];
@@ -620,7 +620,7 @@ function viewTechList() {
       '<span>' + siChip(p) + (p.abn ? '<span class="chip purple">ABN</span>' : '') + (fg.length ? '<br>' + fg.map(function (x) { return '<span class="chip red">' + esc(x) + '</span>'; }).join('') : '') + '</span>' +
       '<span>' + st + (taskOpen(p) ? '<span class="chip amber">Row held open</span>' : '') + log + '</span></button>';
   });
-  h += '<div class="small muted" style="padding:6px 2px 14px"><span class="b">' + done + ' of ' + S.P.length + ' signed off.</span> Billing files a claim only when the signed report and the package are both in the chart. The reading physician reads remotely and does not use this app. A row with an open task stays open.</div></div></div>';
+  h += '<div class="small muted" style="padding:6px 2px 14px"><span class="b">' + done + ' of ' + S.P.length + ' signed off.</span> Billing files a claim only when the signed report and the package are both in the chart. A row with an open task stays open.</div></div></div>';
   return h;
 }
 
@@ -823,7 +823,7 @@ function deskFile() {
 function viewModal() {
   var m = S.modal; if (!m) return '';
   var h = '<div id="modal"><div class="mbox">';
-  if (m.type === 'welcome') h += '<div class="mh">NovaScribe Imaging: demo for AHVM</div><div class="mb"><p style="margin-top:0">One app for the imaging day, with no connection to eCW. Every patient here is made up. Nothing you tap is saved or sent, and Reset demo puts everything back.</p><div class="b">Things to try</div><ol class="steps"><li><span class="b">Tech iPad:</span> open Example, Ray (CCTA). Read his flagged answers, then walk the five steps. Step 3 has a hard stop until an eGFR is entered. Sign off and see the package.</li><li><span class="b">Sign-in iPad:</span> enter any PIN, pick Mockley, Eve or Placeholder, Dot (she has an ABN), hand the iPad over and answer as the patient.</li><li><span class="b">Desk PC:</span> load the sample schedule (the same builder opens on the Tech iPad from Build today\'s list, with Take photo), check in Fakename, Gus, and file a package from the To file list.</li><li><span class="b">Billing:</span> has its own page, the <a href="../billing/">billing dashboard demo</a>. There a study moves from Waiting on report to Ready to bill when billing does the report check from the signed report in eCW.</li></ol><p class="small" style="margin:8px 0 0">There is no screen for the reading physician. Reads are done remotely and the signed report goes to the chart in eCW; nobody who reads studies uses this app.</p><p class="small muted" style="margin-bottom:0">Best on an iPad held sideways. It also works with a mouse.</p></div><div class="mf">' + btn('Start', 'mclose', null, 'pri') + '</div>';
+  if (m.type === 'welcome') h += '<div class="mh">NovaScribe Imaging: demo for AHVM</div><div class="mb"><p style="margin-top:0">One app for the imaging day, with no connection to eCW. Every patient here is made up. Nothing you tap is saved or sent, and Reset demo puts everything back.</p><div class="b">Things to try</div><ol class="steps"><li><span class="b">Tech iPad:</span> open Example, Ray (CCTA). Read his flagged answers, then walk the five steps. Step 3 has a hard stop until an eGFR is entered. Sign off and see the package.</li><li><span class="b">Sign-in iPad:</span> enter any PIN, pick Mockley, Eve or Placeholder, Dot (she has an ABN), hand the iPad over and answer as the patient.</li><li><span class="b">Desk PC:</span> load the sample schedule (the same builder opens on the Tech iPad from Build today\'s list, with Take photo), check in Fakename, Gus, and file a package from the To file list.</li><li><span class="b">Billing:</span> has its own page, the <a href="../billing/">billing dashboard demo</a>. There a study moves from Waiting on report to Ready to bill when billing does the report check from the signed report in eCW.</li></ol><p class="small muted" style="margin-bottom:0">Best on an iPad held sideways. It also works with a mouse.</p></div><div class="mf">' + btn('Start', 'mclose', null, 'pri') + '</div>';
   if (m.type === 'pad') {
     var p = byId(m.pid), ok = inkOk() && (m.ctx !== 'abn' || S.abnChoice);
     var ttl = m.ctx === 'sup' ? 'Supervising provider signature' : m.ctx === 'abn' ? 'ABN: the patient chooses and signs' : 'Consent: the patient signs';
