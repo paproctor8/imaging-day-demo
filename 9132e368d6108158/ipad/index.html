@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>NovaScribe Imaging (demo)</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.35;color:#17212B;background:#F3F5F8;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:disabled{cursor:default;opacity:.45}
+[data-act]{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+#banner{flex:none;background:#FFF3D9;color:#6B4300;font-size:12.5px;font-weight:600;text-align:center;padding:4px 10px;border-bottom:1px solid #EBD49B}
+#bar{flex:none;height:54px;background:#0F2A43;color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;white-space:nowrap}
+.logo i{display:inline-block;width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#35B6A6,#1466C8);position:relative}
+.logo i:after{content:"";position:absolute;left:7px;top:7px;width:12px;height:12px;border:2.5px solid #fff;border-radius:50%}
+.logo small{font-weight:600;font-size:11px;background:#F2A900;color:#3A2A00;padding:2px 7px;border-radius:99px}
+.logo em{font-style:normal;font-weight:500;font-size:13px;color:#B9C7D6}
+.modes{display:flex;background:#1B3B5A;border-radius:10px;padding:3px;gap:2px;margin:0 auto}
+.modes button{border:0;background:transparent;color:#C9D6E3;font-weight:600;font-size:14px;padding:0 14px;height:38px;border-radius:8px;white-space:nowrap}
+.modes button.on{background:#fff;color:#0F2A43}
+.barbtn{border:1px solid #6F88A2;background:transparent;color:#fff;border-radius:8px;height:36px;padding:0 11px;font-weight:600;font-size:13px;white-space:nowrap}
+#app{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #8A96A3;background:#fff;font-weight:600;font-size:15px}
+.btn.pri{background:#1466C8;border-color:#1466C8;color:#fff}
+.btn.good{background:#1B6B3A;border-color:#1B6B3A;color:#fff}
+.btn.warn{background:#B3261E;border-color:#B3261E;color:#fff}
+.btn.ghost{background:transparent;border-color:#C3CBD5;color:#33414F}
+.btn.sm{min-height:36px;padding:0 11px;font-size:13px;border-radius:8px}
+.btn.big{min-height:56px;font-size:17px;padding:0 24px}
+.btn.on{background:#1466C8;border-color:#1466C8;color:#fff}
+.btn.on.red{background:#B3261E;border-color:#B3261E}
+.chip{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap;background:#E6EAEE;color:#3D4A57}
+.chip.blue{background:#E1EDFB;color:#0B4A8F}.chip.green{background:#E0F3E7;color:#1B5E34}.chip.amber{background:#FFF0D2;color:#7A4B00}.chip.red{background:#FBE3E1;color:#9B1C15}.chip.solid{background:#0F2A43;color:#fff}.chip.teal{background:#DDF3F0;color:#0E5A52}.chip.purple{background:#EEE9F8;color:#4B3A7A}
+.tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11.5px;font-weight:600;background:#E6EAEE;color:#3D4A57;white-space:nowrap}
+.tag.pt{background:#DDF3F0;color:#0E5A52}.tag.fd{background:#EEE9F8;color:#4B3A7A}.tag.sc{background:#E1EDFB;color:#0B4A8F}.tag.late{background:#FFF0D2;color:#7A4B00}
+.muted{color:#5B6877}.small{font-size:13px}.b{font-weight:700}.red{color:#B3261E}.right{text-align:right}
+.card{background:#fff;border:1px solid #D9DFE7;border-radius:12px}
+.pad16{padding:16px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0}
+.page{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 20px 0}
+.pagehead{display:flex;align-items:flex-end;gap:14px;flex:none;margin-bottom:10px}
+.sp{flex:1}
+/* day list */
+.filters{display:flex;gap:6px}
+.filters button{min-height:36px;padding:0 13px;border-radius:99px;border:1px solid #C3CBD5;background:#fff;font-weight:600;font-size:13px}
+.filters button.on{background:#0F2A43;border-color:#0F2A43;color:#fff}
+.row{display:grid;grid-template-columns:74px minmax(170px,1.2fr) 112px minmax(130px,.9fr) minmax(170px,1.5fr) 150px;gap:10px;align-items:center;width:100%;min-height:70px;padding:8px 14px;margin:0 0 6px;background:#fff;border:1px solid #D9DFE7;border-radius:12px;text-align:left}
+.rowhead{display:grid;grid-template-columns:74px minmax(170px,1.2fr) 112px minmax(130px,.9fr) minmax(170px,1.5fr) 150px;gap:10px;padding:0 15px 5px;font-size:12px;font-weight:700;color:#5B6877;flex:none;text-transform:uppercase;letter-spacing:.03em}
+.row .nm{font-size:16px;font-weight:700;display:block}
+.row span{display:block}.row .chip,.row .tag{display:inline-block;margin:1px 3px 1px 0}
+/* visit */
+.vhead{flex:none;display:flex;align-items:center;gap:18px;padding:10px 20px;background:#fff;border-bottom:1px solid #D9DFE7}
+.vhead .n{font-size:22px;font-weight:700}.vhead .d{font-size:18px;font-weight:700}
+.vbody{flex:1;min-height:0;display:flex}
+.rail{width:226px;flex:none;padding:12px 10px 12px 14px;border-right:1px solid #D9DFE7;background:#ECEFF3}
+.rail button{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:6px 10px;margin:0 0 7px;border:1px solid #C3CBD5;border-radius:10px;background:#fff;text-align:left}
+.rail button.on{background:#0F2A43;border-color:#0F2A43;color:#fff}
+.rail button .num{font-size:17px;font-weight:700;width:24px;height:24px;border-radius:50%;background:#E6EAEE;color:#0F2A43;text-align:center;line-height:24px;flex:none;font-size:13px}
+.rail button.ok .num{background:#1B6B3A;color:#fff}
+.rail button span.t{display:block;font-weight:600;font-size:14px}.rail button span.s{display:block;font-size:12px;opacity:.8}
+.vmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.vtitle{flex:none;padding:12px 20px 8px}
+.vscroll{flex:1;padding:0 20px 14px}
+.vfoot{flex:none;display:flex;gap:10px;align-items:center;padding:10px 20px;border-top:1px solid #D9DFE7;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.f{background:#fff;border:1px solid #D9DFE7;border-radius:11px;padding:10px 12px;min-width:0}
+.f.wide,.fh,.stop{grid-column:1 / span 2}
+.f.flag{border-color:#B3261E;box-shadow:inset 3px 0 0 #B3261E}
+.fh{padding:8px 2px 0}.fh .l{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#33414F}
+.f .l{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-weight:600;font-size:14px;flex-wrap:wrap}
+.f .note{font-size:12.5px;color:#5B6877;margin-top:6px}.f .note.w{color:#B3261E;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:48px;min-height:44px;border-radius:10px;border:1px solid #8A96A3;background:#fff;font-size:22px;font-weight:600;padding:0}
+.stepper .v{min-width:64px;text-align:center;font-size:20px;font-weight:700}
+.tm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tm .v{font-size:18px;font-weight:700;min-width:84px}
+.inp{width:100%;min-height:44px;border:1px solid #8A96A3;border-radius:10px;padding:8px 12px;background:#fff;font-size:15px}
+.stop{background:#B3261E;color:#fff;border-radius:11px;padding:12px 14px;font-weight:600}
+.stop small{display:block;font-weight:500;font-size:13px;margin-top:3px;opacity:.95}
+.info{background:#E1EDFB;color:#0B3E78;border-radius:11px;padding:10px 14px;font-size:14px}
+.okbox{background:#E0F3E7;color:#174F2C;border-radius:11px;padding:12px 14px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#5B6877;padding:6px 8px;border-bottom:1px solid #D9DFE7}
+table.t td{padding:8px;border-bottom:1px solid #EDF0F4;vertical-align:middle}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+/* patient mode */
+.pt{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff}
+.pt-top{flex:none;display:flex;align-items:center;gap:18px;padding:12px 26px;border-bottom:1px solid #E4E9EF}
+.pt-top .hello{font-size:22px;font-weight:700}
+.prog{flex:1;height:10px;border-radius:99px;background:#E6EAEE;overflow:hidden}.prog div{height:100%;background:#35B6A6;border-radius:99px}
+.pt-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;padding:14px 40px;text-align:center}
+.pt-body:before,.pt-body:after{content:"";flex:1 0 0px}
+.pt-body.top:before{flex:0 0 0px}
+.pt-body>*{flex-shrink:0}
+.pt-q{font-size:32px;font-weight:700;line-height:1.25;max-width:860px;margin:0 0 8px}
+.pt-sub{font-size:19px;color:#4A5766;max-width:800px;margin:0 0 22px}
+.pt-ans{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.pt-ans button{min-width:210px;min-height:92px;padding:10px 26px;font-size:26px;font-weight:700;border-radius:18px;border:2px solid #8A96A3;background:#fff}
+.pt-ans button.on{background:#1466C8;border-color:#1466C8;color:#fff}
+.pt-ans.col{flex-direction:column;align-items:stretch;gap:10px}.pt-ans.col button{min-height:66px;font-size:22px;min-width:520px}
+.pt-foot{flex:none;display:flex;align-items:center;gap:14px;padding:12px 26px;border-top:1px solid #E4E9EF;font-size:16px;color:#4A5766}
+.keys{display:grid;grid-template-columns:repeat(3,92px);gap:10px;justify-content:center;margin-top:12px}
+.keys button{height:66px;border-radius:14px;border:1px solid #8A96A3;background:#fff;font-size:26px;font-weight:600}
+.dob{font-size:38px;font-weight:700;letter-spacing:.06em;margin:6px 0;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:14px;justify-content:center;margin:14px 0 4px}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid #0F2A43}.dots i.on{background:#0F2A43}
+.consent{max-width:900px;width:100%;text-align:left;font-size:17px;line-height:1.45;background:#F6F8FA;border:1px solid #D9DFE7;border-radius:14px;padding:14px 20px;margin-bottom:12px}
+.consent p{margin:0 0 8px}
+.padwrap{max-width:900px;width:100%;text-align:left}
+.padbox{position:relative;border:2px dashed #8A96A3;border-radius:14px;background:#fff}
+.padbox canvas{display:block;width:100%;height:150px;touch-action:none;border-radius:12px}
+.padbox .x{position:absolute;left:18px;right:18px;bottom:34px;border-bottom:1.5px solid #8A96A3;pointer-events:none}
+.padbox .hint{position:absolute;left:18px;bottom:8px;font-size:14px;color:#5B6877;pointer-events:none}
+.padrow{display:flex;gap:10px;margin-top:10px;align-items:center}
+.cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0F2A43;color:#fff;text-align:center;padding:30px}
+.staffpanel{max-width:760px;width:100%;margin:22px auto}
+.plist button{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:8px 16px;margin-bottom:8px;border:1px solid #D9DFE7;border-radius:12px;background:#fff;text-align:left}
+.demohint{font-size:13px;color:#7A4B00;background:#FFF3D9;border-radius:8px;padding:5px 10px;display:inline-block;margin-top:14px}
+/* desk */
+.desk{flex:1;min-height:0;display:flex;flex-direction:column}
+.tabs{flex:none;display:flex;gap:4px;padding:10px 20px 0;border-bottom:1px solid #D9DFE7;background:#fff}
+.tabs button{border:0;background:transparent;padding:10px 16px;font-weight:600;color:#5B6877;border-bottom:3px solid transparent;min-height:44px}
+.tabs button.on{color:#0F2A43;border-bottom-color:#1466C8}
+.cols{flex:1;min-height:0;display:flex;gap:16px;padding:14px 20px}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.drop{border:2px dashed #8A96A3;border-radius:14px;padding:18px;text-align:center;background:#FAFBFC}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid #C3CBD5;border-top-color:#1466C8;border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.frow{border-left:5px solid #8A96A3}.frow.amber{border-left-color:#E09B00;background:#FFFAEE}.frow.red{border-left-color:#B3261E;background:#FFF4F3}
+.folder{background:#fff;border:1px solid #D9DFE7;border-radius:12px;overflow:hidden}
+.folder .fh2{background:#ECEFF3;padding:8px 12px;font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center}
+.folder .fi{padding:7px 12px;border-top:1px solid #EDF0F4;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-word}
+.ficon{display:inline-block;width:18px;height:14px;border-radius:2px;background:#E6B84D;position:relative}.ficon:before{content:"";position:absolute;left:0;top:-3px;width:8px;height:4px;background:#E6B84D;border-radius:2px 2px 0 0}
+/* modal, toast */
+#modal{position:absolute;inset:0;background:rgba(15,42,67,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+.mbox{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:100%;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.mbox .mh{padding:16px 20px 8px;font-size:19px;font-weight:700}
+.mbox .mb{padding:4px 20px 12px;overflow-y:auto}
+.mbox .mf{padding:12px 20px 16px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #EDF0F4}
+#toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#14202B;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;display:flex;gap:12px;align-items:center;z-index:30;max-width:90%;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast button{border:1px solid #8FA3B8;background:transparent;color:#fff;border-radius:8px;min-height:34px;padding:0 10px;font-weight:600}
+.pkg{border:1px solid #8A96A3;border-radius:6px;background:#fff;padding:18px 20px;box-shadow:0 3px 10px rgba(0,0,0,.08);max-width:560px}
+.pkg .big{font-size:21px;font-weight:800;letter-spacing:.01em}
+.pkg .ft{border-top:1px solid #D9DFE7;margin-top:12px;padding-top:6px;font-size:11.5px;color:#5B6877;display:flex;justify-content:space-between}
+.mock{border:2px solid #8A96A3;border-radius:8px;background:#F4F4F1;padding:12px;font-size:13.5px}
+.mock .mk{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;align-items:center}
+.mock .bx{background:#fff;border:1px solid #9AA3AD;padding:5px 8px;border-radius:3px}
+ol.steps{margin:6px 0 0;padding-left:20px}ol.steps li{margin-bottom:5px}
+a{color:#1466C8}
+@media (max-width:1100px){.logo em{display:none}.modes button{padding:0 10px;font-size:13px}}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.f.wide,.fh,.stop{grid-column:1}.rail{width:170px}.cols{flex-direction:column;overflow-y:auto}}
+@media (max-width:760px){
+#bar{height:auto;flex-wrap:wrap;padding:8px 10px;gap:8px}
+.modes{order:3;width:100%;margin:0;overflow-x:auto}.modes button{flex:1}
+.logo{flex:1}
+.rowhead{display:none}.row{display:block}.row>span{margin-bottom:4px}
+.vhead{flex-wrap:wrap;gap:8px;padding:8px 12px}.vbody{flex-direction:column}
+.rail{width:auto;display:flex;gap:6px;overflow-x:auto;border-right:0;padding:8px;flex:none}.rail button{min-width:132px;margin:0}.rail>div{display:none}
+.page,.cols{padding-left:12px;padding-right:12px}.vscroll,.vtitle,.vfoot{padding-left:12px;padding-right:12px}
+.pt-body{padding:12px 14px}.pt-q{font-size:24px}.pt-ans button{min-width:0;flex:1 1 40%;font-size:21px;min-height:72px}.pt-ans.col button{min-width:0;width:100%}
+.keys{grid-template-columns:repeat(3,76px)}.keys button{height:56px}
+.tabs{overflow-x:auto;padding:6px 10px 0}.tabs button{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div id="banner">Demo with made-up patients. Nothing is saved or sent.</div>
+<div id="bar">
+<div class="logo"><i></i>NovaScribe Imaging <small>Demo</small> <em>AHVM imaging day</em></div>
+<div class="modes" id="modes"></div>
+<button class="barbtn" data-act="help">What to try</button>
+<button class="barbtn" data-act="reset">Reset demo</button>
+</div>
+<div id="app"></div>
+<noscript><p style="padding:20px">This demo needs JavaScript.</p></noscript>
+<script>
+'use strict';
+/* NovaScribe Imaging demo. Made-up patients only. Nothing is stored or sent: all state is in memory. */
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var fmt = function (m) { m = ((Math.round(m) % 1440) + 1440) % 1440; var h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + ':' + (mm < 10 ? '0' : '') + mm + ' ' + (h < 12 ? 'AM' : 'PM'); };
+var toMin = function (s) { var r = /^(\d+):(\d+) (AM|PM)$/.exec(s || ''); if (!r) return 0; return (Number(r[1]) % 12 + (r[3] === 'PM' ? 12 : 0)) * 60 + Number(r[2]); };
+var now = function () { var d = new Date(); return fmt(d.getHours() * 60 + d.getMinutes()); };
+
+var DAY = 'Thu, Dec 17, 2026', DOS = '12/17/2026';
+var STAFF = { tech: 'Tess Rivers, RT', tech2: 'Cal Stone, CNMT', nurse: 'Kit Meadows, RN', desk: 'Jo Field', docs: 'Robin Lake', sup: 'Dr. Ellis Northgate', reader: 'Dr. Mara Southwell' };
+var ORD = ['Dr. Owen Eastman', 'Dr. Priya Westfield'];
+var PAYERS = ['Medicare', 'BCBS of Alabama', 'UnitedHealthcare', 'Humana', 'VIVA Health', 'Self-pay'];
+var TESTS = {
+  CAC: { name: 'Calcium score', long: 'CT calcium score', folder: 'X-Ray Documents', img: '4DM' },
+  CCTA: { name: 'CCTA', long: 'Coronary CTA with contrast', folder: 'X-Ray Documents', img: 'VidiStar' },
+  PET: { name: 'PET', long: 'PET/CT myocardial perfusion, rest and stress', folder: 'PET/CT', img: '4DM' },
+  SPECT: { name: 'SPECT', long: 'SPECT myocardial perfusion, rest and stress', folder: 'Nuclear Reports', img: '4DM' }
+};
+var DXL = {
+  'Z13.6': 'Encounter for screening for cardiovascular disorders', 'E78.5': 'Hyperlipidemia, unspecified',
+  'Z82.49': 'Family history of ischemic heart disease', 'R07.9': 'Chest pain, unspecified', 'R07.89': 'Other chest pain',
+  'R07.2': 'Precordial pain', 'R06.02': 'Shortness of breath', 'I20.9': 'Angina pectoris, unspecified',
+  'I25.10': 'Coronary artery disease of native artery, no angina', 'I25.119': 'Coronary artery disease of native artery with angina',
+  'R94.31': 'Abnormal electrocardiogram', 'R94.39': 'Abnormal result of other cardiovascular function study', 'I44.7': 'Left bundle-branch block, unspecified'
+};
+var DXS = {
+  CAC: ['Z13.6', 'E78.5', 'Z82.49'], CCTA: ['R07.9', 'R07.89', 'R07.2', 'R06.02', 'I20.9', 'I25.10', 'R94.31'],
+  PET: ['I25.10', 'I25.119', 'I20.9', 'R07.9', 'R06.02', 'R94.31', 'R94.39'], SPECT: ['R07.9', 'R07.89', 'R06.02', 'I20.9', 'I25.10', 'R94.31', 'I44.7']
+};
+var CONSENT = {
+  CAC: ['This is a CT scan of your heart without any dye. It takes a few minutes. You lie flat and hold your breath for about 10 seconds.', 'The scan uses a small amount of X-ray radiation. Tell the staff if you could be pregnant.', 'I have read this, my questions were answered, and I agree to have the scan.'],
+  CCTA: ['This is a CT scan of your heart arteries. A small IV is placed in your arm and X-ray dye (contrast) is injected. You may feel warm for a few seconds.', 'You may be given a pill to slow your heart rate and a tablet under your tongue to open the arteries. These can cause a brief headache or lightheadedness.', 'Risks include a reaction to the dye, leaking of dye at the IV site, and a small amount of X-ray radiation. Staff are trained and equipped to treat a reaction.', 'I have read this, my questions were answered, and I agree to have the scan.'],
+  PET: ['This is a PET scan of blood flow to your heart. A small IV is placed in your arm. A short-lived tracer is given at rest and again after a medicine that stresses the heart for a few minutes.', 'The stress medicine can cause flushing, shortness of breath, chest discomfort or a headache. These usually pass within minutes. A medicine to reverse it is on hand.', 'Serious problems are rare. A provider supervises the stress part of the test. The scan uses a small amount of radiation.', 'I have read this, my questions were answered, and I agree to have the test.'],
+  SPECT: ['This is a nuclear scan of blood flow to your heart. A small IV is placed in your arm. A tracer is given at rest and again with stress, and pictures are taken after each.', 'The stress is either walking on a treadmill or a medicine that stresses the heart for a few minutes. Either can cause shortness of breath, chest discomfort, flushing or a headache.', 'Serious problems are rare. A provider supervises the stress part of the test. The scan uses a small amount of radiation.', 'I have read this, my questions were answered, and I agree to have the test.']
+};
+var CPT = {
+  '75571': 'CT heart, calcium score', '75574': 'CT angiography, heart and coronary arteries', '75577': 'Coronary plaque analysis', '75580': 'FFR-CT',
+  'Q9967': 'Low osmolar contrast, per mL', '78431': 'PET perfusion with CT, rest and stress', '+78434': 'PET flow quantification (add-on)',
+  '93015': 'Stress test, complete', '93016': 'Stress test, supervision only', '93017': 'Stress test, tracing only', '93018': 'Stress test, interpretation only',
+  'J2785': 'Regadenoson, per 0.1 mg', 'A9555': 'Rubidium Rb-82, per study dose', 'A9500': 'Tc-99m sestamibi, per study dose', 'J0280': 'Aminophylline, up to 250 mg',
+  '78452': 'SPECT perfusion, rest and stress', '78451': 'SPECT perfusion, single study'
+};
+
+function fakeSig(seed) {
+  var a = [], i, x;
+  for (i = 0; i <= 44; i++) { x = 0.08 + i * 0.018; a.push([x, 0.5 + 0.26 * Math.sin(i * 0.55 + seed) * Math.cos(i * 0.21 + seed * 2)]); }
+  return [a];
+}
+function sigSvg(s, w, h) {
+  if (!s) return '';
+  return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 200 60" aria-label="Signature">' + s.map(function (st) {
+    return '<polyline fill="none" stroke="#14202B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' + st.map(function (p) { return (p[0] * 200).toFixed(1) + ',' + (p[1] * 60).toFixed(1); }).join(' ') + '"/>';
+  }).join('') + '</svg>';
+}
+
+function mkP(o) {
+  var p = { vals: {}, qsrc: {}, late: {}, stage: 'sched', si: { state: 'none', pos: 1, consent: null, consentQ: false, abn: null, confirm: null }, sig: {}, pkg: null, read: null, abn: false, auth: '', h: 68, w: 180, hr: 68, sys: 128, dia: 76 };
+  Object.keys(o).forEach(function (k) { p[k] = o[k]; });
+  if (p.pre) {
+    p.stage = 'done';
+    QS(p).forEach(function (q) { if (p.vals[q.id] === undefined) p.vals[q.id] = q.ok; p.qsrc[q.id] = 'Patient'; });
+    p.si = { state: 'done', pos: 1, consent: { s: fakeSig(p.time), at: fmt(p.time - 12) }, consentQ: false, abn: p.abn ? { choice: 1, s: fakeSig(p.time + 1), at: fmt(p.time - 11) } : null, confirm: { s: fakeSig(p.time + 2), at: fmt(p.time - 10) } };
+    p.sig = { tech: { by: STAFF.tech, at: fmt(p.time + 58) } };
+    if (p.test !== 'CAC') p.sig.sup = { by: STAFF.sup, at: fmt(p.time + 61), s: fakeSig(p.time + 3) };
+  }
+  return p;
+}
+function fresh() {
+  var P = [
+    mkP({ id: 'p1', time: 420, last: 'Blank', first: 'Zed', sex: 'M', dob: '12/12/1960', acct: '900100', test: 'CAC', payer: 'Self-pay', ord: ORD[1], dx: 'Z13.6', pre: true, pkg: { state: 'filed', since: '8:02 AM', by: STAFF.docs, at: '9:10 AM' }, read: { by: STAFF.reader, at: '8:40 AM', dx: 'Z13.6' } }),
+    mkP({ id: 'p2', time: 450, last: 'Sample', first: 'Otto', sex: 'M', dob: '01/01/1950', acct: '900101', test: 'PET', payer: 'Medicare', ord: ORD[1], dx: 'I25.10', pre: true, h: 70, w: 212, hr: 66, pkg: { state: 'filed', since: '8:34 AM', by: STAFF.docs, at: '9:12 AM' }, read: { by: STAFF.reader, at: '10:05 AM', dx: 'I25.10' } }),
+    mkP({ id: 'p3', time: 495, last: 'Demo', first: 'Ima', sex: 'F', dob: '02/02/1948', acct: '900102', test: 'SPECT', payer: 'BCBS of Alabama', auth: 'BA-0000102', ord: ORD[0], dx: 'R06.02', pre: true, h: 63, w: 158, hr: 72, pkg: { state: 'tofile', since: '10:40 AM' }, read: null }),
+    mkP({ id: 'p4', time: 540, last: 'Test', first: 'Pam', sex: 'F', dob: '03/03/1952', acct: '900103', test: 'CAC', payer: 'Medicare', abn: true, ord: ORD[1], dx: 'Z13.6', pre: true, pkg: { state: 'filed', since: '10:01 AM', by: STAFF.docs, at: '10:44 AM' }, read: { by: STAFF.reader, at: '10:30 AM', dx: 'Z13.6' } }),
+    mkP({ id: 'p5', time: 560, last: 'Tryout', first: 'Bea', sex: 'F', dob: '09/09/1959', acct: '900109', test: 'CCTA', payer: 'Humana', auth: 'HU-0000109', ord: ORD[0], dx: 'R07.9', pre: true, vals: { outcome: 'Stopped early', reason: 'IV infiltrated before contrast. No contrast given.', cv: 0, 'Nitroglycerin 0.4 mg SL': 'Not given', 'Reason not given': 'Other' }, pkg: { state: 'filed', since: '10:22 AM', by: STAFF.docs, at: '10:46 AM' }, read: { by: STAFF.reader, at: '10:50 AM', dx: 'R07.9' } }),
+    mkP({ id: 'p6', time: 585, last: 'Example', first: 'Ray', sex: 'M', dob: '04/04/1961', acct: '900104', test: 'CCTA', payer: 'BCBS of Alabama', auth: 'BA-0000104', ord: ORD[0], dx: 'R07.89', stage: 'in', h: 71, w: 198, hr: 64 }),
+    mkP({ id: 'p7', time: 630, last: 'Mockley', first: 'Eve', sex: 'F', dob: '05/05/1947', acct: '900105', test: 'SPECT', payer: 'Medicare', ord: ORD[1], dx: 'R07.9', stage: 'in', h: 62, w: 149, hr: 70 }),
+    mkP({ id: 'p8', time: 675, last: 'Placeholder', first: 'Dot', sex: 'F', dob: '06/06/1955', acct: '900106', test: 'CAC', payer: 'Medicare', abn: true, ord: ORD[1], dx: 'Z13.6', stage: 'in', h: 64, w: 162 }),
+    mkP({ id: 'p9', time: 750, last: 'Fakename', first: 'Gus', sex: 'M', dob: '07/07/1957', acct: '900107', test: 'PET', payer: '', ord: '', dx: '', h: 69, w: 240, hr: 74 }),
+    mkP({ id: 'p10', time: 795, last: 'Specimen', first: 'Nan', sex: 'F', dob: '08/08/1970', acct: '900108', test: 'CCTA', payer: '', ord: '', dx: '', h: 66, w: 150 })
+  ];
+  var ray = P[5];
+  ray.vals = { q_allergy: 'No', q_contrast: 'No', q_kidney: 'Not sure', q_met: 'Yes', q_pde: 'No', q_asthma: 'No', q_why: 'Chest pain or pressure' };
+  QS(ray).forEach(function (q) { ray.qsrc[q.id] = 'Patient'; });
+  ray.si = { state: 'done', pos: 1, consent: { s: fakeSig(5), at: '9:31 AM' }, consentQ: false, abn: null, confirm: { s: fakeSig(6), at: '9:33 AM' } };
+  var dot = P[7];
+  dot.vals = { q_allergy: 'No', q_flat: 'Yes' }; dot.qsrc = { q_allergy: 'Patient', q_flat: 'Patient' };
+  dot.si.state = 'prog'; dot.si.pos = 3;
+  return {
+    mode: 'tech', P: P, n: 20,
+    old: [
+      { id: 'o1', last: 'Pretend', first: 'Joy', dob: '10/10/1949', acct: '900088', test: 'SPECT', dos: '12/16/2026', age: 'amber', since: 'Waiting since yesterday, 2:14 PM' },
+      { id: 'o2', last: 'Notreal', first: 'Sue', dob: '11/11/1956', acct: '900071', test: 'CCTA', dos: '12/15/2026', age: 'red', since: 'Waiting 2 working days' },
+      { id: 'o3', last: 'Faux', first: 'Ned', dob: '01/02/1953', acct: '900066', test: 'PET', dos: '12/15/2026', age: 'back', since: 'Sent back by billing today, 9:02 AM: not found in the chart' }
+    ],
+    si: { scr: 'pin', pid: null, pt: null },
+    pin: { buf: '', ctx: 'staff' },
+    tech: { scr: 'list', pid: null, step: 0, filter: 'All' },
+    desk: { tab: 'list', sched: { state: 'none', rows: [] }, add: { name: '', dob: '', acct: '', time: '', test: 'CCTA', err: '' }, ci: null },
+    rd: { pid: null },
+    ink: [], inkCtx: '', modal: { type: 'welcome' }, toast: null
+  };
+}
+var S;
+
+/* ---------- patient questions ---------- */
+function QS(p) {
+  var YNS = ['Yes', 'No', 'Not sure'], q = [], t = p.test;
+  var add = function (id, short, text, flag, sub, opts) { q.push({ id: id, short: short, text: text, flag: flag, sub: sub || '', opts: opts || YNS, ok: opts ? opts[0] : (flag === 'No' ? 'Yes' : 'No') }); };
+  add('q_allergy', 'Medicine allergy', 'Are you allergic to any medicine?', 'Yes');
+  if (t === 'CCTA') {
+    add('q_contrast', 'Past reaction to X-ray dye', 'Have you ever had a reaction to X-ray dye (contrast)?', 'Yes');
+    add('q_kidney', 'Kidney disease or dialysis', 'Have you been told you have kidney disease, or are you on dialysis?', 'Yes');
+    add('q_met', 'Takes metformin', 'Do you take metformin for diabetes?', 'Yes', 'Other names: Glucophage, Janumet.');
+    add('q_pde', 'PDE-5 drug in last 2 days', 'In the last 2 days, have you taken Viagra, Cialis, Levitra or a similar medicine?', 'Yes', 'Other names: sildenafil, tadalafil, vardenafil.');
+    add('q_asthma', 'Asthma or wheezing', 'Do you have asthma or wheezing?', 'Yes');
+  }
+  if (t === 'PET' || t === 'SPECT') {
+    add('q_caf', 'Caffeine in last 12 hours', 'In the last 12 hours, have you had any caffeine?', 'Yes', 'Coffee, tea, soda, chocolate, energy drinks and some headache pills count. Decaf counts too.');
+    add('q_theo', 'Theophylline or dipyridamole', 'Do you take theophylline, aminophylline or dipyridamole?', 'Yes', 'Other names: Theo-24, Persantine, Aggrenox.');
+    add('q_asthma', 'Asthma or COPD', 'Do you have asthma or COPD?', 'Yes');
+    add('q_seiz', 'Seizure history', 'Have you ever had a seizure?', 'Yes');
+  }
+  if (t === 'SPECT') {
+    add('q_bb', 'Beta blocker taken today', 'Did you take a beta blocker today?', 'Yes', 'For example metoprolol, atenolol or carvedilol.');
+    add('q_walk', 'Can walk on a treadmill', 'Are you able to walk on a treadmill?', 'No');
+  }
+  if (t === 'CAC') add('q_flat', 'Can lie flat and hold breath', 'Can you lie flat on your back and hold your breath for 10 seconds?', 'No');
+  if (p.sex === 'F' && Number(String(p.dob).slice(-4)) >= 1966) add('q_preg', 'Pregnant or breastfeeding', 'Could you be pregnant, or are you breastfeeding?', 'Yes');
+  add('q_why', 'Why the patient thinks they are here', 'Why are you having this test today?', 'Not sure', '', ['Chest pain or pressure', 'Shortness of breath', 'A check my doctor ordered', 'Not sure']);
+  return q;
+}
+function isFlag(q, v) { return v !== undefined && v !== null && (v === 'Not sure' || v === q.flag); }
+function seq(p) { var a = [{ t: 'dob' }]; QS(p).forEach(function (q) { a.push({ t: 'q', q: q }); }); a.push({ t: 'consent' }); if (p.abn) a.push({ t: 'abn' }); a.push({ t: 'confirm' }, { t: 'thanks' }); return a; }
+function siCount(p) {
+  var qs = QS(p), have = qs.filter(function (q) { return p.vals[q.id] != null; }).length + (p.si.consent ? 1 : 0) + (p.abn && p.si.abn ? 1 : 0) + (p.si.confirm ? 1 : 0);
+  return { have: have, total: qs.length + 2 + (p.abn ? 1 : 0) };
+}
+function siChip(p) {
+  var s = p.si.state, c = siCount(p);
+  if (p.stage === 'sched') return '<span class="chip">Not checked in</span>';
+  if (s === 'done') return '<span class="chip green">Sign-in done</span>';
+  if (s === 'prog') return '<span class="chip blue">In progress, ' + c.have + ' of ' + c.total + '</span>';
+  if (s === 'help') return '<span class="chip red">Needs help</span>';
+  if (s === 'staff') return '<span class="chip amber">Staff will ask</span>';
+  return '<span class="chip">Not started</span>';
+}
+function needsAuth(p) { return p.test !== 'CAC' && !!p.payer && p.payer !== 'Medicare' && p.payer !== 'Self-pay'; }
+function authText(p) { return p.auth || (needsAuth(p) ? 'Missing' : (p.payer ? 'None needed' : 'Not entered yet')); }
+function abnText(p) {
+  if (!p.abn) return 'Not needed';
+  if (!p.si.abn) return 'Flagged by the front desk. Not signed yet.';
+  return (p.si.abn.choice === 3 ? 'Declined the test (option 3)' : 'Signed, option ' + p.si.abn.choice) + ' at ' + p.si.abn.at;
+}
+function taskOpen(p) { return p.vals.rx === 'Reaction' && p.vals.rxtask !== 'Done'; }
+function flags(p) {
+  var a = [];
+  if (p.stage !== 'sched' && authText(p) === 'Missing') a.push('No authorization number');
+  QS(p).forEach(function (q) { var v = p.vals[q.id]; if (isFlag(q, v)) a.push(q.short + ': ' + String(v).toLowerCase()); });
+  if (p.si.consentQ && !p.si.consent) a.push('Question about the consent');
+  if (p.si.abn && p.si.abn.choice === 3) a.push('ABN: declined the test');
+  if (taskOpen(p)) a.push('Task: add allergy in eCW');
+  return a;
+}
+function name(p) { return p.last + ', ' + p.first; }
+function byId(id) { for (var i = 0; i < S.P.length; i++) if (S.P[i].id === id) return S.P[i]; return null; }
+function fileName(p, dos) { return (p.last + ', ' + p.first).toUpperCase() + ' - DOB ' + p.dob.replace(/\//g, '-') + ' - ACCT ' + (p.acct || 'NONE') + ' - ' + TESTS[p.test].name + ' - ' + (dos || DOS).replace(/\//g, '-') + '.pdf'; }
+function docName(p, dos) { return (dos || DOS) + ' ' + TESTS[p.test].name + ' tech record and consent'; }
+function billStatus(p) {
+  if (p.stage !== 'done') return null;
+  if (p.vals.outcome === 'Stopped early') return ['Problem', 'red', 'Stopped early. Billing decides.'];
+  if (!p.read) return ['Waiting on report', 'amber', 'The reader has not confirmed the read.'];
+  if (!p.pkg || p.pkg.state !== 'filed') return ['Waiting on report', 'amber', 'Read confirmed. The package still waits to be filed in eCW.'];
+  return ['Ready to bill', 'green', 'Tech signed, read confirmed, package filed.'];
+}
+
+/* ---------- the visit: fields per step ---------- */
+function val(p, f) {
+  if (!f) return undefined;
+  if (f.calc) return f.calc();
+  var v = p.vals[f.id];
+  if (v !== undefined) return v;
+  return p.pre ? f.x : f.d;
+}
+function steps(p) {
+  var map = {}, YN = ['No', 'Yes'];
+  var g = function (id) { return val(p, map[id]); };
+  var mk = function (t, label, o) { var f = { t: t, label: label, id: label }; if (o) Object.keys(o).forEach(function (k) { f[k] = o[k]; }); if (f.x === undefined) f.x = f.d !== undefined ? f.d : (t === 's' && f.opts ? f.opts[0] : undefined); return f; };
+  var ext = function (a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); if (b) Object.keys(b).forEach(function (k) { o[k] = b[k]; }); return o; };
+  var H = function (label, sub) { return mk('h', label, { sub: sub || '' }); };
+  var A = function (label, v, src, o) { return mk('a', label, ext({ d: v, x: v, src: src }, o)); };
+  var Sg = function (label, opts, o) { return mk('s', label, ext({ opts: opts }, o)); };
+  var T = function (label, off, o) { return mk('t', label, ext({ x: fmt(p.time + off) }, o)); };
+  var N = function (label, base, step, unit, o) { return mk('n', label, ext({ x: base, step: step, unit: unit }, o)); };
+  var X = function (label, x, o) { return mk('x', label, ext({ x: x }, o)); };
+  var M = function (label, opts, o) { return mk('m', label, ext({ opts: opts, x: [opts[0]] }, o)); };
+  var Y = function (label, o) { return Sg(label, YN, ext({ warn: 'Yes' }, o)); };
+  var cac = p.test === 'CAC', ct = p.test === 'CCTA', sp = p.test === 'SPECT', pet = p.test === 'PET', T0 = TESTS[p.test];
+  var qs = QS(p);
+  var anyFlag = function () { return qs.some(function (q) { return isFlag(q, p.vals[q.id]); }); };
+
+  var s1 = [
+    H('From the schedule', 'Read from the schedule and confirmed by a person.'),
+    A('Date of service', DAY + ', ' + fmt(p.time), 'From the schedule'),
+    A('Study', T0.long, 'From the schedule'),
+    H('From the front desk', 'Entered at check-in.'),
+    A('Payer', p.payer || 'Not picked yet', 'Front desk'),
+    A('Authorization number', authText(p), 'Front desk', { bad: authText(p) === 'Missing' }),
+    A('Ordering provider', p.ord || 'Not picked yet', 'Front desk'),
+    A('Indication (ICD-10)', p.dx ? p.dx + ' ' + DXL[p.dx] : 'Not picked yet', 'Front desk'),
+    A('ABN', abnText(p), p.abn ? 'Front desk' : 'Rule'),
+    H('With the patient', p.si.state === 'done' ? 'Answered by the patient on a sign-in iPad. Read them before the patient walks in.' : 'The patient has not finished sign-in. Ask the open questions here, or hand them a sign-in iPad.'),
+    Sg('Two identifiers verified', ['Name and date of birth match'], { id: 'ident' })
+  ];
+  qs.forEach(function (q) {
+    s1.push(Sg(q.short, q.opts, { id: q.id, q: q, x: q.ok, src: p.qsrc[q.id] || '', wide: q.opts.length > 3, wnote: 'Confirm out loud with the patient.' }));
+  });
+  s1.push(Sg('Flagged answers confirmed out loud with the patient', ['Confirmed'], { id: 'flagok', wide: true, show: anyFlag }));
+  s1.push(p.si.consent ? A('Consent for ' + T0.name, 'Signed by finger at ' + p.si.consent.at, 'Patient')
+    : mk('b', 'Consent for ' + T0.name, { btn: 'Patient signs here', act: 'padOpen', ctx: 'consent', bad: true, sub: p.si.consentQ ? 'The patient has a question before signing. Answer it, then have them sign here.' : 'Not signed yet. The test section stays closed until it is signed.' }));
+  if (p.abn && !p.si.abn) s1.push(mk('b', 'ABN', { btn: 'Patient signs the ABN here', act: 'padOpen', ctx: 'abn', bad: true, sub: 'Flagged by the front desk. Not signed yet.' }));
+  if (p.si.state === 'done' && p.si.confirm) s1.push(A('Patient signed: my answers are correct', 'Signed by finger at ' + p.si.confirm.at, 'Patient'));
+
+  var bmi = function () { var h = g('ht'), w = g('wt'); return h && w ? (w * 703 / (h * h)).toFixed(1) : '--'; };
+  var s2 = [
+    H('Vitals', 'One set for the visit.'),
+    N('Height', p.h, 1, 'in', { id: 'ht' }), N('Weight', p.w, 1, 'lb', { id: 'wt' }),
+    A('BMI', '', 'Calculated', { calc: bmi }),
+    N('Baseline heart rate', p.hr, 1, 'bpm'),
+    N('Systolic blood pressure', p.sys, 2, 'mmHg'), N('Diastolic blood pressure', p.dia, 2, 'mmHg'),
+    T('Vitals taken at', -6),
+    Sg('Allergies and medicines reviewed with the patient', ['Reviewed']),
+    !cac && H('IV', 'Once per visit.'),
+    !cac && Sg('Gauge', ['18', '20', '22'], { x: ct ? '18' : '20' }), !cac && Sg('Side', ['Left', 'Right'], { x: 'Right' }),
+    !cac && Sg('Site', ['Antecubital', 'Forearm', 'Hand']), !cac && Sg('IV patent', ['Patent']),
+    H('Staff'),
+    !cac && Sg('Supervising provider', [STAFF.sup + ', on site', STAFF.sup + ', live video'], { wide: true }),
+    !cac && Sg('Second staff present', [STAFF.nurse, STAFF.tech2], { note: 'Confirms with a tap under their own login.' }),
+    A('Technologist', STAFF.tech, 'Login')
+  ];
+
+  var s3, ttl;
+  if (cac) {
+    ttl = 'Scan';
+    s3 = [H('Scan', 'No contrast, no drugs.'),
+      Sg('Able to lie flat and hold breath', ['Yes']),
+      A('Heart rate at scan', 'On the images. Not typed.', 'Scanner'),
+      Sg('Scan completed', ['Done']),
+      T('Scan done at', 20)];
+  } else if (ct) {
+    ttl = 'CT drugs and contrast';
+    var need = function () { return g('q_kidney') !== 'No' || g('q_met') === 'Yes'; };
+    var have = function () { var e = g('egfr'), d = g('egfrd'); return e !== undefined && e !== null && e !== '' && !!d; };
+    var stop = function () { return need() && !have(); };
+    var go = function () { return !stop(); };
+    var nok = function () { return g('q_pde') !== 'Yes' && g('as') !== 'Yes'; };
+    var bb = function () { var v = g('bb'); return !!v && v !== 'None'; };
+    var and = function (fn) { return function () { return go() && fn(); }; };
+    s3 = [
+      H('Kidney function', 'Staff look the result up in eCW and type it here. Best done the afternoon before.'),
+      A('Is an eGFR needed?', '', 'Rule', { wide: true, calc: function () { return need() ? 'Yes. The patient reported kidney disease or metformin, or was not sure.' : 'Not by the demo rule. You can still record one.'; }, note: 'AHVM has not set its own rule yet. This demo asks for one when the patient reports kidney disease or metformin, or is not sure.' }),
+      N('eGFR', 78, 1, 'mL/min', { id: 'egfr', opt: function () { return !need(); }, flagFn: function (v) { return typeof v === 'number' && v < 30; }, wnote: 'Below 30. Route to the supervising provider before contrast.' }),
+      X('eGFR result date', '12/09/2026', { id: 'egfrd', ph: 'MM/DD/YYYY', opt: function () { return !need(); }, note: 'Entered by ' + STAFF.tech + ', stamped when typed.' }),
+      mk('stop', 'Hard stop: an eGFR is needed before contrast.', { sub: 'Look it up in eCW and enter the value and its date above. The contrast section opens once both are in.', show: stop }),
+      H('Screening', 'From the chart and at the patient. Any Yes shows red.'),
+      Y('Severe aortic stenosis or HOCM', { id: 'as', wnote: 'Nitroglycerin is hidden.' }),
+      Y('Beta blocker caution: wheezing, decompensated HF, AV block or low BP', { id: 'bbc', wide: true, wnote: 'Route to the supervising provider before metoprolol.' }),
+      Sg('Rhythm today', ['Sinus', 'AF', 'Frequent ectopy', 'Paced'], { wide: true }),
+      Y('Prior stent or CABG', { id: 'cabg', wnote: 'Calcium score is hidden. Extend the range for grafts.' }),
+      Sg('Calcium score with this CCTA', ['Yes', 'No'], { id: 'cs', note: 'Not billed separately.', show: function () { return g('cabg') !== 'Yes'; } }),
+      mk('h', 'Rate control, nitroglycerin and contrast', { sub: 'Times come from the Now button.', show: go }),
+      Sg('Oral metoprolol', ['None', '25 mg', '50 mg', '100 mg'], { id: 'bb', x: '50 mg', wide: true, show: go }),
+      T('Metoprolol given at', 2, { show: and(bb) }),
+      N('Heart rate before scan', 58, 1, 'bpm', { show: go }),
+      Sg('Nitroglycerin 0.4 mg SL', ['Given', 'Not given'], { id: 'ntg', x: 'Given', show: and(nok), note: 'Not given must reach the report.' }),
+      A('Nitroglycerin', 'Hidden: PDE-5 drug, severe AS or HOCM. The report will say not given.', 'Rule', { show: and(function () { return !nok(); }) }),
+      T('Nitroglycerin given at', 24, { show: and(function () { return nok() && g('ntg') === 'Given'; }) }),
+      Sg('Reason not given', ['Low BP', 'Patient declined', 'Other'], { wide: true, show: and(function () { return nok() && g('ntg') === 'Not given'; }) }),
+      N('Contrast volume given', 70, 5, 'mL', { id: 'cv', show: go, note: 'The only contrast field. Becomes the Q9967 units.' }),
+      A('Contrast agent', 'Omnipaque 350 (fixed)', 'Rule', { show: go }),
+      A('Contrast lot and expiry', 'Lot DEMO-0001, exp 09/2028. Entered once today for this room.', 'Daily entry', { show: go }),
+      X('Deviation from protocol or limited quality (optional)', '', { opt: true, wide: true, show: go })
+    ];
+  } else {
+    ttl = 'Doses and stress';
+    var pharm = function () { return !sp || g('stype') !== 'Exercise'; };
+    var exer = function () { return sp && g('stype') !== 'Pharmacologic'; };
+    var two = function () { return g('proto') !== 'Stress only'; };
+    s3 = [
+      H('Before the stress', 'From the chart, the ECG and at the patient.'),
+      sp && Sg('Stress type', ['Exercise', 'Pharmacologic', 'Exercise changed to pharmacologic'], { id: 'stype', x: 'Pharmacologic', wide: true }),
+      sp && Sg('Reason for pharmacologic stress', ['Cannot exercise', 'LBBB or paced rhythm', 'Target heart rate not reached', 'Other'], { wide: true, show: pharm, note: 'Required by the Medicare policy for this test. Goes to the report.' }),
+      pet && Sg('PET in place of SPECT because', ['Body size', 'Inconclusive SPECT', 'Per the order'], { wide: true }),
+      Y('Wheezing now, AV block or sick sinus without pacemaker, or unstable symptoms', { id: 'unst', wide: true, wnote: 'Route to the supervising provider.' }),
+      Sg('Baseline ECG', sp ? ['Reviewed, no finding', 'LBBB', 'Paced', 'WPW', 'Resting ST depression or digoxin'] : ['Reviewed, no finding', 'LBBB', 'Paced', 'WPW'], { wide: true }),
+      H('Doses and stress', 'Times come from the Now button.'),
+      sp && Sg('Protocol', ['One-day rest then stress', 'One-day stress then rest', 'Two-day', 'Stress only'], { id: 'proto', d: 'One-day rest then stress', wide: true }),
+      sp ? A('Tracer', 'Tc-99m sestamibi. Set once today.', 'Daily entry') : Sg('Tracer', ['Rb-82', 'F-18 flurpiridaz'], { id: 'tr', d: 'Rb-82' }),
+      pet && N('Rest activity', 25, 1, 'mCi'), pet && T('Rest infusion at', 10),
+      pet && N('Stress activity', 25, 1, 'mCi'), pet && T('Stress infusion at', 24),
+      sp && N('Rest dose, assayed', 10, 0.5, 'mCi', { show: two }), sp && T('Rest dose injected at', 4, { show: two }),
+      sp && N('Stress dose, assayed', 30, 0.5, 'mCi'), sp && T('Stress dose injected at', 96),
+      sp && Sg('Doses injected by', [STAFF.tech2, STAFF.tech]),
+      sp && Sg('Exercise protocol', ['Bruce', 'Modified Bruce'], { show: exer }),
+      sp && N('Exercise duration', 7, 0.5, 'min', { show: exer }),
+      sp && Sg('Reason exercise stopped', ['Target HR', 'Fatigue', 'Dyspnea', 'Chest pain', 'ST change', 'Arrhythmia', 'BP drop', 'Patient request'], { wide: true, show: exer }),
+      Sg('Stress agent', ['Regadenoson 0.4 mg', 'Other agent'], { id: 'ag', d: 'Regadenoson 0.4 mg', show: pharm, note: 'Given adds J2785 x 4 with JZ.' }),
+      T('Stress agent given at', sp ? 95 : 22, { show: pharm }),
+      sp && Sg('Low-level exercise added', YN, { d: 'No', show: pharm }),
+      pet && Sg('Flow quantification acquired', ['Yes', 'No'], { id: 'flow', note: 'Yes adds +78434.' }),
+      N('Peak heart rate', 96, 1, 'bpm'), N('Systolic BP at peak', 118, 2, 'mmHg'), N('Lowest systolic BP', 104, 2, 'mmHg'),
+      M('Symptoms', ['None', 'Flushing', 'Dyspnea', 'Chest pain', 'Headache'], { wide: true }),
+      Y('ST change'), Y('Arrhythmia'),
+      Sg('Aminophylline', ['Not given', 'Given'], { id: 'ami', d: 'Not given', note: 'Given adds J0280 x 1.' }),
+      T('Aminophylline given at', sp ? 100 : 28, { show: function () { return g('ami') === 'Given'; } }),
+      H('Recovery and readers', 'One recovery row unless symptoms persist.'),
+      N('Recovery heart rate', 72, 1, 'bpm'), N('Recovery systolic BP', 124, 2, 'mmHg'),
+      T('End of monitoring', sp ? 106 : 34), Sg('Symptoms resolved', ['Resolved']),
+      Sg('Stress supervised by', [STAFF.sup, STAFF.reader], { id: 'sup', d: STAFF.sup }),
+      Sg('Stress ECG interpreted by', [STAFF.sup, STAFF.reader], { id: 'int', d: STAFF.sup, note: 'Same person: 93015. Different: 93016, 93017 and 93018.' }),
+      X('Deviation, repeat acquisition or motion (optional)', '', { opt: true, wide: true })
+    ];
+  }
+  var s4 = [
+    H('Close-out', 'The images tick is what the daily log trusts.'),
+    Sg('Study outcome', ['Completed', 'Stopped early'], { id: 'outcome', d: 'Completed', warn: 'Stopped early', wnote: 'Billing sees this with your one-line reason and decides how to bill.' }),
+    X('Reason stopped, in one line', '', { id: 'reason', wide: true, show: function () { return g('outcome') === 'Stopped early'; } }),
+    !cac && Sg('Contrast or drug reaction', ['None', 'Reaction'], { id: 'rx', warn: 'Reaction', wnote: 'Use the paper event record on the crash cart. Enter it here afterward.' }),
+    !cac && Sg('Task for the nurse: type the new allergy into the eCW chart', ['Done'], { id: 'rxtask', opt: true, wide: true, show: function () { return g('rx') === 'Reaction'; }, note: 'This task holds the log row open until it is ticked.' }),
+    ct && Y('Extravasation', { wnote: 'Record volume, site and action.' }),
+    !cac && N('Post-scan heart rate', p.hr - 2, 1, 'bpm'), !cac && N('Post-scan systolic BP', 122, 2, 'mmHg'), !cac && T('Post-scan vitals at', 44),
+    ct && N('Observed after beta blocker or nitroglycerin', 15, 5, 'min'),
+    !cac && Sg('IV removed', ['Out, site intact']),
+    !cac && Sg('Discharge instructions given', [ct ? (g('q_met') === 'Yes' ? 'Hydration, delayed reaction signs, metformin hold' : 'Hydration, delayed reaction signs') : 'Given'], { id: 'dc', wide: ct }),
+    Sg('Images sent and complete in ' + T0.img, ['Complete, count checked'], { id: 'img', wide: true, note: ct ? 'Check the slice count before you tick.' : '' }),
+    X('For billing (optional)', '', { id: 'bill', opt: true, wide: true, ph: 'For example: contrast wasted, 20 mL', note: 'A billing fact only. No clinical notes here.' })
+  ];
+  var all = [
+    { title: 'Arrival, questions and consent', short: 'Arrival', f: s1 },
+    { title: 'Vitals and IV', short: cac ? 'Vitals' : 'Vitals and IV', f: s2 },
+    { title: ttl, short: ttl, f: s3 },
+    { title: 'Close-out', short: 'Close-out', f: s4 },
+    { title: 'Sign-off and charges', short: 'Sign-off', f: [] }
+  ];
+  all.forEach(function (s) { s.f = s.f.filter(Boolean); s.f.forEach(function (f) { map[f.id] = f; }); });
+  return { all: all, g: g, map: map, stop: ct ? stop : function () { return false; } };
+}
+function fShown(f) { return !f.show || f.show(); }
+function fOpt(f) { return typeof f.opt === 'function' ? f.opt() : !!f.opt; }
+function fHas(p, f) { var v = val(p, f); return !(v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length)); }
+function fInput(f) { return f.t === 's' || f.t === 't' || f.t === 'n' || f.t === 'x' || f.t === 'm'; }
+function stepInfo(p, s) {
+  var need = 0, have = 0, miss = [];
+  s.f.forEach(function (f) { if (!fInput(f) || !fShown(f) || fOpt(f)) return; need++; if (fHas(p, f)) have++; else miss.push(f.label); });
+  return { need: need, have: have, miss: miss };
+}
+function lockReason(p, i) {
+  if (p.pre || i === 0) return '';
+  if (p.stage === 'sched') return 'Not checked in yet. The front desk checks the patient in first (Desk PC, Front desk check-in).';
+  if (i >= 2) {
+    if (authText(p) === 'Missing') return 'Hard stop: no authorization number. The front desk enters it at check-in before this scan can start.';
+    if (!p.si.consent) return 'Hard stop: the consent is not signed. Step 1 has the button for the patient to sign.';
+    if (p.abn && !p.si.abn) return 'Hard stop: the ABN is flagged and not signed. Step 1 has the button.';
+    if (p.si.abn && p.si.abn.choice === 3) return 'Hard stop: on the ABN the patient chose not to have the test.';
+    if (p.vals.q_preg === 'Yes') return 'Hard stop: possible pregnancy or breastfeeding. This needs a provider decision.';
+  }
+  return '';
+}
+function charges(p, g) {
+  var L = [], sp = p.test === 'SPECT', pet = p.test === 'PET';
+  var add = function (c, u, m) { L.push({ code: c, desc: CPT[c], units: u, mod: m || '' }); };
+  if (p.test === 'CAC') add('75571', 1, p.si.abn && p.si.abn.choice !== 3 ? 'GA' : '');
+  if (p.test === 'CCTA') {
+    add('75574', 1);
+    var cv = g('cv'); if (cv) add('Q9967', cv);
+    if (p.read && p.read.r77) add('75577', 1);
+    if (p.read && p.read.r80) add('75580', 1);
+  }
+  if (sp || pet) {
+    if (pet) { add('78431', 1); if (g('flow') === 'Yes') add('+78434', 1); }
+    else add(g('proto') === 'Stress only' ? '78451' : '78452', 1);
+    if (g('sup') && g('sup') === g('int')) add('93015', 1); else { add('93016', 1); add('93017', 1); add('93018', 1); }
+    var ph = !sp || g('stype') !== 'Exercise';
+    if (ph && g('ag') === 'Regadenoson 0.4 mg') add('J2785', 4, 'JZ');
+    if (pet) add('A9555', 2); else add('A9500', g('proto') === 'Stress only' ? 1 : 2);
+    if (g('ami') === 'Given') add('J0280', 1);
+  }
+  return L;
+}
+
+/* ---------- views ---------- */
+var TAGC = { 'Patient': 'pt', 'Tech asked': '', 'Front desk': 'fd', 'From the schedule': 'sc' };
+function tag(s) { return s ? '<span class="tag ' + (TAGC[s] || '') + '">' + esc(s) + '</span>' : ''; }
+function btn(label, act, data, cls, dis) {
+  var d = ''; if (data) Object.keys(data).forEach(function (k) { d += ' data-' + k + '="' + esc(data[k]) + '"'; });
+  return '<button class="btn ' + (cls || '') + '" data-act="' + act + '"' + d + (dis ? ' disabled' : '') + '>' + esc(label) + '</button>';
+}
+function fieldHtml(p, f) {
+  if (!fShown(f)) return '';
+  var t = f.t, v = val(p, f), has = fHas(p, f);
+  if (t === 'h') return '<div class="fh"><div class="l">' + esc(f.label) + '</div>' + (f.sub ? '<div class="small muted">' + esc(f.sub) + '</div>' : '') + '</div>';
+  if (t === 'stop') return '<div class="stop">' + esc(f.label) + '<small>' + esc(f.sub) + '</small></div>';
+  var flag = has && (f.q ? isFlag(f.q, v) : (f.flagFn ? f.flagFn(v) : f.warn === v));
+  var src = f.src; if (f.q && !src && has) src = 'Tech asked';
+  var o = '<div class="f' + (f.wide ? ' wide' : '') + (flag || f.bad ? ' flag' : '') + '"><div class="l"><span>' + esc(f.label) + '</span>' + tag(src) + (fOpt(f) && fInput(f) && !/optional/.test(f.label) ? '<span class="tag">optional</span>' : '') + '</div>';
+  var D = { f: f.id };
+  if (t === 'a') o += '<div class="' + (f.bad ? 'red b' : '') + '">' + esc(has ? v : '--') + '</div>';
+  if (t === 'b') o += '<div class="small red b" style="margin-bottom:8px">' + esc(f.sub) + '</div>' + btn(f.btn, f.act, { ctx: f.ctx }, 'pri');
+  if (t === 's') o += '<div class="opts">' + f.opts.map(function (x) { return btn(x, 'set', { f: f.id, v: x }, (v === x ? 'on' + ((f.q ? isFlag(f.q, x) : f.warn === x) ? ' red' : '') : '')); }).join('') + '</div>';
+  if (t === 'm') o += '<div class="opts">' + f.opts.map(function (x) { return btn(x, 'tog', { f: f.id, v: x }, (Array.isArray(v) && v.indexOf(x) >= 0 ? 'on' : '')); }).join('') + '</div>';
+  if (t === 't') o += '<div class="tm">' + btn('Now', 'now', D, 'pri') + '<span class="v">' + esc(has ? v : '--:--') + '</span>' + (has ? btn('-1 min', 'tadj', { f: f.id, d: -1 }, 'sm ghost') + btn('+1 min', 'tadj', { f: f.id, d: 1 }, 'sm ghost') : '') + (p.late[f.id] ? '<span class="tag late">entered later</span>' : '') + '</div>';
+  if (t === 'n') o += '<div class="stepper"><button data-act="num" data-f="' + esc(f.id) + '" data-d="-1" aria-label="Less">&minus;</button><span class="v">' + esc(has ? v : '--') + '</span><button data-act="num" data-f="' + esc(f.id) + '" data-d="1" aria-label="More">+</button><span class="muted">' + esc(f.unit || '') + '</span></div>';
+  if (t === 'x') o += '<input class="inp" type="text" autocomplete="off" data-inp="f:' + esc(f.id) + '" value="' + esc(has ? v : '') + '" placeholder="' + esc(f.ph || '') + '">';
+  var note = flag && f.wnote ? f.wnote : f.note;
+  if (note) o += '<div class="note' + (flag && f.wnote ? ' w' : '') + '">' + esc(note) + '</div>';
+  return o + '</div>';
+}
+
+function viewTechList() {
+  var fl = S.tech.filter, rows = S.P.filter(function (p) { return fl === 'All' || p.test === fl; });
+  var done = S.P.filter(function (p) { return p.stage === 'done'; }).length;
+  var h = '<div class="page"><div class="pagehead"><div><h1>Today\'s imaging list</h1><div class="small muted">' + DAY + '. Signed in: ' + esc(STAFF.tech) + '. This list is also the daily imaging log. Tap a patient to open the visit.</div></div><div class="sp"></div><div class="filters">' +
+    ['All', 'CAC', 'CCTA', 'PET', 'SPECT'].map(function (t) { return '<button data-act="tfilter" data-v="' + t + '" class="' + (fl === t ? 'on' : '') + '">' + (t === 'All' ? 'All tests' : TESTS[t].name) + '</button>'; }).join('') + '</div></div>';
+  h += '<div class="rowhead"><div>Time</div><div>Patient</div><div>Test</div><div>Payer, authorization</div><div>Sign-in and flagged answers</div><div>Visit and log</div></div><div class="scroll" data-sc="tl" style="flex:1">';
+  rows.forEach(function (p) {
+    var fg = flags(p), st, bs = billStatus(p);
+    if (p.stage === 'sched') st = '<span class="chip">Scheduled</span>';
+    else if (p.stage === 'in') st = p.started ? '<span class="chip solid">In progress</span>' : '<span class="chip blue">Checked in</span>';
+    else st = p.vals.outcome === 'Stopped early' ? '<span class="chip red">Stopped early</span>' : '<span class="chip green">Signed off</span>';
+    var log = '';
+    if (p.stage === 'done') log = '<span class="small muted">Package: ' + (p.pkg && p.pkg.state === 'filed' ? 'filed in eCW' : 'on the To file list') + '<br>Read: ' + (p.read ? 'confirmed' : 'waiting') + '</span>';
+    var a = authText(p);
+    h += '<button class="row" data-act="open" data-id="' + p.id + '"><span class="b">' + fmt(p.time) + '</span><span><span class="nm">' + esc(name(p)) + '</span><span class="small muted">DOB ' + p.dob + ' . Acct ' + esc(p.acct || 'none') + '</span></span><span class="b">' + TESTS[p.test].name + '</span>' +
+      '<span><span>' + esc(p.payer || 'Payer at check-in') + '</span><span class="small ' + (a === 'Missing' && p.stage !== 'sched' ? 'red b' : 'muted') + '">Auth: ' + esc(a) + '</span></span>' +
+      '<span>' + siChip(p) + (p.abn ? '<span class="chip purple">ABN</span>' : '') + (fg.length ? '<br>' + fg.map(function (x) { return '<span class="chip red">' + esc(x) + '</span>'; }).join('') : '') + '</span>' +
+      '<span>' + st + (taskOpen(p) ? '<span class="chip amber">Row held open</span>' : '') + log + '</span></button>';
+  });
+  h += '<div class="small muted" style="padding:6px 2px 14px"><span class="b">' + done + ' of ' + S.P.length + ' signed off.</span> Billing files a claim only when the report and the package are both in the chart. A row with an open task stays open.</div></div></div>';
+  return h;
+}
+
+function viewVisit() {
+  var p = byId(S.tech.pid), st = steps(p), i = S.tech.step, s = st.all[i], lock = lockReason(p, i), bs = billStatus(p);
+  var h = '<div class="vhead">' + btn('Today\'s list', 'tlist', null, 'ghost') + '<div class="n">' + esc(name(p)) + '</div><div class="d">DOB ' + p.dob + '</div><div class="small muted">Acct ' + esc(p.acct || 'none') + ' . ' + p.sex + '</div><div class="sp"></div><div class="right"><div class="b">' + esc(TESTS[p.test].long) + '</div><div class="small muted">' + fmt(p.time) + ' . ' + esc(STAFF.tech) + '</div></div></div><div class="vbody"><div class="rail">';
+  st.all.forEach(function (x, k) {
+    var inf = stepInfo(p, x), ok, sub;
+    if (k === 4) { ok = p.stage === 'done'; sub = ok ? 'Signed' : 'Not signed'; }
+    else { ok = inf.need > 0 && inf.have === inf.need; sub = inf.have + ' of ' + inf.need; if (k === 0 && !p.si.consent) { ok = false; sub = 'Consent open'; } }
+    var lk = lockReason(p, k);
+    h += '<button data-act="step" data-i="' + k + '" class="' + (k === i ? 'on' : '') + (ok ? ' ok' : '') + '"><span class="num">' + (ok ? '&#10003;' : (k + 1)) + '</span><span><span class="t">' + esc(x.short) + '</span><span class="s">' + (lk && k !== i ? 'Locked' : sub) + '</span></span></button>';
+  });
+  h += '<div class="small muted" style="margin-top:8px">A tag shows who entered a field: patient, front desk or the schedule. No tag means the tech taps it.</div></div><div class="vmain"><div class="vtitle"><h2>Step ' + (i + 1) + ' of 5. ' + esc(s.title) + '</h2></div><div class="vscroll scroll" data-sc="v' + i + '">';
+  if (lock) h += '<div class="stop">' + esc(lock) + (p.stage === 'sched' ? '' : '<small>Steps 3 to 5 stay closed until this is fixed.</small>') + '</div>';
+  else if (i < 4) {
+    var fg = i === 0 ? flags(p) : [];
+    if (fg.length) h += '<div class="stop" style="margin-bottom:9px">Answers that need action: ' + esc(fg.join('. ')) + '.</div>';
+    if (i === 0 && p.stage === 'sched') h += '<div class="info" style="margin-bottom:9px">Not checked in yet. The front desk checks the patient in on the Desk PC, then the visit opens here.</div>';
+    if (p.stage === 'done' && i < 4) h += '<div class="info" style="margin-bottom:9px">This study is signed off. The record is read-only.</div>';
+    h += '<div class="grid">' + s.f.map(function (f) { return fieldHtml(p, f); }).join('') + '</div>';
+  } else h += viewSign(p, st);
+  h += '</div><div class="vfoot">' + btn('Back', 'step', { i: i - 1 }, 'ghost', i === 0);
+  if (i < 4 && !lock && !p.pre && p.stage === 'in') h += btn('Demo shortcut: fill this step', 'fill', null, 'ghost sm');
+  h += '<div class="sp"></div>';
+  if (i < 4) { var inf = stepInfo(p, s); h += '<span class="small muted">' + (lock ? '' : inf.have + ' of ' + inf.need + ' entered') + '</span>' + btn('Next', 'step', { i: i + 1 }, 'pri', !!lockReason(p, i + 1)); }
+  else if (bs) h += '<span class="chip ' + bs[1] + '">Billing: ' + bs[0] + '</span>';
+  return h + '</div></div></div>';
+}
+
+function viewSign(p, st) {
+  var g = st.g, L = charges(p, g), h = '', miss = [], cac = p.test === 'CAC';
+  var stopped = g('outcome') === 'Stopped early';
+  st.all.slice(0, 4).forEach(function (s, k) { var inf = stepInfo(p, s); if (inf.miss.length) miss.push({ k: k, t: s.short, n: inf.miss.length, first: inf.miss[0] }); });
+  var blockers = [];
+  if (!p.pre) {
+    var lk = lockReason(p, 2); if (lk) blockers.push(lk);
+    if (st.stop() && !stopped) blockers.push('Hard stop: an eGFR is needed before contrast (step 3).');
+    if (stopped && !g('reason')) blockers.push('Stopped early: add the one-line reason in step 4.');
+  }
+  if (p.stage === 'done') {
+    h += '<div class="okbox" style="margin-bottom:10px"><div class="b" style="font-size:17px">Package ready. ' + (p.pkg.state === 'filed' ? 'Filed in eCW by ' + esc(p.pkg.by) + ' at ' + esc(p.pkg.at) + '.' : 'On the To file list.') + '</div><div class="small">The app built one PDF for this study. Documents duty uploads it to the chart in eCW and ticks Filed in eCW. Nothing was sent anywhere.</div><div style="margin-top:8px">' + (p.pkg.state === 'filed' ? '' : btn('Open the To file list (Desk PC)', 'goFile', null, 'sm')) + ' ' + btn('Open the reader view', 'goReader', { id: p.id }, 'sm') + '</div></div>';
+  }
+  h += '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start"><div style="flex:1;min-width:320px"><div class="card pad16"><div class="b">Charge lines</div><div class="small muted" style="margin-bottom:6px">Built from what was recorded, by a fixed table. Nobody fills in a superbill.</div><table class="t"><tr><th>Code</th><th>Description</th><th>Mod</th><th>Units</th></tr>' +
+    L.map(function (l) { return '<tr><td class="code">' + l.code + '</td><td>' + esc(l.desc) + '</td><td class="code">' + l.mod + '</td><td>' + l.units + '</td></tr>'; }).join('') + '</table>' +
+    '<div class="small muted" style="margin-top:8px">Diagnosis for every line: ' + esc(p.dx ? p.dx + ' ' + DXL[p.dx] : 'not picked') + '. The reader confirms it after the read.' + (p.test === 'CCTA' ? ' 75577 and 75580 are released by the reader, never by the tech.' : '') + (stopped ? ' Stopped early: billing decides how to bill.' : '') + '</div></div>';
+  h += '<div class="card pad16" style="margin-top:10px"><div class="b" style="margin-bottom:6px">Signatures</div>';
+  if (p.stage !== 'done') {
+    if (blockers.length) h += blockers.map(function (b) { return '<div class="stop" style="margin-bottom:8px">' + esc(b) + '</div>'; }).join('');
+    if (miss.length && !stopped) h += '<div class="info" style="margin-bottom:8px">Still open before sign-off:' + miss.map(function (m) { return '<div style="margin-top:6px">' + btn('Step ' + (m.k + 1), 'step', { i: m.k }, 'sm') + ' ' + esc(m.t) + ': ' + m.n + ' open, starting with "' + esc(m.first) + '"</div>'; }).join('') + '</div>';
+  }
+  var can = p.stage !== 'done' && !blockers.length && (stopped || !miss.length);
+  h += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="flex:1"><div class="b">Technologist</div><div class="small muted">' + (p.sig.tech ? 'Signed by ' + esc(p.sig.tech.by) + ' at ' + p.sig.tech.at : 'One tap under your own login.') + '</div></div>' + (p.sig.tech ? '<span class="chip green">Signed</span>' : btn('Sign as ' + STAFF.tech, 'signTech', null, 'pri', !can)) + '</div>';
+  if (!cac) h += '<div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="b">Supervising provider</div><div class="small muted">' + (p.sig.sup ? 'Signed by ' + esc(p.sig.sup.by) + ' at ' + p.sig.sup.at : 'One signature per study with stress or contrast.') + '</div></div>' + (p.sig.sup ? sigSvg(p.sig.sup.s, 120, 36) + '<span class="chip green">Signed</span>' : btn(STAFF.sup + ' signs', 'padOpen', { ctx: 'sup' }, 'pri', !p.sig.tech || p.stage === 'done')) + '</div>';
+  h += '</div></div>';
+  h += '<div style="flex:1;min-width:320px"><div class="small muted b" style="margin-bottom:6px">PAGE 1 OF THE PACKAGE' + (p.stage === 'done' ? '' : ' (PREVIEW, NOT CREATED YET)') + '</div>' + pkgPage(p, st) + '<div class="small muted" style="margin-top:8px">File name: <span class="code">' + esc(fileName(p)) + '</span></div></div></div>';
+  return h;
+}
+function pkgPage(p, st) {
+  var g = st.g, rows = [], fg = flags(p);
+  var add = function (k, v) { if (v !== undefined && v !== null && v !== '') rows.push('<tr><td class="muted" style="width:46%">' + esc(k) + '</td><td class="b">' + esc(v) + '</td></tr>'); };
+  add('Outcome', g('outcome') + (g('outcome') === 'Stopped early' && g('reason') ? ': ' + g('reason') : ''));
+  if (p.test === 'CCTA') { add('Contrast (Omnipaque 350)', (g('cv') || 0) + ' mL'); add('Oral metoprolol', g('bb')); add('Heart rate before scan', g('Heart rate before scan')); add('Nitroglycerin 0.4 mg SL', g('ntg') || 'Not given'); if (g('egfr')) add('eGFR', g('egfr') + ' on ' + (g('egfrd') || '')); }
+  if (p.test === 'PET' || p.test === 'SPECT') { add('Stress agent', p.test === 'SPECT' && g('stype') === 'Exercise' ? 'Exercise' : g('ag')); add('Peak heart rate', g('Peak heart rate')); add('Lowest systolic BP', g('Lowest systolic BP')); add('Symptoms', (g('Symptoms') || []).join(', ')); }
+  if (p.test === 'PET') add('Flow quantification', g('flow'));
+  add('Flagged answers', fg.length ? fg.join('; ') : 'None');
+  add('Consent', p.si.consent ? 'Signed ' + p.si.consent.at : 'Not signed');
+  if (p.abn) add('ABN', abnText(p));
+  var ft = esc(name(p).toUpperCase()) + ' . DOB ' + p.dob + ' . ACCT ' + esc(p.acct || 'NONE') + ' . ' + TESTS[p.test].name + ' . ' + DOS;
+  return '<div class="pkg"><div class="big">' + esc(name(p).toUpperCase()) + '</div><div class="big">DOB ' + p.dob + ' &nbsp; ACCT ' + esc(p.acct || 'NONE') + '</div><div class="b" style="margin:4px 0 8px">' + esc(TESTS[p.test].long) + ' . ' + DOS + '</div><div class="small b" style="border-top:1px solid #D9DFE7;padding-top:6px">Tech summary</div><table class="t" style="font-size:13px">' + rows.join('') + '</table>' +
+    '<div class="small" style="margin-top:8px">Tech: ' + (p.sig.tech ? esc(p.sig.tech.by) + ', ' + p.sig.tech.at : 'not signed') + (p.test === 'CAC' ? '' : '<br>Supervising: ' + (p.sig.sup ? esc(p.sig.sup.by) + ', ' + p.sig.sup.at : 'not signed')) + '</div><div class="small muted">Next pages: full worksheet, consent with signature' + (p.abn ? ', ABN' : '') + ', signature record.</div><div class="ft"><span>' + ft + '</span><span>page 1 of ' + (p.abn ? 5 : 4) + '</span></div></div>';
+}
+
+/* sign-in iPad */
+function pinPad(title, sub) {
+  var d = '', k = '';
+  for (var i = 0; i < 4; i++) d += '<i class="' + (i < S.pin.buf.length ? 'on' : '') + '"></i>';
+  [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(function (n) { k += '<button data-act="pin" data-d="' + n + '">' + n + '</button>'; });
+  k += '<button data-act="pinCancel" style="font-size:15px">' + (S.pin.ctx === 'exit' ? 'Cancel' : 'Clear') + '</button><button data-act="pin" data-d="0">0</button><button data-act="pinDel" style="font-size:15px">Delete</button>';
+  return '<div class="pt-body"><div class="pt-q" style="font-size:26px">' + esc(title) + '</div><div class="pt-sub" style="margin-bottom:4px">' + esc(sub) + '</div><div class="dots">' + d + '</div><div class="keys">' + k + '</div><div class="demohint">Demo: any 4 digits work.</div></div>';
+}
+function padBox(ctx, hint) {
+  if (S.inkCtx !== ctx) { S.ink = []; S.inkCtx = ctx; }
+  return '<div class="padbox"><canvas id="pad"></canvas><div class="x"></div><div class="hint">' + esc(hint) + '</div></div>';
+}
+var PTNAME = { CAC: 'calcium score scan', CCTA: 'heart CT scan', PET: 'heart PET scan', SPECT: 'nuclear stress test' };
+function signedBox(sg) { return '<div class="padwrap"><div class="okbox" style="display:flex;align-items:center;gap:14px;font-size:18px"><span class="b" style="flex:1">You signed this at ' + sg.at + '.</span>' + sigSvg(sg.s, 160, 48) + '</div><div class="padrow">' + btn('Sign again', 'ptResign', null, 'ghost') + '<div class="sp"></div>' + btn('Continue', 'ptNext', null, 'pri big') + '</div></div>'; }
+function inkOk() { var n = 0; S.ink.forEach(function (s) { n += s.length; }); return n >= 6; }
+function abnBody(p, big) {
+  var c = S.abnChoice || 0, o = ['I want the test. Bill Medicare. I may have to pay if Medicare does not.', 'I want the test, but do not bill Medicare. I will pay.', 'I do not want the test.'];
+  return '<div class="consent" style="' + (big ? '' : 'font-size:15px') + '"><p class="b">Advance Beneficiary Notice (ABN)</p><p>Medicare may not pay for: <span class="b">' + esc(TESTS[p.test].long) + '</span>. Reason: Medicare does not pay for this test when it is done as a screening.</p><p class="muted">Estimated cost: shown on the real form. Left out of this demo.</p><p class="b">Choose one:</p>' +
+    o.map(function (t, i) { return '<div style="margin-bottom:7px"><button class="btn ' + (c === i + 1 ? 'on' : '') + '" style="width:100%;text-align:left;padding:10px 14px;font-size:' + (big ? 18 : 15) + 'px" data-act="abnPick" data-v="' + (i + 1) + '">Option ' + (i + 1) + '. ' + esc(t) + '</button></div>'; }).join('') + '</div>';
+}
+function viewSignin() {
+  var si = S.si, h;
+  if (si.scr === 'pin') return '<div class="pt">' + pinPad('Staff PIN', 'Sign-in iPad. A staff member starts each patient.') + '</div>';
+  if (si.scr === 'list') {
+    var rows = S.P.filter(function (p) { return p.stage === 'in'; });
+    h = '<div class="pt scroll"><div class="staffpanel"><div class="pagehead"><div><h1>Checked in today</h1><div class="small muted">Tap the patient you are handing this iPad to.</div></div><div class="sp"></div>' + btn('Lock', 'siLock', null, 'ghost sm') + '</div><div class="plist">';
+    rows.forEach(function (p) { h += '<button data-act="siPick" data-id="' + p.id + '"><span style="flex:1"><span class="b" style="font-size:17px;display:block">' + esc(name(p)) + '</span><span class="small muted">DOB ' + p.dob + ' . ' + TESTS[p.test].name + ' at ' + fmt(p.time) + '</span></span>' + (p.abn ? '<span class="chip purple">ABN</span>' : '') + siChip(p) + '</button>'; });
+    if (!rows.length) h += '<div class="info">Nobody is checked in and waiting. Check a patient in on the Desk PC.</div>';
+    return h + '</div><div class="small muted">Only checked-in patients show here. Patients not checked in yet are on the Desk PC, Front desk check-in.</div></div></div>';
+  }
+  var p = byId(si.pid);
+  if (si.scr === 'hand') {
+    var c = siCount(p);
+    return '<div class="pt"><div class="pt-body"><div class="pt-q">' + esc(name(p)) + '</div><div class="pt-sub">DOB ' + p.dob + ' . ' + esc(TESTS[p.test].long) + ' at ' + fmt(p.time) + '<br>' + (c.have ? c.have + ' of ' + c.total + ' already done. The patient picks up where they stopped.' : c.total + ' short screens: questions, consent' + (p.abn ? ', ABN' : '') + ' and signature.') + '</div><div class="pt-ans">' + btn('Hand to patient', 'siHand', null, 'pri big') + '</div><div style="margin-top:16px;display:flex;gap:10px">' + btn('Staff will ask instead', 'siStaff', null, 'ghost') + btn('Back to the list', 'siList', null, 'ghost') + '</div><div class="small muted" style="margin-top:14px;max-width:620px">After the hand-over this iPad is locked to this patient and this visit. It shows the first name only, no list and no chart. A staff PIN exits.</div></div></div>';
+  }
+  /* patient mode */
+  var pt = si.pt, sq = seq(p), cur = sq[pt.i], c2 = siCount(p), pct = Math.round(100 * c2.have / c2.total);
+  if (S.pin.ctx === 'exit' && pt.exit) return '<div class="pt">' + pinPad('Staff PIN', 'Exit patient mode. Nothing the patient entered is lost.') + '</div>';
+  if (pt.idle) return '<div class="cover" data-act="ptWake"><div style="font-size:34px;font-weight:700">Touch to continue</div><div style="font-size:18px;margin-top:10px;opacity:.85">The screen was covered to keep your answers private.</div></div>';
+  if (pt.handback) return '<div class="pt"><div class="pt-body"><div class="pt-q">Please hand this iPad back to the staff.</div><div class="pt-sub">They will help you finish.</div>' + btn('Staff', 'ptStaff', null, 'ghost') + '</div></div>';
+  var top = '<div class="pt-top"><div class="hello">Hello, ' + esc(p.first) + '</div><div class="prog"><div style="width:' + pct + '%"></div></div>' + btn('Staff', 'ptStaff', null, 'ghost sm') + '</div>';
+  var foot = function (mid) { return '<div class="pt-foot">' + (pt.i > 1 && cur.t !== 'thanks' && cur.t !== 'dob' ? btn('Back', 'ptBack', null, 'ghost') : '') + '<div class="sp"></div><span>' + mid + '</span><div class="sp"></div><button class="btn ghost sm" data-act="ptIdle">Demo: show the idle cover</button></div>'; };
+  if (cur.t === 'dob') {
+    var d = pt.dob, show = (d.slice(0, 2) + '__').slice(0, 2) + ' / ' + (d.slice(2, 4) + '__').slice(0, 2) + ' / ' + (d.slice(4, 8) + '____').slice(0, 4), k = '';
+    [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(function (n) { k += '<button data-act="dobKey" data-d="' + n + '">' + n + '</button>'; });
+    k += '<span></span><button data-act="dobKey" data-d="0">0</button><button data-act="dobDel" style="font-size:15px">Delete</button>';
+    return '<div class="pt">' + top + '<div class="pt-body"><div class="pt-q">What is your date of birth?</div><div class="pt-sub" style="margin-bottom:0">Month, day, then the 4-digit year.</div><div class="dob">' + show + '</div>' + (pt.msg ? '<div class="red b" style="font-size:18px">' + esc(pt.msg) + '</div>' : '') + '<div class="keys">' + k + '</div><div class="demohint">Demo hint: this made-up patient was born ' + p.dob + '. Two wrong tries hand the iPad back to staff.</div></div></div>';
+  }
+  if (cur.t === 'q') {
+    var q = cur.q, v = p.vals[q.id], qi = pt.i, nq = QS(p).length;
+    return '<div class="pt">' + top + '<div class="pt-body"><div class="pt-q">' + esc(q.text) + '</div>' + (q.sub ? '<div class="pt-sub">' + esc(q.sub) + '</div>' : '') + '<div class="pt-ans' + (q.opts.length > 3 ? ' col' : '') + '">' + q.opts.map(function (o) { return '<button data-act="ans" data-v="' + esc(o) + '" class="' + (v === o ? 'on' : '') + '">' + esc(o) + '</button>'; }).join('') + '</div></div>' + foot('Question ' + qi + ' of ' + nq) + '</div>';
+  }
+  if (cur.t === 'consent') {
+    return '<div class="pt">' + top + '<div class="pt-body top scroll" data-sc="pc"><div class="pt-q" style="font-size:25px">Consent for your ' + PTNAME[p.test] + '</div><div class="consent">' + CONSENT[p.test].map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' + (p.si.consent ? signedBox(p.si.consent) : '<div class="padwrap">' + padBox('ptConsent', 'Sign here with your finger') + '<div class="padrow">' + btn('Clear', 'padClear', null, 'ghost') + btn('I have a question before I sign', 'consentQ', null, 'ghost') + '<div class="sp"></div><button class="btn pri big" id="padok" data-act="ptSign"' + (inkOk() ? '' : ' disabled') + '>Sign and continue</button></div></div>') + '</div>' + foot('Consent') + '</div>';
+  }
+  if (cur.t === 'abn') {
+    return '<div class="pt">' + top + '<div class="pt-body top scroll" data-sc="pa">' + (p.si.abn ? '<div class="consent"><p class="b">Advance Beneficiary Notice (ABN)</p><p>You chose option ' + p.si.abn.choice + '.</p></div>' + signedBox(p.si.abn) : abnBody(p, true) + '<div class="padwrap">' + padBox('ptAbn', 'Sign here with your finger') + '<div class="padrow">' + btn('Clear', 'padClear', null, 'ghost') + '<div class="sp"></div><button class="btn pri big" id="padok" data-act="ptSign"' + (inkOk() && S.abnChoice ? '' : ' disabled') + '>Sign and continue</button></div></div>') + '</div>' + foot('Medicare notice') + '</div>';
+  }
+  if (cur.t === 'confirm') {
+    return '<div class="pt">' + top + '<div class="pt-body top scroll" data-sc="pf"><div class="pt-q" style="font-size:25px">Please check your answers</div><div class="consent" style="font-size:17px">' + QS(p).map(function (q) { return '<div style="display:flex;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid #E4E9EF"><span style="flex:1">' + esc(q.text) + '</span><span class="b">' + esc(p.vals[q.id] || 'No answer') + '</span>' + btn('Change', 'ptEdit', { q: q.id }, 'sm ghost') + '</div>'; }).join('') + '</div><div class="padwrap"><div class="b" style="font-size:18px;margin-bottom:6px">My answers are correct.</div>' + padBox('ptConfirm', 'Sign here with your finger') + '<div class="padrow">' + btn('Clear', 'padClear', null, 'ghost') + '<div class="sp"></div><button class="btn pri big" id="padok" data-act="ptSign"' + (inkOk() ? '' : ' disabled') + '>Sign and finish</button></div></div></div>' + foot('Last step') + '</div>';
+  }
+  return '<div class="pt"><div class="pt-body"><div style="width:96px;height:96px;border-radius:50%;background:#E0F3E7;color:#1B6B3A;font-size:54px;line-height:96px;margin-bottom:18px">&#10003;</div><div class="pt-q">Thank you, ' + esc(p.first) + '.</div><div class="pt-sub">Please hand this iPad back to the front desk.</div>' + btn('Staff', 'ptStaff', null, 'ghost') + '<div class="small muted" style="margin-top:16px">Your answers have left this screen. Staff wipe the iPad before the next patient.</div></div></div>';
+}
+
+/* desk PC */
+function viewDesk() {
+  var t = S.desk.tab, n = toFile().length;
+  var h = '<div class="desk"><div class="tabs">' + [['list', 'Day list builder'], ['checkin', 'Front desk check-in'], ['file', 'To file (Documents duty)' + (n ? ' . ' + n : '')]].map(function (x) { return '<button data-act="dtab" data-v="' + x[0] + '" class="' + (t === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '<div class="sp"></div><a class="small" href="../billing/" style="align-self:center;padding:0 6px">Billing has its own page: open the billing dashboard demo</a></div>';
+  return h + (t === 'list' ? deskList() : t === 'checkin' ? deskCheckin() : deskFile()) + '</div>';
+}
+function deskList() {
+  var sc = S.desk.sched, a = S.desk.add, h = '<div class="cols"><div class="col scroll" data-sc="dl1" style="flex:1.25"><h2>1. Bring in the schedule</h2><div class="small muted" style="margin:2px 0 8px">Save the imaging schedule from eCW as a PDF and drop it here, or paste its text. No photos. A person confirms every row.</div>';
+  if (sc.state === 'none') h += '<div class="drop"><div class="b" style="font-size:16px">Drop the schedule PDF here</div><div class="small muted" style="margin:4px 0 10px">In this demo, use the sample.</div>' + btn('Load sample schedule', 'schedLoad', null, 'pri') + '<div style="margin-top:12px"><textarea class="inp" rows="2" data-inp="paste" placeholder="Or paste the schedule text here"></textarea><div style="margin-top:6px">' + btn('Read pasted text', 'schedLoad', null, 'sm') + '</div></div></div>';
+  else if (sc.state === 'reading') h += '<div class="drop"><span class="spin"></span><span class="b">Reading AHVM-imaging-schedule-sample.pdf, 2 pages</span></div>';
+  else {
+    var nw = sc.rows.filter(function (r) { return r.st === 'new'; }), ok = sc.rows.filter(function (r) { return r.st === 'ok'; }).length, dup = sc.rows.filter(function (r) { return r.st === 'dup'; }).length;
+    h += '<div class="okbox" style="margin-bottom:8px"><span class="b">' + sc.rows.length + ' rows read.</span> ' + dup + ' are already on today\'s list and were not added twice. ' + (nw.length ? nw.length + ' new rows wait for a person to confirm.' : 'All new rows are confirmed (' + ok + ').') + '</div><div class="card"><table class="t"><tr><th>Time</th><th>Patient</th><th>Date of birth</th><th>Acct</th><th>Test</th><th></th></tr>';
+    sc.rows.forEach(function (r, i) {
+      var act = r.st === 'dup' ? '<span class="chip">Already on the list</span>' : r.st === 'ok' ? '<span class="chip green">Confirmed</span>' : btn('Confirm', 'schedOk', { i: i }, 'sm pri', !!r.flag && !r.dobPick);
+      var dob = r.flag && r.st === 'new' ? '<span class="chip red">Check date of birth</span><div class="small" style="margin:4px 0">The last digit was hard to read. Pick the right one:</div>' + r.dobOpts.map(function (d) { return btn(d, 'schedDob', { i: i, v: d }, 'sm ' + (r.dobPick === d ? 'on' : '')); }).join(' ') : esc(r.dob);
+      h += '<tr style="' + (r.st === 'dup' ? 'opacity:.6' : '') + '"><td>' + fmt(r.time) + '</td><td class="b">' + esc(r.last + ', ' + r.first) + '</td><td>' + dob + '</td><td>' + r.acct + '</td><td>' + TESTS[r.test].name + '</td><td class="right">' + act + '</td></tr>';
+    });
+    h += '</table></div><div class="small muted" style="margin-top:8px">A second upload the same day adds new rows, flags changes and never makes a duplicate.</div>';
+  }
+  h += '</div><div class="col scroll" data-sc="dl2"><h2>2. Add a patient</h2><div class="small muted" style="margin:2px 0 8px">For a late add-on, or when there is no schedule to read.</div><div class="card pad16"><div class="small b">Name (last, first)</div><input class="inp" data-inp="add.name" value="' + esc(a.name) + '" placeholder="Standin, Moe" autocomplete="off"><div style="display:flex;gap:8px;margin-top:8px"><div style="flex:1"><div class="small b">Date of birth</div><input class="inp" data-inp="add.dob" value="' + esc(a.dob) + '" placeholder="MM/DD/YYYY" autocomplete="off"></div><div style="flex:1"><div class="small b">Account number</div><input class="inp" data-inp="add.acct" value="' + esc(a.acct) + '" placeholder="Copy from eCW" autocomplete="off"></div><div style="flex:1"><div class="small b">Time</div><input class="inp" data-inp="add.time" value="' + esc(a.time) + '" placeholder="3:30 PM" autocomplete="off"></div></div><div class="small b" style="margin-top:8px">Test</div><div class="opts">' + Object.keys(TESTS).map(function (k) { return btn(TESTS[k].name, 'addTest', { v: k }, a.test === k ? 'on' : ''); }).join('') + '</div>' + (a.err ? '<div class="red b small" style="margin-top:8px">' + esc(a.err) + '</div>' : '') + '<div style="margin-top:12px">' + btn('Add to today\'s list', 'addPt', null, 'pri') + '</div></div><h2 style="margin-top:16px">Today\'s list</h2><div class="small muted" style="margin:2px 0 8px">' + S.P.length + ' patients. The tech iPads show the same list.</div><div class="card"><table class="t">' + S.P.map(function (p) { return '<tr><td>' + fmt(p.time) + '</td><td class="b">' + esc(name(p)) + '</td><td>' + TESTS[p.test].name + '</td><td class="right">' + (p.stage === 'sched' ? '<span class="chip">Scheduled</span>' : p.stage === 'in' ? '<span class="chip blue">Checked in</span>' : '<span class="chip green">Signed off</span>') + '</td></tr>'; }).join('') + '</table></div></div></div>';
+  return h;
+}
+function deskCheckin() {
+  var ci = S.desk.ci, rows = S.P.filter(function (p) { return p.stage !== 'done'; });
+  var h = '<div class="cols"><div class="col scroll" data-sc="ci1" style="flex:.8"><h2>Arrivals</h2><div class="small muted" style="margin:2px 0 8px">Tap a patient to check them in or to fix their check-in.</div><div class="plist">';
+  rows.forEach(function (p) { h += '<button data-act="ciPick" data-id="' + p.id + '" style="' + (ci && ci.pid === p.id ? 'border-color:#1466C8;box-shadow:0 0 0 2px #1466C8' : '') + '"><span style="flex:1"><span class="b" style="display:block">' + esc(name(p)) + '</span><span class="small muted">' + fmt(p.time) + ' . ' + TESTS[p.test].name + ' . DOB ' + p.dob + '</span></span>' + (p.stage === 'sched' ? '<span class="chip">Scheduled</span>' : '<span class="chip blue">Checked in</span>') + (p.stage === 'in' && authText(p) === 'Missing' ? '<span class="chip red">No auth</span>' : '') + '</button>'; });
+  h += '</div></div><div class="col scroll" data-sc="ci2" style="flex:1.4">';
+  if (!ci) return h + '<div class="info">Pick a patient on the left. Try Fakename, Gus: his payer needs an authorization number before a PET scan can start.</div></div></div>';
+  var p = byId(ci.pid), na = p.test !== 'CAC' && ci.payer && ci.payer !== 'Medicare' && ci.payer !== 'Self-pay';
+  h += '<h2>' + esc(name(p)) + '</h2><div class="small muted" style="margin:2px 0 8px">DOB ' + p.dob + ' . Acct ' + esc(p.acct || 'none') + ' . ' + esc(TESTS[p.test].long) + ' at ' + fmt(p.time) + ' <span class="tag sc">From the schedule</span></div><div class="grid">' +
+    '<div class="f wide"><div class="l">Two identifiers</div><div class="opts">' + btn('Name and date of birth confirmed with the patient', 'ciSet', { k: 'ident', v: '1' }, ci.ident ? 'on' : '') + '</div></div>' +
+    '<div class="f wide"><div class="l">Payer</div><div class="opts">' + PAYERS.map(function (x) { return btn(x, 'ciSet', { k: 'payer', v: x }, ci.payer === x ? 'on' : ''); }).join('') + '</div><div class="note">Only the payer name is needed here. The card and ID stay in eCW.</div></div>' +
+    '<div class="f' + (na && !ci.auth ? ' flag' : '') + '"><div class="l">Authorization number</div>' + (na ? '<input class="inp" data-inp="ci.auth" value="' + esc(ci.auth) + '" placeholder="Type the number" autocomplete="off"><div class="note' + (ci.auth ? '' : ' w') + '">' + esc(ci.payer) + ' needs an authorization for this test. Without it the scan cannot start.</div>' : '<div class="b">' + (ci.payer ? 'None needed' : 'Pick the payer first') + '</div><div class="note">Demo rule: Medicare, self-pay and calcium scores need none.</div>') + '</div>' +
+    '<div class="f' + (ci.abn ? ' flag' : '') + '"><div class="l">ABN</div><div class="opts">' + btn('Not needed', 'ciSet', { k: 'abn', v: '' }, ci.abn ? '' : 'on') + btn('Flag an ABN', 'ciSet', { k: 'abn', v: '1' }, ci.abn ? 'on' : '') + '</div><div class="note">Flagged by itself for a Medicare calcium score. The patient signs it on the sign-in iPad.</div></div>' +
+    '<div class="f wide"><div class="l">Ordering provider</div><div class="opts">' + ORD.map(function (x) { return btn(x, 'ciSet', { k: 'ord', v: x }, ci.ord === x ? 'on' : ''); }).join('') + '</div></div>' +
+    '<div class="f wide"><div class="l">Indication on the order (ICD-10)</div><div class="opts">' + DXS[p.test].map(function (x) { return btn(x + ' ' + DXL[x], 'ciSet', { k: 'dx', v: x }, 'sm ' + (ci.dx === x ? 'on' : '')); }).join('') + '</div><div class="note">The reader confirms the claim diagnosis after the read.</div></div></div>' +
+    (ci.err ? '<div class="stop" style="margin-top:10px">' + esc(ci.err) + '</div>' : '') + '<div style="margin:12px 0;display:flex;gap:10px;align-items:center">' + btn(p.stage === 'sched' ? 'Check in' : 'Save changes', 'ciSave', null, 'pri big') + '<span class="small muted">' + (p.stage === 'sched' ? 'The patient then shows on the sign-in iPads and as Checked in on the tech iPads.' : 'Already checked in.') + '</span></div></div></div>';
+  return h;
+}
+function toFile() {
+  var a = S.old.filter(function (o) { return !o.filed; }).map(function (o) { return { id: o.id, p: o, dos: o.dos, age: o.age, since: o.since }; });
+  S.P.forEach(function (p) { if (p.pkg && p.pkg.state === 'tofile') a.push({ id: p.id, p: p, dos: DOS, age: '', since: 'Waiting since ' + p.pkg.since }); });
+  return a;
+}
+function deskFile() {
+  var rows = toFile(), h = '<div class="cols"><div class="col scroll" data-sc="tf1" style="flex:1.7"><div class="pagehead" style="margin-bottom:6px"><div><h2>Packages to file in eCW</h2><div class="small muted">Signed in: ' + esc(STAFF.docs) + ', filing login. This login opens only this page.</div></div><div class="sp"></div>' + btn('Show the eCW step (mock)', 'mock', { id: rows.length ? rows[0].id : '' }, 'sm', !rows.length) + '</div>';
+  if (!rows.length) h += '<div class="okbox"><span class="b">Empty list, empty folder.</span> Every package is filed. Sign off a study on the Tech iPad to see a new one arrive.</div>';
+  rows.forEach(function (r) {
+    var p = r.p, cls = r.age === 'amber' ? 'amber' : (r.age === 'red' || r.age === 'back') ? 'red' : '';
+    h += '<div class="card pad16 frow ' + cls + '" style="margin-bottom:9px"><div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:1;min-width:0"><div><span class="b" style="font-size:16px">' + esc(name(p)) + '</span> <span class="muted">DOB ' + p.dob + '</span> ' + (r.age === 'back' ? '<span class="chip red">Sent back by billing</span>' : r.age === 'red' ? '<span class="chip red">2 working days</span>' : r.age === 'amber' ? '<span class="chip amber">Since yesterday</span>' : '<span class="chip">Today</span>') + '</div><div class="small" style="margin-top:2px">' + TESTS[p.test].name + ' . Date of service ' + r.dos + ' . ' + esc(r.since) + '</div><div class="small muted" style="margin-top:2px">eCW folder for this test: <span class="b">' + TESTS[p.test].folder + '</span></div><div style="margin-top:8px;display:flex;gap:7px;flex-wrap:wrap">' + btn('Copy account number ' + p.acct, 'copy', { v: p.acct, l: 'Account number' }, 'sm') + btn('Copy document name', 'copy', { v: docName(p, r.dos), l: 'Document name' }, 'sm') + btn('Download', 'dl', null, 'sm ghost') + btn('eCW step (mock)', 'mock', { id: r.id }, 'sm ghost') + '</div></div><div>' + btn('Filed in eCW', 'filed', { id: r.id }, 'good') + '</div></div></div>';
+  });
+  h += '<div class="small muted" style="margin:4px 0 12px">Normal the same day. Amber the next working morning. Red after two working days, and the study then shows as Problem on the billing dashboard. The tick is a person\'s word: the app cannot see into eCW.</div></div><div class="col scroll" data-sc="tf2"><div class="folder"><div class="fh2"><span class="ficon"></span>Imaging - To file <span class="muted" style="font-weight:500">(a picture of the folder on this PC)</span></div>' + (rows.length ? rows.map(function (r) { return '<div class="fi">' + esc(fileName(r.p, r.dos)) + '</div>'; }).join('') : '<div class="fi muted">This folder is empty.</div>') + '</div><div class="small muted" style="margin-top:8px">The page saves each waiting PDF into this folder and removes it at the tick. In this demo no file is written to your device.</div><div class="card pad16" style="margin-top:12px"><div class="b">The seven steps</div><ol class="steps small"><li>Open this page. The waiting PDFs are in the folder.</li><li>Copy the account number. In eCW, look the patient up and open Patient Docs.</li><li>Check the name and date of birth on the eCW banner against the row.</li><li>Click the eCW folder for this test, then Add Local, and pick the file.</li><li>Paste the document name, set the service date, Assigned To and Reviewed. Save.</li><li>Glance at page 1 in eCW: name and date of birth match.</li><li>Back here, tick Filed in eCW.</li></ol></div></div></div>';
+  return h;
+}
+
+/* reader */
+function viewReader() {
+  var rows = S.P.filter(function (p) { return p.stage === 'done'; }), p = S.rd.pid ? byId(S.rd.pid) : null;
+  var h = '<div class="cols"><div class="col scroll" data-sc="rd1" style="flex:.8"><h2>Reader view</h2><div class="small muted" style="margin:2px 0 8px">Signed in: ' + esc(STAFF.reader) + '. Studies the tech has signed off.</div><div class="plist">';
+  rows.forEach(function (x) { var bs = billStatus(x); h += '<button data-act="rdPick" data-id="' + x.id + '" style="' + (p && p.id === x.id ? 'border-color:#1466C8;box-shadow:0 0 0 2px #1466C8' : '') + '"><span style="flex:1"><span class="b" style="display:block">' + esc(name(x)) + '</span><span class="small muted">' + TESTS[x.test].name + ' . ' + fmt(x.time) + '</span></span>' + (x.read ? '<span class="chip green">Read confirmed</span>' : '<span class="chip amber">To read</span>') + '</button>'; });
+  if (!rows.length) h += '<div class="info">No signed-off studies yet.</div>';
+  h += '</div></div><div class="col scroll" data-sc="rd2" style="flex:1.5">';
+  if (!p) return h + '<div class="info">Pick a study. Try Demo, Ima: her SPECT is signed off and waits on the read. Tap Read confirmed and watch the billing status change.</div></div></div>';
+  var st = steps(p), bs = billStatus(p), dx = p.read ? p.read.dx : (S.rd.dx || p.dx);
+  h += '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start"><div style="flex:1;min-width:300px"><div class="small muted b" style="margin-bottom:6px">TECH SUMMARY, OPENED BEFORE THE READ</div>' + pkgPage(p, st) + '</div><div style="flex:1;min-width:300px"><div class="card pad16"><div class="b">After the read</div><div class="small muted" style="margin-bottom:8px">Images and numbers stay in ' + TESTS[p.test].img + '. Here the reader only confirms.</div><div class="small b">Claim diagnosis</div><div class="opts" style="margin:4px 0 10px">' + DXS[p.test].map(function (x) { return btn(x, 'rdDx', { v: x }, 'sm ' + (dx === x ? 'on' : ''), !!p.read); }).join('') + '</div><div class="small muted" style="margin-bottom:10px">' + esc(dx + ' ' + DXL[dx]) + (dx === p.dx ? ' (the indication on the order)' : ' (changed from the order)') + '</div>';
+  if (p.test === 'CCTA') h += '<div class="small b">Charges only the reader can release</div><div class="opts" style="margin:4px 0 10px">' + btn('75577 plaque analysis', 'rdRel', { k: 'r77' }, 'sm ' + ((p.read ? p.read.r77 : S.rd.r77) ? 'on' : ''), !!p.read) + btn('75580 FFR-CT', 'rdRel', { k: 'r80' }, 'sm ' + ((p.read ? p.read.r80 : S.rd.r80) ? 'on' : ''), !!p.read) + '</div>';
+  h += p.read ? '<div class="okbox">Read confirmed by ' + esc(p.read.by) + ' at ' + p.read.at + '.</div>' : btn('Read confirmed', 'rdConfirm', null, 'good big');
+  h += '</div><div class="card pad16" style="margin-top:10px"><div class="b">What billing sees for this study</div><div style="margin:6px 0"><span class="chip ' + bs[1] + '" style="font-size:14px;padding:5px 12px">' + bs[0] + '</span></div><div class="small muted">' + esc(bs[2]) + ' No claim before the report and the package are both in the chart.</div></div></div></div></div></div>';
+  return h;
+}
+
+/* modal */
+function viewModal() {
+  var m = S.modal; if (!m) return '';
+  var h = '<div id="modal"><div class="mbox">';
+  if (m.type === 'welcome') h += '<div class="mh">NovaScribe Imaging: demo for AHVM</div><div class="mb"><p style="margin-top:0">One app for the imaging day, with no connection to eCW. Every patient here is made up. Nothing you tap is saved or sent, and Reset demo puts everything back.</p><div class="b">Things to try</div><ol class="steps"><li><span class="b">Tech iPad:</span> open Example, Ray (CCTA). Read his flagged answers, then walk the five steps. Step 3 has a hard stop until an eGFR is entered. Sign off and see the package.</li><li><span class="b">Sign-in iPad:</span> enter any PIN, pick Mockley, Eve or Placeholder, Dot (she has an ABN), hand the iPad over and answer as the patient.</li><li><span class="b">Desk PC:</span> load the sample schedule, check in Fakename, Gus, and file a package from the To file list.</li><li><span class="b">Reader:</span> open Demo, Ima and tap Read confirmed.</li></ol><p class="small muted" style="margin-bottom:0">Best on an iPad held sideways. It also works with a mouse.</p></div><div class="mf">' + btn('Start', 'mclose', null, 'pri') + '</div>';
+  if (m.type === 'pad') {
+    var p = byId(m.pid), ok = inkOk() && (m.ctx !== 'abn' || S.abnChoice);
+    var ttl = m.ctx === 'sup' ? 'Supervising provider signature' : m.ctx === 'abn' ? 'ABN: the patient chooses and signs' : 'Consent: the patient signs';
+    h += '<div class="mh">' + ttl + '</div><div class="mb">' + (m.ctx === 'sup' ? '<p style="margin-top:0">' + esc(STAFF.sup) + ' signs once for this study: ' + esc(name(p)) + ', ' + esc(TESTS[p.test].long) + '.</p>' : m.ctx === 'abn' ? abnBody(p, false) : '<div class="consent" style="font-size:15px">' + CONSENT[p.test].map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>') + padBox('m' + m.ctx + m.pid, 'Sign here with a finger') + '</div><div class="mf">' + btn('Cancel', 'mclose', null, 'ghost') + btn('Clear', 'padClear', null, 'ghost') + '<button class="btn pri" id="padok" data-act="padSign"' + (ok ? '' : ' disabled') + '>Sign</button></div>';
+  }
+  if (m.type === 'mock') {
+    var r = toFile().filter(function (x) { return x.id === m.id; })[0];
+    if (r) h += '<div class="mh">Mock of the eCW step. Not a real eCW screen.</div><div class="mb"><p style="margin-top:0" class="small">This is a drawing of what Documents duty does in eCW, in their own eCW login. The app never touches eCW.</p><div class="mock"><div class="b" style="margin-bottom:8px">Patient Docs &gt; ' + TESTS[r.p.test].folder + ' &gt; Add Local &gt; Document Details</div><div class="mk"><span>Patient banner</span><span class="bx b">' + esc(name(r.p).toUpperCase()) + ' . DOB ' + r.p.dob + ' . Acct ' + r.p.acct + '</span><span>File picked</span><span class="bx" style="word-break:break-word">' + esc(fileName(r.p, r.dos)) + '</span><span>Name</span><span class="bx">' + esc(docName(r.p, r.dos)) + '</span><span>Service Date</span><span class="bx">' + r.dos + '</span><span>Assigned To</span><span class="bx">Documents duty (not a physician)</span><span>Reviewed</span><span class="bx">Ticked</span></div></div><p class="small muted" style="margin-bottom:0">Then glance at page 1 in eCW, come back to the app and tick Filed in eCW.</p></div><div class="mf">' + btn('Close', 'mclose', null, 'ghost') + btn('Filed in eCW', 'filed', { id: r.id }, 'good') + '</div>';
+    else h += '<div class="mh">Nothing to show</div><div class="mf">' + btn('Close', 'mclose', null, 'ghost') + '</div>';
+  }
+  return h + '</div></div>';
+}
+
+function view() {
+  var m = S.mode;
+  return (m === 'signin' ? viewSignin() : m === 'tech' ? (S.tech.scr === 'visit' ? viewVisit() : viewTechList()) : m === 'desk' ? viewDesk() : viewReader()) + viewModal() + (S.toast ? '<div id="toast"><span>' + esc(S.toast.msg) + '</span>' + (S.toast.undo ? '<button data-act="undo">Undo</button>' : '') + '</div>' : '');
+}
+var lastKey = '', toastT = null;
+function render() {
+  var app = $('app'), sc = {}, key = S.mode + '|' + S.si.scr + '|' + (S.si.pt ? S.si.pt.i : '') + '|' + S.tech.scr + '|' + S.tech.pid + '|' + S.tech.step + '|' + S.desk.tab;
+  if (app.querySelectorAll) [].forEach.call(app.querySelectorAll('[data-sc]'), function (e) { sc[e.getAttribute('data-sc')] = e.scrollTop; });
+  app.innerHTML = view();
+  if (key === lastKey && app.querySelectorAll) [].forEach.call(app.querySelectorAll('[data-sc]'), function (e) { var v = sc[e.getAttribute('data-sc')]; if (v) e.scrollTop = v; });
+  lastKey = key;
+  var mb = $('modes');
+  if (mb) mb.innerHTML = [['signin', 'Sign-in iPad'], ['tech', 'Tech iPad'], ['desk', 'Desk PC'], ['reader', 'Reader']].map(function (x) { return '<button data-act="mode" data-v="' + x[0] + '" class="' + (S.mode === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('');
+  mountPad();
+}
+function toast(msg, undo) {
+  S.toast = { msg: msg, undo: undo || null };
+  if (toastT) clearTimeout(toastT);
+  toastT = setTimeout(function () { S.toast = null; var t = $('toast'); if (t && t.parentNode) t.parentNode.removeChild(t); }, 5000);
+}
+
+/* signature pad */
+function mountPad() {
+  var c = $('pad'); if (!c || !c.getContext) return;
+  var r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  c.width = Math.max(1, Math.round(r.width * dpr)); c.height = Math.max(1, Math.round(r.height * dpr));
+  var x = c.getContext('2d'); x.scale(dpr, dpr); x.lineWidth = 2.6; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#14202B'; x.fillStyle = '#14202B';
+  S.ink.forEach(function (st) { x.beginPath(); st.forEach(function (p, i) { if (i) x.lineTo(p[0] * r.width, p[1] * r.height); else x.moveTo(p[0] * r.width, p[1] * r.height); }); x.stroke(); });
+  var cur = null;
+  var pt = function (e) { var b = c.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b]; };
+  c.onpointerdown = function (e) { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (err) { } var p = pt(e); cur = [[p[0], p[1]]]; S.ink.push(cur); lastTouch = Date.now(); };
+  c.onpointermove = function (e) { if (!cur) return; e.preventDefault(); var p = pt(e), q = cur[cur.length - 1], b = p[2]; cur.push([p[0], p[1]]); x.beginPath(); x.moveTo(q[0] * b.width, q[1] * b.height); x.lineTo(p[0] * b.width, p[1] * b.height); x.stroke(); };
+  c.onpointerup = c.onpointercancel = c.onpointerleave = function () { if (!cur) return; cur = null; padState(); };
+}
+function padState() {
+  var b = $('padok'); if (!b) return;
+  var needChoice = (S.modal && S.modal.type === 'pad' && S.modal.ctx === 'abn') || S.inkCtx === 'ptAbn';
+  b.disabled = !(inkOk() && (!needChoice || S.abnChoice));
+}
+
+/* ---------- actions ---------- */
+function curP() { return S.mode === 'signin' ? byId(S.si.pid) : byId(S.tech.pid); }
+function ptGo(i) { var p = byId(S.si.pid), pt = S.si.pt; pt.i = i; if (seq(p)[i].t !== 'thanks') p.si.pos = i; S.abnChoice = 0; }
+function finishSign(p) {
+  if (!p.sig.tech) return;
+  if (p.test !== 'CAC' && !p.sig.sup) return;
+  p.stage = 'done'; p.pkg = { state: 'tofile', since: now() };
+  toast('Package ready. On the To file list.');
+}
+var SAMPLE = [
+  { time: 840, last: 'Trial', first: 'Hank', sex: 'M', dob: '09/09/1951', acct: '900110', test: 'SPECT' },
+  { time: 885, last: 'Dryrun', first: 'Liv', sex: 'F', dob: '10/10/196?', acct: '900111', test: 'CCTA', flag: true, dobOpts: ['10/10/1960', '10/10/1968'] },
+  { time: 930, last: 'Standin', first: 'Moe', sex: 'M', dob: '11/11/1958', acct: '900112', test: 'CAC' }
+];
+var ACT = {
+  mode: function (d) { S.mode = d.v; S.modal = null; if (d.v === 'signin' && S.si.scr === 'pin') S.pin = { buf: '', ctx: 'staff' }; },
+  reset: function () { S = fresh(); S.modal = null; lastKey = ''; toast('Demo reset. Everything is back to the start.'); },
+  help: function () { S.modal = { type: 'welcome' }; },
+  mclose: function () { S.modal = null; S.abnChoice = 0; },
+  undo: function () { var u = S.toast && S.toast.undo; S.toast = null; if (u) u(); },
+  copy: function (d) {
+    var ok = function () { toast(d.l + ' copied: ' + d.v); render(); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(d.v).then(ok, ok); return false; } } catch (e) { }
+    try { var t = document.createElement('textarea'); t.value = d.v; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); } catch (e2) { }
+    toast(d.l + ' copied: ' + d.v);
+  },
+  dl: function () { toast('In the real app this saves the PDF. The demo writes no file.'); },
+  /* tech */
+  tfilter: function (d) { S.tech.filter = d.v; },
+  open: function (d) { var p = byId(d.id); S.tech.pid = d.id; S.tech.scr = 'visit'; S.tech.step = p.stage === 'done' ? 4 : 0; },
+  tlist: function () { S.tech.scr = 'list'; },
+  step: function (d) { var i = Math.max(0, Math.min(4, Number(d.i))); S.tech.step = i; },
+  set: function (d) {
+    var p = curP(), f = steps(p).map[d.f]; if (!f || p.stage === 'done') return;
+    var cur = val(p, f);
+    p.vals[f.id] = (cur === d.v && f.opts.length === 1) ? null : d.v;
+    if (f.q) p.qsrc[f.id] = 'Tech asked';
+    if (S.tech.step > 0) p.started = true;
+  },
+  tog: function (d) {
+    var p = curP(), f = steps(p).map[d.f]; if (!f || p.stage === 'done') return;
+    var v = (val(p, f) || []).slice(), i = v.indexOf(d.v), none = f.opts[0];
+    if (d.v === none) v = [none]; else { if (i >= 0) v.splice(i, 1); else v.push(d.v); v = v.filter(function (x) { return x !== none; }); }
+    p.vals[f.id] = v; p.started = true;
+  },
+  now: function (d) { var p = curP(); if (p.stage === 'done') return; p.vals[d.f] = now(); delete p.late[d.f]; p.started = true; },
+  tadj: function (d) { var p = curP(), v = p.vals[d.f]; if (!v || p.stage === 'done') return; p.vals[d.f] = fmt(toMin(v) + Number(d.d)); p.late[d.f] = true; },
+  num: function (d) {
+    var p = curP(), f = steps(p).map[d.f]; if (!f || p.stage === 'done') return;
+    var v = p.vals[f.id];
+    p.vals[f.id] = (typeof v === 'number') ? Math.max(0, Math.round((v + Number(d.d) * f.step) * 10) / 10) : f.x;
+    p.started = true;
+  },
+  fill: function () {
+    var p = curP(), st = steps(p), s = st.all[S.tech.step], guard = 0, changed = true;
+    while (changed && guard++ < 6) {
+      changed = false;
+      s.f.forEach(function (f) {
+        if (!fInput(f) || !fShown(f) || fHas(p, f) || /optional/.test(f.label)) return;
+        var v = f.t === 't' ? now() : f.q ? f.q.ok : f.x;
+        if (v === undefined || v === '') return;
+        p.vals[f.id] = v; if (f.q) p.qsrc[f.id] = 'Tech asked'; changed = true;
+      });
+    }
+    if (S.tech.step > 0) p.started = true;
+    toast('Demo shortcut: sample values entered for this step.');
+  },
+  signTech: function () { var p = curP(); p.sig.tech = { by: STAFF.tech, at: now() }; finishSign(p); },
+  padOpen: function (d) { var p = curP(); S.abnChoice = 0; S.modal = { type: 'pad', ctx: d.ctx, pid: p.id }; S.inkCtx = ''; },
+  padClear: function () { S.ink = []; },
+  padSign: function () {
+    var m = S.modal, p = byId(m.pid); if (!inkOk()) return;
+    if (m.ctx === 'consent') { p.si.consent = { s: S.ink, at: now() }; p.si.consentQ = false; }
+    if (m.ctx === 'abn') { if (!S.abnChoice) return; p.si.abn = { choice: S.abnChoice, s: S.ink, at: now() }; }
+    if (m.ctx === 'sup') { p.sig.sup = { by: STAFF.sup, at: now(), s: S.ink }; finishSign(p); }
+    S.ink = []; S.inkCtx = ''; S.modal = null; S.abnChoice = 0;
+  },
+  abnPick: function (d) { S.abnChoice = Number(d.v); },
+  goFile: function () { S.mode = 'desk'; S.desk.tab = 'file'; },
+  goReader: function (d) { S.mode = 'reader'; S.rd = { pid: d.id }; },
+  /* sign-in iPad */
+  pin: function (d) {
+    S.pin.buf += d.d;
+    if (S.pin.buf.length < 4) return;
+    S.pin.buf = '';
+    if (S.pin.ctx === 'exit') { S.si.pt = null; S.pin.ctx = 'staff'; }
+    S.si.scr = 'list';
+  },
+  pinDel: function () { S.pin.buf = S.pin.buf.slice(0, -1); },
+  pinCancel: function () { S.pin.buf = ''; if (S.pin.ctx === 'exit') { S.pin.ctx = 'staff'; if (S.si.pt) S.si.pt.exit = false; } },
+  siLock: function () { S.si.scr = 'pin'; S.pin = { buf: '', ctx: 'staff' }; },
+  siList: function () { S.si.scr = 'list'; },
+  siPick: function (d) { S.si.pid = d.id; S.si.scr = 'hand'; },
+  siStaff: function () { var p = byId(S.si.pid); if (p.si.state !== 'done') p.si.state = 'staff'; S.si.scr = 'list'; toast('Marked: staff will ask. The tech asks the questions on a tech iPad.'); },
+  siHand: function () { S.si.scr = 'pt'; S.si.pt = { i: 0, dob: '', tries: 0, msg: '', ret: false, idle: false, handback: false, exit: false }; S.abnChoice = 0; lastTouch = Date.now(); },
+  dobKey: function (d) {
+    var p = byId(S.si.pid), pt = S.si.pt; pt.msg = ''; pt.dob += d.d;
+    if (pt.dob.length < 8) return;
+    if (pt.dob === p.dob.replace(/\//g, '')) { pt.dob = ''; pt.tries = 0; var sq = seq(p), i = Math.max(1, Math.min(p.si.pos || 1, sq.length - 1)); if (p.si.state === 'done') i = sq.length - 1; ptGo(i); if (p.si.state !== 'done') p.si.state = 'prog'; return; }
+    pt.dob = ''; pt.tries++;
+    if (pt.tries >= 2) { pt.handback = true; p.si.state = 'help'; } else pt.msg = 'That does not match. Please try again.';
+  },
+  dobDel: function () { S.si.pt.dob = S.si.pt.dob.slice(0, -1); },
+  ans: function (d) {
+    var p = byId(S.si.pid), pt = S.si.pt, sq = seq(p), cur = sq[pt.i]; if (!cur || cur.t !== 'q') return;
+    p.vals[cur.q.id] = d.v; p.qsrc[cur.q.id] = 'Patient'; p.si.state = 'prog';
+    if (pt.ret) { pt.ret = false; for (var i = 0; i < sq.length; i++) if (sq[i].t === 'confirm') ptGo(i); } else ptGo(pt.i + 1);
+  },
+  ptBack: function () { var pt = S.si.pt; if (pt.i > 1) ptGo(pt.i - 1); },
+  ptEdit: function (d) { var p = byId(S.si.pid), sq = seq(p); for (var i = 0; i < sq.length; i++) if (sq[i].t === 'q' && sq[i].q.id === d.q) { ptGo(i); S.si.pt.ret = true; } },
+  consentQ: function () { var p = byId(S.si.pid); p.si.consentQ = true; ptGo(S.si.pt.i + 1); },
+  ptSign: function () {
+    var p = byId(S.si.pid), pt = S.si.pt, cur = seq(p)[pt.i]; if (!inkOk()) return;
+    if (cur.t === 'consent') { p.si.consent = { s: S.ink, at: now() }; p.si.consentQ = false; }
+    else if (cur.t === 'abn') { if (!S.abnChoice) return; p.si.abn = { choice: S.abnChoice, s: S.ink, at: now() }; }
+    else if (cur.t === 'confirm') { p.si.confirm = { s: S.ink, at: now() }; p.si.state = 'done'; }
+    S.ink = []; S.inkCtx = ''; ptGo(pt.i + 1);
+  },
+  ptNext: function () { ptGo(S.si.pt.i + 1); },
+  ptResign: function () { var p = byId(S.si.pid), cur = seq(p)[S.si.pt.i]; if (cur.t === 'consent') p.si.consent = null; if (cur.t === 'abn') p.si.abn = null; S.ink = []; S.inkCtx = ''; if (p.si.state === 'done') p.si.state = 'prog'; },
+  ptStaff: function () { S.pin = { buf: '', ctx: 'exit' }; S.si.pt.exit = true; },
+  ptIdle: function () { S.si.pt.idle = true; },
+  ptWake: function () { var pt = S.si.pt; pt.idle = false; pt.i = 0; pt.dob = ''; pt.msg = ''; lastTouch = Date.now(); },
+  /* desk */
+  dtab: function (d) { S.desk.tab = d.v; },
+  schedLoad: function () {
+    S.desk.sched = { state: 'reading', rows: [] };
+    setTimeout(function () {
+      if (S.desk.sched.state !== 'reading') return;
+      var rows = S.P.filter(function (p) { return /^p\d+$/.test(p.id); }).map(function (p) { return { time: p.time, last: p.last, first: p.first, dob: p.dob, acct: p.acct, test: p.test, st: 'dup' }; });
+      SAMPLE.forEach(function (r) { var o = {}; Object.keys(r).forEach(function (k) { o[k] = r[k]; }); o.st = 'new'; rows.push(o); });
+      S.desk.sched = { state: 'read', rows: rows }; render();
+    }, 1100);
+  },
+  schedDob: function (d) { S.desk.sched.rows[Number(d.i)].dobPick = d.v; },
+  schedOk: function (d) {
+    var r = S.desk.sched.rows[Number(d.i)]; if (!r || r.st !== 'new' || (r.flag && !r.dobPick)) return;
+    r.st = 'ok'; if (r.dobPick) r.dob = r.dobPick;
+    S.P.push(mkP({ id: 'n' + (S.n++), time: r.time, last: r.last, first: r.first, sex: r.sex, dob: r.dob, acct: r.acct, test: r.test, payer: '', ord: '', dx: '' }));
+    S.P.sort(function (a, b) { return a.time - b.time; });
+    toast(r.last + ', ' + r.first + ' added to today\'s list.');
+  },
+  addTest: function (d) { S.desk.add.test = d.v; },
+  addPt: function () {
+    var a = S.desk.add, nm = a.name.split(','), last = (nm[0] || '').trim(), first = (nm[1] || '').trim();
+    if (!last || !first) { a.err = 'Type the name as last, first.'; return; }
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(a.dob.trim())) { a.err = 'Type the date of birth as MM/DD/YYYY.'; return; }
+    var t = toMin(a.time.trim().toUpperCase().replace(/\s*(AM|PM)$/, ' $1')) || 960;
+    S.P.push(mkP({ id: 'n' + (S.n++), time: t, last: last, first: first, sex: 'M', dob: a.dob.trim(), acct: a.acct.trim(), test: a.test, payer: '', ord: '', dx: '' }));
+    S.P.sort(function (x, y) { return x.time - y.time; });
+    S.desk.add = { name: '', dob: '', acct: '', time: '', test: a.test, err: '' };
+    toast(last + ', ' + first + ' added to today\'s list.');
+  },
+  ciPick: function (d) { var p = byId(d.id); S.desk.ci = { pid: p.id, ident: p.stage !== 'sched', payer: p.payer, auth: p.auth, abn: p.abn, ord: p.ord, dx: p.dx, err: '' }; },
+  ciSet: function (d) {
+    var ci = S.desk.ci, p = byId(ci.pid); ci.err = '';
+    if (d.k === 'ident') ci.ident = !ci.ident; else if (d.k === 'abn') ci.abn = !!d.v; else ci[d.k] = d.v;
+    if (d.k === 'payer') ci.abn = (d.v === 'Medicare' && p.test === 'CAC');
+  },
+  ciSave: function () {
+    var ci = S.desk.ci, p = byId(ci.pid);
+    if (!ci.ident) { ci.err = 'Confirm the name and date of birth with the patient first.'; return; }
+    if (!ci.payer || !ci.ord || !ci.dx) { ci.err = 'Pick the payer, the ordering provider and the indication.'; return; }
+    p.payer = ci.payer; p.ord = ci.ord; p.dx = ci.dx; p.abn = !!ci.abn;
+    p.auth = needsAuth(p) ? String(ci.auth || '').trim() : '';
+    var was = p.stage; if (p.stage === 'sched') p.stage = 'in';
+    toast(authText(p) === 'Missing' ? name(p) + ' is checked in, but with no authorization number. The scan cannot start without it.' : (was === 'sched' ? name(p) + ' is checked in. Ready for a sign-in iPad.' : 'Check-in saved.'));
+  },
+  mock: function (d) { S.modal = { type: 'mock', id: d.id }; },
+  filed: function (d) {
+    var id = d.id, o = S.old.filter(function (x) { return x.id === id; })[0], p = byId(id); S.modal = null;
+    if (o) { o.filed = true; toast('Filed in eCW by ' + STAFF.docs + '. The row and the file are gone.', function () { o.filed = false; render(); }); }
+    else if (p && p.pkg) { var was = p.pkg; p.pkg = { state: 'filed', since: was.since, by: STAFF.docs, at: now() }; toast('Filed in eCW by ' + STAFF.docs + '. The row and the file are gone.', function () { p.pkg = was; render(); }); }
+  },
+  /* reader */
+  rdPick: function (d) { S.rd = { pid: d.id }; },
+  rdDx: function (d) { S.rd.dx = d.v; },
+  rdRel: function (d) { S.rd[d.k] = !S.rd[d.k]; },
+  rdConfirm: function () { var p = byId(S.rd.pid); p.read = { by: STAFF.reader, at: now(), dx: S.rd.dx || p.dx, r77: !!S.rd.r77, r80: !!S.rd.r80 }; var bs = billStatus(p); toast('Read confirmed. Billing now shows: ' + bs[0] + '.'); }
+};
+function doAct(a, d) {
+  lastTouch = Date.now();
+  var fn = ACT[a]; if (!fn) return;
+  if (fn(d || {}) !== false) render();
+}
+function setInput(k, v) {
+  lastTouch = Date.now();
+  if (k.indexOf('f:') === 0) {
+    var p = curP(); if (!p || p.stage === 'done') return;
+    var was = !!p.vals[k.slice(2)]; p.vals[k.slice(2)] = v; if (S.tech.step > 0) p.started = true;
+    if (was !== !!v) {
+      render();
+      var app = $('app'), els = app.querySelectorAll ? app.querySelectorAll('[data-inp]') : [];
+      [].forEach.call(els, function (n) { if (n.getAttribute('data-inp') === k) { n.focus(); try { n.setSelectionRange(v.length, v.length); } catch (e) { } } });
+    }
+  }
+  else if (k.indexOf('add.') === 0) S.desk.add[k.slice(4)] = v;
+  else if (k === 'ci.auth' && S.desk.ci) S.desk.ci.auth = v;
+}
+var lastTouch = Date.now();
+function boot() {
+  S = fresh();
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el || el.disabled) return;
+    var d = {}, k; for (k in el.dataset) d[k] = el.dataset[k];
+    doAct(d.act, d);
+  });
+  document.addEventListener('input', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-inp'); if (k) setInput(k, e.target.value); });
+  setInterval(function () {
+    var pt = S.si.pt; if (S.mode !== 'signin' || S.si.scr !== 'pt' || !pt || pt.idle || pt.handback || pt.exit) return;
+    var p = byId(S.si.pid); if (seq(p)[pt.i].t === 'thanks' || pt.i === 0) return;
+    if (Date.now() - lastTouch > 120000) { pt.idle = true; render(); }
+  }, 5000);
+  render();
+}
+if (typeof window !== 'undefined') { window.__demo = { S: function () { return S; }, doAct: doAct, setInput: setInput, render: render, steps: steps, charges: charges }; }
+boot();
+</script>
+</body>
+</html>

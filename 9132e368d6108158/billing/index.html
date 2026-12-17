@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>NovaScribe Imaging billing (demo)</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;line-height:1.4;color:#17212B;background:#F3F5F8;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:default;opacity:.45}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+#banner{position:sticky;top:0;z-index:15;background:#FFF3D9;color:#6B4300;font-size:12.5px;font-weight:600;text-align:center;padding:4px 10px;border-bottom:1px solid #EBD49B}
+.bar{background:#0F2A43;color:#fff;display:flex;align-items:center;gap:14px;padding:0 20px;height:54px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;white-space:nowrap}
+.logo i{display:inline-block;width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#35B6A6,#1466C8);position:relative}
+.logo i:after{content:"";position:absolute;left:7px;top:7px;width:12px;height:12px;border:2.5px solid #fff;border-radius:50%}
+.logo small{font-weight:600;font-size:11px;background:#F2A900;color:#3A2A00;padding:2px 7px;border-radius:99px}
+.bar .t{font-size:14px;color:#C9D6E3}.bar a{color:#C9D6E3;font-size:13px}
+.barbtn{border:1px solid #6F88A2;background:transparent;color:#fff;border-radius:8px;height:34px;padding:0 11px;font-weight:600;font-size:13px;white-space:nowrap}
+.sp{flex:1}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 20px 60px}
+h1{font-size:22px;margin:0}
+.muted{color:#5B6877}.small{font-size:13px}.b{font-weight:700}.red{color:#B3261E}
+.btn{min-height:36px;padding:0 13px;border-radius:8px;border:1px solid #8A96A3;background:#fff;font-weight:600;font-size:14px}
+.btn.pri{background:#1466C8;border-color:#1466C8;color:#fff}.btn.good{background:#1B6B3A;border-color:#1B6B3A;color:#fff}.btn.ghost{background:transparent;border-color:#C3CBD5;color:#33414F}.btn.sm{min-height:28px;padding:0 9px;font-size:12.5px;border-radius:7px}
+.cp{border:1px solid #C3CBD5;background:#F6F8FA;border-radius:6px;font-size:11.5px;font-weight:600;padding:1px 7px;margin-left:6px;color:#33414F;min-height:22px}
+.cp:hover{background:#E1EDFB;border-color:#1466C8}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap;background:#E6EAEE;color:#3D4A57}
+.chip.green{background:#E0F3E7;color:#1B5E34}.chip.amber{background:#FFF0D2;color:#7A4B00}.chip.red{background:#FBE3E1;color:#9B1C15}.chip.grey{background:#E6EAEE;color:#3D4A57}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.tile{background:#fff;border:1px solid #D9DFE7;border-radius:12px;padding:10px 14px;text-align:left;border-left-width:6px}
+.tile .n{font-size:26px;font-weight:800;line-height:1.1}.tile .l{font-weight:600}.tile .s{font-size:12px;color:#5B6877}
+.tile.amber{border-left-color:#E09B00}.tile.green{border-left-color:#1B6B3A}.tile.red{border-left-color:#B3261E}.tile.grey{border-left-color:#8A96A3}
+.tile.on{box-shadow:0 0 0 2px #1466C8}
+.filters{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;background:#fff;border:1px solid #D9DFE7;border-radius:12px;padding:10px 14px}
+.filters label{display:block;font-size:12px;font-weight:700;color:#5B6877;margin-bottom:3px}
+.filters select,.filters input[type=text],.inp{min-height:36px;border:1px solid #8A96A3;border-radius:8px;padding:5px 10px;background:#fff}
+.card{background:#fff;border:1px solid #D9DFE7;border-radius:12px;margin-bottom:12px;overflow:hidden;border-left:6px solid #8A96A3}
+.card.amber{border-left-color:#E09B00}.card.green{border-left-color:#1B6B3A}.card.red{border-left-color:#B3261E}
+.ch{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid #EDF0F4;flex-wrap:wrap}
+.ch .n{font-size:18px;font-weight:700}
+.cb{display:grid;grid-template-columns:minmax(300px,1fr) minmax(380px,1.25fr);gap:0}
+.cb>div{padding:10px 16px}.cb>div+div{border-left:1px solid #EDF0F4}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:5px 10px;align-items:baseline}
+.kv .k{font-size:12px;font-weight:700;color:#5B6877;text-transform:uppercase;letter-spacing:.03em}
+table.t{width:100%;border-collapse:collapse}
+table.t th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:#5B6877;padding:4px 6px;border-bottom:1px solid #D9DFE7}
+table.t td{padding:5px 6px;border-bottom:1px solid #EDF0F4;vertical-align:middle}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
+.cf{padding:10px 16px;border-top:1px solid #EDF0F4;background:#FAFBFC;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tick{display:inline-flex;align-items:center;gap:7px;border:1px solid #8A96A3;background:#fff;border-radius:8px;min-height:36px;padding:0 11px;font-weight:600;font-size:13.5px}
+.tick i{width:18px;height:18px;border:2px solid #5B6877;border-radius:4px;display:inline-block;position:relative;flex:none}
+.tick.on{border-color:#1B6B3A;background:#E0F3E7}.tick.on i{background:#1B6B3A;border-color:#1B6B3A}
+.tick.on i:after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.prob{background:#FBE3E1;color:#7E1711;border-radius:8px;padding:7px 11px;margin:0 16px 10px;font-weight:600;display:flex;gap:10px;align-items:center}
+.note{background:#F3F5F8;border-radius:8px;padding:7px 11px;margin:0 16px 10px}
+.login{max-width:400px;margin:8vh auto;background:#fff;border:1px solid #D9DFE7;border-radius:16px;padding:26px 28px;box-shadow:0 10px 30px rgba(15,42,67,.08)}
+.login .inp{width:100%;margin:4px 0 12px;min-height:42px}
+#modal{position:fixed;inset:0;background:rgba(15,42,67,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+.mbox{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:100%;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.mbox.wide{max-width:860px}
+.mh{padding:16px 20px 6px;font-size:18px;font-weight:700}.mb{padding:6px 20px 12px;overflow-y:auto}.mf{padding:12px 20px 16px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #EDF0F4}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14202B;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:30;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast button{border:1px solid #8FA3B8;background:transparent;color:#fff;border-radius:7px;min-height:30px;padding:0 10px;font-weight:600}
+.abn{border:1.5px solid #17212B;padding:16px 18px;font-size:14px;background:#fff}
+.abn h3{margin:0 0 8px;font-size:16px;text-align:center}
+.abn .o{display:flex;gap:8px;margin:4px 0}.abn .bx{width:15px;height:15px;border:1.5px solid #17212B;flex:none;margin-top:2px;text-align:center;line-height:12px;font-weight:800;font-size:13px}
+.sb{background:#fff;border:1px solid #C3CBD5;padding:22px 26px;margin:0 auto 14px;max-width:780px;font-size:13.5px}
+.sb h2{margin:0;font-size:17px}.sb .kv{grid-template-columns:150px 1fr}
+.opts{display:flex;flex-wrap:wrap;gap:7px}.btn.on{background:#1466C8;border-color:#1466C8;color:#fff}
+a{color:#1466C8}
+@media (max-width:860px){.cb{grid-template-columns:1fr}.cb>div+div{border-left:0;border-top:1px solid #EDF0F4}.tiles{grid-template-columns:repeat(2,1fr)}.bar{height:auto;flex-wrap:wrap;padding:8px 12px}.bar .t{display:none}}
+@media print{
+body{background:#fff}
+#banner,.bar,.wrap,#toast,.noprint{display:none !important}
+#modal{position:static;background:none;padding:0;display:block}
+.mbox,.mbox.wide{box-shadow:none;max-width:none;max-height:none;display:block;border-radius:0}
+.mb{overflow:visible;padding:0;background:#fff !important}
+.sb{border:0;max-width:none;margin:0;padding:0;page-break-after:always;break-after:page}
+.sb:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<div id="banner">Demo with made-up patients. Nothing is saved or sent.</div>
+<div id="app"></div>
+<noscript><p style="padding:20px">This demo needs JavaScript.</p></noscript>
+<script>
+'use strict';
+/* NovaScribe Imaging billing dashboard demo. Made-up patients only. Nothing is stored or sent: all state is in memory. */
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var now = function () { var d = new Date(), h = d.getHours(), m = d.getMinutes(); return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM'); };
+var USER = 'Billie Hill';
+var SUP = 'Dr. Ellis Northgate', RDR = 'Dr. Mara Southwell', ORD = ['Dr. Owen Eastman', 'Dr. Priya Westfield'];
+var DAYS = [['12/17/2026', 'Today, Thu Dec 17'], ['12/16/2026', 'Wed Dec 16'], ['12/15/2026', 'Tue Dec 15'], ['all', 'Last 3 days']];
+var TESTS = { CAC: 'Calcium score', CCTA: 'CCTA', PET: 'PET', SPECT: 'SPECT' };
+var TLONG = { CAC: 'CT calcium score', CCTA: 'Coronary CTA with contrast', PET: 'PET/CT myocardial perfusion, rest and stress', SPECT: 'SPECT myocardial perfusion, rest and stress' };
+var DXL = {
+  'Z13.6': 'Encounter for screening for cardiovascular disorders', 'E78.5': 'Hyperlipidemia, unspecified', 'R07.9': 'Chest pain, unspecified', 'R07.89': 'Other chest pain',
+  'R06.02': 'Shortness of breath', 'I20.9': 'Angina pectoris, unspecified', 'I25.10': 'Coronary artery disease of native artery, no angina',
+  'I25.119': 'Coronary artery disease of native artery with angina', 'R94.31': 'Abnormal electrocardiogram', 'R94.39': 'Abnormal result of other cardiovascular function study'
+};
+var CPT = {
+  '75571': 'CT heart, calcium score', '75574': 'CT angiography, heart and coronary arteries', '75577': 'Coronary plaque analysis', 'Q9967': 'Low osmolar contrast, per mL',
+  '78431': 'PET perfusion with CT, rest and stress', '78434': 'PET flow quantification (add-on)', '93015': 'Stress test, complete', '93016': 'Stress test, supervision only',
+  '93017': 'Stress test, tracing only', '93018': 'Stress test, interpretation only', 'J2785': 'Regadenoson, per 0.1 mg', 'A9555': 'Rubidium Rb-82, per study dose',
+  'A9500': 'Tc-99m sestamibi, per study dose', 'J0280': 'Aminophylline, up to 250 mg', '78452': 'SPECT perfusion, rest and stress'
+};
+var STATUS = { wait: ['Waiting on report', 'amber', 'Signed off. The reader has not confirmed the read, or the package is not filed yet.'], ready: ['Ready to bill', 'green', 'Signed, read confirmed, package filed. Key it into eCW.'], prob: ['Problem', 'red', 'Something is missing or flagged. Read the reason.'], ent: ['Entered', 'grey', 'Billing keyed the claim.'] };
+var REASONS = ['No authorization number', 'No diagnosis, or the wrong one', 'A code or the units look wrong', 'Question about the ABN', 'Stopped early: how to bill', 'Other'];
+
+function L(code, units, mod, ptr) { return { code: code, units: units, mod: mod || '', ptr: ptr || 'A' }; }
+function sig(seed) { var a = [], i; for (i = 0; i <= 44; i++) a.push((16 + i * 3.7).toFixed(1) + ',' + (30 + 15 * Math.sin(i * 0.55 + seed) * Math.cos(i * 0.21 + seed * 2)).toFixed(1)); return '<svg width="200" height="60" viewBox="0 0 200 60" aria-label="Signature"><polyline fill="none" stroke="#14202B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' + a.join(' ') + '"/></svg>'; }
+function fresh() {
+  var D17 = '12/17/2026', D16 = '12/16/2026', D15 = '12/15/2026';
+  var B = [
+    { id: 's1', dos: D17, time: '7:00 AM', last: 'Blank', first: 'Zed', dob: '12/12/1960', acct: '900100', test: 'CAC', payer: 'Self-pay', auth: '', abn: null, ord: ORD[1], sup: '', lines: [L('75571', 1, '', 'A, B')], dx: ['Z13.6', 'E78.5'], read: { by: RDR, at: '8:40 AM' }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. at 9:10 AM' }, entered: { by: USER, at: 'today, 11:02 AM' }, t1: true, t2: true },
+    { id: 's2', dos: D17, time: '7:30 AM', last: 'Sample', first: 'Otto', dob: '01/01/1950', acct: '900101', test: 'PET', payer: 'Medicare', auth: '', abn: null, ord: ORD[1], sup: SUP, lines: [L('78431', 1), L('78434', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['I25.10'], read: { by: RDR, at: '10:05 AM' }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. at 9:12 AM' } },
+    { id: 's3', dos: D17, time: '8:15 AM', last: 'Demo', first: 'Ima', dob: '02/02/1948', acct: '900102', test: 'SPECT', payer: 'BCBS of Alabama', auth: 'BA-0000102', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9500', 2)], dx: ['R06.02'], read: null, pkg: { st: 'wait', text: 'Waiting to be filed since 10:40 AM' } },
+    { id: 's4', dos: D17, time: '9:00 AM', last: 'Test', first: 'Pam', dob: '03/03/1952', acct: '900103', test: 'CAC', payer: 'Medicare', auth: '', abn: { st: 'signed', choice: 1, at: '12/17/2026, 8:49 AM', seed: 4 }, ord: ORD[1], sup: '', lines: [L('75571', 1, 'GA', 'A, B')], dx: ['Z13.6', 'E78.5'], read: { by: RDR, at: '10:30 AM' }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. at 10:44 AM' } },
+    { id: 's5', dos: D17, time: '9:20 AM', last: 'Tryout', first: 'Bea', dob: '09/09/1959', acct: '900109', test: 'CCTA', payer: 'Humana', auth: 'HU-0000109', abn: null, ord: ORD[0], sup: SUP, stopped: 'IV infiltrated before contrast. No contrast given.', lines: [L('75574', 1)], dx: ['R07.9'], read: { by: RDR, at: '10:50 AM' }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. at 10:46 AM' }, tnote: 'No contrast was used. No Q9967 line.' },
+    { id: 's6', dos: D16, time: '8:00 AM', last: 'Bogus', first: 'Art', dob: '04/14/1954', acct: '900090', test: 'PET', payer: 'UnitedHealthcare', auth: 'UH-0000090', abn: null, ord: ORD[0], sup: SUP, lines: [L('78431', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['I25.119'], read: { by: RDR, at: '12/16, 11:20 AM' }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. on 12/16 at 1:05 PM' }, entered: { by: USER, at: '12/16, 4:40 PM' }, t1: true, t2: true },
+    { id: 's7', dos: D16, time: '9:30 AM', last: 'Dummy', first: 'Val', dob: '05/15/1963', acct: '900093', test: 'CCTA', payer: 'BCBS of Alabama', auth: 'BA-0000093', abn: null, ord: ORD[1], sup: SUP, lines: [L('75574', 1), L('Q9967', 75), L('75577', 1)], dx: ['R07.89'], read: { by: RDR, at: '12/16, 3:40 PM' }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. on 12/16 at 4:05 PM' }, rnote: '75577 released by the reader after the read.' },
+    { id: 's8', dos: D16, time: '10:45 AM', last: 'Madeup', first: 'Lou', dob: '06/16/1951', acct: '900095', test: 'CAC', payer: 'Medicare', auth: '', abn: { st: 'declined', choice: 2, at: '12/16/2026, 10:31 AM', seed: 8 }, ord: ORD[1], sup: '', lines: [L('75571', 1)], dx: ['Z13.6'], read: { by: RDR, at: '12/16, 2:10 PM' }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. on 12/16 at 4:06 PM' } },
+    { id: 's9', dos: D16, time: '1:30 PM', last: 'Pretend', first: 'Joy', dob: '10/10/1949', acct: '900088', test: 'SPECT', payer: 'Medicare', auth: '', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93016', 1), L('93017', 1), L('93018', 1), L('J2785', 4, 'JZ'), L('A9500', 2), L('J0280', 1)], dx: ['R94.31', 'R07.9'], read: null, pkg: { st: 'wait', text: 'Waiting to be filed since 12/16 at 2:14 PM' }, tnote: 'Stress supervised and ECG interpreted by different providers.' },
+    { id: 's10', dos: D15, time: '8:30 AM', last: 'Mock', first: 'Ada', dob: '07/17/1946', acct: '900064', test: 'SPECT', payer: 'Humana', auth: 'HU-0000064', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9500', 2)], dx: ['I20.9'], read: { by: RDR, at: '12/15, 1:15 PM' }, pkg: { st: 'filed', text: 'Filed in eCW by R. L. on 12/15 at 2:30 PM' }, entered: { by: USER, at: '12/16, 9:15 AM' }, t1: true, t2: true },
+    { id: 's11', dos: D15, time: '10:00 AM', last: 'Faux', first: 'Ned', dob: '01/02/1953', acct: '900066', test: 'PET', payer: 'Medicare', auth: '', abn: null, ord: ORD[1], sup: SUP, lines: [L('78431', 1), L('78434', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['R94.39', 'I25.10'], read: { by: RDR, at: '12/15, 2:45 PM' }, pkg: { st: 'back', text: 'Sent back: not found in the chart. ' + USER + ', today at 9:02 AM' } },
+    { id: 's12', dos: D15, time: '2:00 PM', last: 'Notreal', first: 'Sue', dob: '11/11/1956', acct: '900071', test: 'CCTA', payer: 'VIVA Health', auth: 'VH-0000071', abn: null, ord: ORD[0], sup: SUP, lines: [L('75574', 1), L('Q9967', 80)], dx: ['R07.9'], read: { by: RDR, at: '12/15, 4:55 PM' }, pkg: { st: 'late', text: 'Waiting to be filed since 12/15 at 3:02 PM' }, tnote: 'Contrast wasted: none.' }
+  ];
+  return { auth: false, B: B, f: { day: '12/17/2026', test: 'All', status: 'open', q: '' }, modal: null, toast: null, openOnly: true };
+}
+var S, toastT = null;
+function byId(id) { for (var i = 0; i < S.B.length; i++) if (S.B[i].id === id) return S.B[i]; return null; }
+function name(s) { return s.last + ', ' + s.first; }
+function problems(s) {
+  var a = [];
+  if (s.stopped && !s.ack) a.push({ t: 'Study stopped early: ' + s.stopped + ' Billing decides how to bill it.', ack: true });
+  if (s.abn && s.abn.st === 'declined' && !s.ack) a.push({ t: 'ABN: the patient chose option 2, do not bill Medicare. Check before filing.', ack: true });
+  if (s.pkg.st === 'late') a.push({ t: 'Package not filed after two working days. It shows red on the To file list and the tech lead\'s log.' });
+  if (s.pkg.st === 'back') a.push({ t: 'Package not found in the chart. Sent back to the To file list.' });
+  if (s.flag) a.push({ t: 'Flagged by billing: ' + s.flag.reason + (s.flag.note ? '. ' + s.flag.note : '') + ' (' + s.flag.by + ', ' + s.flag.at + ')', flag: true });
+  return a;
+}
+function status(s) {
+  if (s.entered) return 'ent';
+  if (problems(s).length) return 'prob';
+  if (!s.read || s.pkg.st !== 'filed') return 'wait';
+  return 'ready';
+}
+function canTick(s) { return !!s.read && s.pkg.st === 'filed' && !s.entered; }
+function inScope(s) {
+  var f = S.f, q = f.q.trim().toLowerCase();
+  if (f.day !== 'all' && s.dos !== f.day) return false;
+  if (f.test !== 'All' && s.test !== f.test) return false;
+  if (q && (name(s) + ' ' + s.first + ' ' + s.last + ' ' + s.acct).toLowerCase().indexOf(q) < 0) return false;
+  return true;
+}
+function visible() {
+  var st = S.f.status;
+  return S.B.filter(function (s) { if (!inScope(s)) return false; var x = status(s); return st === 'all' ? true : st === 'open' ? x !== 'ent' : x === st; });
+}
+function btn(label, act, data, cls, dis) {
+  var d = ''; if (data) Object.keys(data).forEach(function (k) { d += ' data-' + k + '="' + esc(data[k]) + '"'; });
+  return '<button class="btn ' + (cls || '') + '" data-act="' + act + '"' + d + (dis ? ' disabled' : '') + '>' + esc(label) + '</button>';
+}
+function cp(v, l) { return '<button class="cp" data-act="copy" data-v="' + esc(v) + '" data-l="' + esc(l) + '" title="Copy ' + esc(l) + '">Copy</button>'; }
+function abnText(s) { return !s.abn ? 'Not needed' : s.abn.st === 'signed' ? 'Signed, option ' + s.abn.choice + ' (modifier GA)' : 'Declined: option 2, do not bill Medicare'; }
+function outcome(s) { return s.stopped ? 'Stopped early: ' + s.stopped : 'Completed'; }
+
+function viewLogin() {
+  return '<div class="login"><div class="logo" style="margin-bottom:6px"><i></i>NovaScribe Imaging <small>Demo</small></div><h1 style="margin:10px 0 2px">Billing sign-in</h1><div class="muted small" style="margin-bottom:14px">AHVM imaging billing dashboard</div><label class="small b" for="u">User name</label><input class="inp" id="u" type="text" autocomplete="off" placeholder="Any name works"><label class="small b" for="pw">Password</label><input class="inp" id="pw" type="password" autocomplete="off" placeholder="Any entry works"><button class="btn pri" style="width:100%;min-height:44px" data-act="login">Sign in</button><p class="small muted" style="margin:14px 0 0">This is a demo. Any entry works, or leave both boxes empty. Nothing you type is checked, saved or sent. In the real app each billing person has their own login, and it opens only this dashboard.</p></div>';
+}
+function card(s) {
+  var st = status(s), ST = STATUS[st], pr = problems(s), ct = canTick(s);
+  var h = '<div class="card ' + ST[1] + '"><div class="ch"><span class="n">' + esc(name(s)) + '</span><span>DOB <span class="b">' + s.dob + '</span></span><span>Acct <span class="code">' + s.acct + '</span>' + cp(s.acct, 'account number') + '</span><span class="sp"></span><span class="muted small">' + s.dos + ' . ' + s.time + '</span><span class="chip ' + ST[1] + '">' + ST[0] + '</span></div>';
+  h += '<div class="cb"><div><div class="kv">' +
+    '<span class="k">Visit</span><span>' + s.dos + ' . <span class="b">' + esc(TLONG[s.test]) + '</span><br><span class="muted small">Place of service 11, office</span></span>' +
+    '<span class="k">Outcome</span><span class="' + (s.stopped ? 'red b' : '') + '">' + esc(outcome(s)) + '</span>' +
+    '<span class="k">Payer</span><span class="b">' + esc(s.payer) + '</span>' +
+    '<span class="k">Authorization</span><span>' + (s.auth ? '<span class="code">' + esc(s.auth) + '</span>' + cp(s.auth, 'authorization number') : 'None needed') + '</span>' +
+    '<span class="k">ABN</span><span>' + esc(abnText(s)) + (s.abn ? ' ' + btn('View ABN', 'abn', { id: s.id }, 'sm') : '') + '</span>' +
+    '<span class="k">Ordering</span><span>' + esc(s.ord) + '</span>' +
+    (s.sup ? '<span class="k">Supervising</span><span>' + esc(s.sup) + '</span>' : '') +
+    '<span class="k">Reading</span><span>' + esc(RDR) + '</span>' +
+    '<span class="k">Report</span><span class="' + (s.read ? '' : 'b') + '">' + (s.read ? 'Read confirmed by ' + esc(s.read.by) + ' at ' + esc(s.read.at) : 'Waiting on the read') + '</span>' +
+    '<span class="k">Package</span><span class="' + (s.pkg.st === 'filed' ? '' : 'b' + (s.pkg.st === 'wait' ? '' : ' red')) + '">' + esc(s.pkg.text) + '</span></div></div>';
+  h += '<div><table class="t"><tr><th>Code</th><th>Description</th><th>Mod</th><th>Units</th><th>Dx</th></tr>' + s.lines.map(function (l) { return '<tr><td style="white-space:nowrap"><span class="code">' + l.code + '</span>' + cp(l.code, 'code') + '</td><td>' + esc(CPT[l.code]) + '</td><td class="code">' + l.mod + '</td><td class="b">' + l.units + '</td><td>' + l.ptr + '</td></tr>'; }).join('') + '</table>' +
+    '<div style="margin-top:8px"><div class="kv" style="grid-template-columns:22px 1fr">' + s.dx.map(function (d, i) { return '<span class="k">' + 'ABCD'.charAt(i) + '</span><span style="white-space:normal"><span class="code">' + d + '</span>' + cp(d, 'diagnosis') + ' <span class="muted">' + esc(DXL[d]) + '</span></span>'; }).join('') + '</div></div></div></div>';
+  pr.forEach(function (p) { h += '<div class="prob"><span style="flex:1">' + esc(p.t) + '</span>' + (p.ack ? btn('Reviewed, clear', 'ack', { id: s.id }, 'sm') : '') + (p.flag ? btn('Clear my flag', 'unflag', { id: s.id }, 'sm') : '') + '</div>'; });
+  if (s.tnote) h += '<div class="note"><span class="b">For billing, from the tech:</span> ' + esc(s.tnote) + '</div>';
+  if (s.rnote) h += '<div class="note"><span class="b">From the reader:</span> ' + esc(s.rnote) + '</div>';
+  h += '<div class="cf">';
+  if (s.entered) h += '<span class="b">Entered by ' + esc(s.entered.by) + ', ' + esc(s.entered.at) + '</span>' + btn('Undo', 'unenter', { id: s.id }, 'sm ghost');
+  else {
+    h += '<button class="tick ' + (s.t1 ? 'on' : '') + '" data-act="tick" data-id="' + s.id + '" data-k="t1"' + (ct ? '' : ' disabled') + '><i></i>Package is in the chart</button><button class="tick ' + (s.t2 ? 'on' : '') + '" data-act="tick" data-id="' + s.id + '" data-k="t2"' + (ct ? '' : ' disabled') + '><i></i>Report is in the chart</button>' + btn('Mark entered', 'enter', { id: s.id }, 'good', !(ct && s.t1 && s.t2));
+    if (!ct) h += '<span class="small muted">' + (!s.read ? 'Off until the reader confirms the read.' : 'Off until the package is filed in eCW.') + '</span>';
+    else if (!(s.t1 && s.t2)) h += '<span class="small muted">Tick both once you see them in the eCW chart.</span>';
+  }
+  h += '<span class="sp"></span>';
+  if (!s.entered && s.pkg.st === 'filed') h += btn('Package not in chart', 'sendback', { id: s.id }, 'sm ghost');
+  if (!s.entered) h += btn('Flag a problem', 'flag', { id: s.id }, 'sm ghost');
+  h += btn('Print superbill', 'print', { id: s.id }, 'sm ghost') + '</div></div>';
+  return h;
+}
+function viewDash() {
+  var f = S.f, scope = S.B.filter(inScope), cnt = { wait: 0, ready: 0, prob: 0, ent: 0 }, rows = visible();
+  scope.forEach(function (s) { cnt[status(s)]++; });
+  var h = '<div class="bar"><div class="logo"><i></i>NovaScribe Imaging <small>Demo</small></div><span class="t">AHVM imaging billing</span><span class="sp"></span><a href="../ipad/">Open the iPad demo</a><span class="t">' + USER + ', billing login</span><button class="barbtn" data-act="reset">Reset demo</button><button class="barbtn" data-act="logout">Sign out</button></div><div class="wrap">';
+  h += '<div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:10px"><div><h1>Imaging charges</h1><div class="muted small">One card per signed-off study, in the order you key a claim. Key each one into eCW, tick what you see in the chart, then mark it entered.</div></div></div>';
+  h += '<div class="filters"><div><label for="fday">Day</label><select id="fday" data-sel="day">' + DAYS.map(function (d) { return '<option value="' + d[0] + '"' + (f.day === d[0] ? ' selected' : '') + '>' + d[1] + '</option>'; }).join('') + '</select></div>' +
+    '<div><label for="ftest">Test</label><select id="ftest" data-sel="test"><option value="All"' + (f.test === 'All' ? ' selected' : '') + '>All tests</option>' + Object.keys(TESTS).map(function (k) { return '<option value="' + k + '"' + (f.test === k ? ' selected' : '') + '>' + TESTS[k] + '</option>'; }).join('') + '</select></div>' +
+    '<div><label for="fst">Status</label><select id="fst" data-sel="status">' + [['open', 'Not yet entered'], ['all', 'All'], ['wait', 'Waiting on report'], ['ready', 'Ready to bill'], ['prob', 'Problem'], ['ent', 'Entered']].map(function (o) { return '<option value="' + o[0] + '"' + (f.status === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+    '<div style="flex:1;min-width:180px"><label for="fq">Search</label><input id="fq" type="text" data-inp="q" value="' + esc(f.q) + '" placeholder="Name or account number" autocomplete="off" style="width:100%"></div>' +
+    '<div>' + btn('Print these superbills', 'print', { id: '' }, '', !rows.length) + '</div><div style="display:flex;align-items:center;gap:8px">' + btn('Download', 'csv', null, 'pri') + '<button class="tick ' + (S.openOnly ? 'on' : '') + '" data-act="openOnly"><i></i>Not yet entered only</button></div></div>';
+  h += '<div class="tiles">' + ['wait', 'ready', 'prob', 'ent'].map(function (k) { return '<button class="tile ' + STATUS[k][1] + (f.status === k ? ' on' : '') + '" data-act="fstatus" data-v="' + k + '"><div class="n">' + cnt[k] + '</div><div class="l">' + STATUS[k][0] + '</div><div class="s">' + (k === 'ent' ? 'Hidden unless you ask for it.' : k === 'wait' ? 'Nothing to do yet.' : k === 'ready' ? 'Key it into eCW.' : 'Read the reason.') + '</div></button>'; }).join('') + '</div>';
+  h += '<div class="small muted" style="margin:0 2px 8px">Showing ' + rows.length + ' of ' + scope.length + ' studies for this day and test.' + (f.status === 'open' && cnt.ent ? ' ' + cnt.ent + ' entered ' + (cnt.ent === 1 ? 'study is' : 'studies are') + ' hidden.' : '') + (f.status !== 'open' ? ' <button class="cp" data-act="fstatus" data-v="open">Back to not yet entered</button>' : '') + '</div>';
+  h += rows.length ? rows.map(card).join('') : '<div class="card" style="padding:22px;text-align:center"><span class="b">Nothing to show.</span> <span class="muted">Change the day, the status or the search.</span></div>';
+  h += '<div class="small muted" style="margin-top:14px">This login sees the billing view only: no package, no consent, no patient answers and no worksheet detail. The full package is in the chart in eCW.</div></div>';
+  return h;
+}
+function superbill(s) {
+  return '<div class="sb"><div style="display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #17212B;padding-bottom:6px;margin-bottom:10px"><h2>Imaging superbill</h2><span class="sp"></span><span class="small">AHVM . NovaScribe Imaging . Demo, made-up patient</span></div><div class="kv">' +
+    '<span class="k">Patient</span><span class="b">' + esc(name(s)) + '</span><span class="k">Date of birth</span><span>' + s.dob + '</span><span class="k">Account number</span><span class="code">' + s.acct + '</span>' +
+    '<span class="k">Date of service</span><span>' + s.dos + '</span><span class="k">Test</span><span>' + esc(TLONG[s.test]) + '</span><span class="k">Place of service</span><span>11, office</span><span class="k">Outcome</span><span>' + esc(outcome(s)) + '</span>' +
+    '<span class="k">Payer</span><span>' + esc(s.payer) + '</span><span class="k">Authorization</span><span>' + esc(s.auth || 'None needed') + '</span><span class="k">ABN</span><span>' + esc(abnText(s)) + '</span>' +
+    '<span class="k">Ordering</span><span>' + esc(s.ord) + '</span>' + (s.sup ? '<span class="k">Supervising</span><span>' + esc(s.sup) + '</span>' : '') + '<span class="k">Reading</span><span>' + esc(RDR) + '</span></div>' +
+    '<table class="t" style="margin-top:12px"><tr><th>Code</th><th>Description</th><th>Modifier</th><th>Units</th><th>Dx pointers</th></tr>' + s.lines.map(function (l) { return '<tr><td class="code">' + l.code + '</td><td>' + esc(CPT[l.code]) + '</td><td class="code">' + l.mod + '</td><td>' + l.units + '</td><td>' + l.ptr + '</td></tr>'; }).join('') + '</table>' +
+    '<table class="t" style="margin-top:12px"><tr><th style="width:40px">Dx</th><th>ICD-10</th><th>Label</th></tr>' + s.dx.map(function (d, i) { return '<tr><td>' + 'ABCD'.charAt(i) + '</td><td class="code">' + d + '</td><td>' + esc(DXL[d]) + '</td></tr>'; }).join('') + '</table>' +
+    '<div class="kv" style="margin-top:12px"><span class="k">Report</span><span>' + (s.read ? 'Read confirmed by ' + esc(s.read.by) + ' at ' + esc(s.read.at) : 'Waiting on the read. Do not file yet.') + '</span><span class="k">Package</span><span>' + esc(s.pkg.text) + '</span>' + (s.tnote ? '<span class="k">For billing</span><span>' + esc(s.tnote) + '</span>' : '') + '<span class="k">Status</span><span>' + STATUS[status(s)][0] + (s.entered ? ', by ' + esc(s.entered.by) + ', ' + esc(s.entered.at) : '') + '</span></div></div>';
+}
+function viewModal() {
+  var m = S.modal; if (!m) return '';
+  var h = '<div id="modal">', s = m.id ? byId(m.id) : null;
+  if (m.type === 'abn') {
+    var opt = ['I want the test. Bill Medicare. I may have to pay if Medicare does not.', 'I want the test, but do not bill Medicare. I will pay.', 'I do not want the test.'];
+    h += '<div class="mbox"><div class="mh">Signed ABN</div><div class="mb"><div class="abn"><h3>Advance Beneficiary Notice of Non-coverage (ABN)</h3><div class="kv" style="grid-template-columns:150px 1fr"><span class="k">Patient</span><span class="b">' + esc(name(s)) + '</span><span class="k">Account number</span><span>' + s.acct + '</span><span class="k">Item or service</span><span>' + esc(TLONG[s.test]) + ' (75571)</span><span class="k">Reason Medicare may not pay</span><span>Medicare does not pay for this test when it is done as a screening.</span><span class="k">Estimated cost</span><span class="muted">On the real form. Left out of this demo.</span></div><div class="b" style="margin-top:10px">The patient\'s choice</div>' + opt.map(function (t, i) { return '<div class="o"><span class="bx">' + (s.abn.choice === i + 1 ? 'X' : '') + '</span><span>Option ' + (i + 1) + '. ' + esc(t) + '</span></div>'; }).join('') + '<div style="display:flex;align-items:flex-end;gap:16px;margin-top:10px"><div style="flex:1;border-bottom:1.5px solid #17212B">' + sig(s.abn.seed) + '</div><div>Signed by finger<br><span class="b">' + esc(s.abn.at) + '</span></div></div></div><p class="small muted" style="margin:10px 0 0">This opens the one signed ABN and nothing else from the package. In the real app each view is written to the audit log.</p></div><div class="mf">' + btn('Close', 'mclose', null, 'pri') + '</div></div>';
+  }
+  if (m.type === 'flag') {
+    h += '<div class="mbox"><div class="mh">Flag a problem: ' + esc(name(s)) + '</div><div class="mb"><div class="small b" style="margin-bottom:5px">Reason</div><div class="opts">' + REASONS.map(function (r) { return btn(r, 'freason', { v: r }, m.reason === r ? 'on' : ''); }).join('') + '</div><div class="small b" style="margin:12px 0 5px">Note (optional)</div><textarea class="inp" rows="3" style="width:100%" data-inp="note" placeholder="What is missing or wrong">' + esc(m.note || '') + '</textarea><p class="small muted" style="margin:10px 0 0">The study shows as Problem here and on the tech lead\'s daily log.</p></div><div class="mf">' + btn('Cancel', 'mclose', null, 'ghost') + btn('Flag it', 'fsave', null, 'pri', !m.reason) + '</div></div>';
+  }
+  if (m.type === 'print') {
+    var list = m.id ? [s] : visible();
+    h += '<div class="mbox wide"><div class="mh noprint">Print view: ' + list.length + (list.length === 1 ? ' superbill' : ' superbills, one page each') + '</div><div class="mb" style="background:#ECEFF3;padding-top:14px">' + list.map(superbill).join('') + '</div><div class="mf noprint">' + btn('Close', 'mclose', null, 'ghost') + btn('Print', 'doPrint', null, 'pri') + '</div></div>';
+  }
+  return h + '</div>';
+}
+function render() {
+  $('app').innerHTML = (S.auth ? viewDash() + viewModal() : viewLogin()) + (S.toast ? '<div id="toast"><span>' + esc(S.toast.msg) + '</span>' + (S.toast.undo ? '<button data-act="undo">Undo</button>' : '') + '</div>' : '');
+}
+function toast(msg, undo) {
+  S.toast = { msg: msg, undo: undo || null };
+  if (toastT) clearTimeout(toastT);
+  toastT = setTimeout(function () { S.toast = null; var t = $('toast'); if (t && t.parentNode) t.parentNode.removeChild(t); }, 5000);
+}
+function csvText() {
+  var rows = S.B.filter(inScope).filter(function (s) { return !S.openOnly || !s.entered; });
+  var head = ['date_of_service', 'patient', 'date_of_birth', 'account_number', 'test', 'place_of_service', 'outcome', 'payer', 'authorization', 'abn', 'ordering', 'supervising', 'reading', 'code', 'description', 'modifier', 'units', 'dx_pointers', 'dx_a', 'dx_b', 'dx_c', 'dx_d', 'read_confirmed_by', 'read_confirmed_at', 'package', 'status', 'entered_by', 'entered_at'];
+  var q = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  var out = [head.join(',')];
+  rows.forEach(function (s) {
+    s.lines.forEach(function (l) {
+      out.push([s.dos, name(s), s.dob, s.acct, TESTS[s.test], '11', outcome(s), s.payer, s.auth || 'None needed', abnText(s), s.ord, s.sup, RDR, l.code, CPT[l.code], l.mod, l.units, l.ptr, s.dx[0] || '', s.dx[1] || '', s.dx[2] || '', s.dx[3] || '', s.read ? s.read.by : '', s.read ? s.read.at : '', s.pkg.text, STATUS[status(s)][0], s.entered ? s.entered.by : '', s.entered ? s.entered.at : ''].map(q).join(','));
+    });
+  });
+  return { text: out.join('\r\n') + '\r\n', studies: rows.length, lines: out.length - 1 };
+}
+var ACT = {
+  login: function () { S.auth = true; if (window.scrollTo) window.scrollTo(0, 0); },
+  logout: function () { S.auth = false; S.modal = null; },
+  reset: function () { var a = S.auth; S = fresh(); S.auth = a; toast('Demo reset. Everything is back to the start.'); },
+  mclose: function () { S.modal = null; },
+  undo: function () { var u = S.toast && S.toast.undo; S.toast = null; if (u) u(); },
+  fstatus: function (d) { S.f.status = (S.f.status === d.v && d.v !== 'open') ? 'open' : d.v; },
+  openOnly: function () { S.openOnly = !S.openOnly; },
+  copy: function (d) {
+    var done = function () { toast('Copied ' + d.l + ': ' + d.v); render(); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(d.v).then(done, done); return false; } } catch (e) { }
+    try { var t = document.createElement('textarea'); t.value = d.v; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); } catch (e2) { }
+    toast('Copied ' + d.l + ': ' + d.v);
+  },
+  abn: function (d) { S.modal = { type: 'abn', id: d.id }; },
+  tick: function (d) { var s = byId(d.id); if (!canTick(s)) return; s[d.k] = !s[d.k]; },
+  enter: function (d) {
+    var s = byId(d.id); if (!canTick(s) || !s.t1 || !s.t2) return;
+    s.entered = { by: USER, at: 'today, ' + now() };
+    toast(name(s) + ' marked entered.' + (S.f.status === 'open' ? ' It is now hidden.' : ''), function () { s.entered = null; render(); });
+  },
+  unenter: function (d) { var s = byId(d.id); s.entered = null; toast(name(s) + ' is back to not entered.'); },
+  sendback: function (d) {
+    var s = byId(d.id), was = s.pkg; if (s.entered) return;
+    s.pkg = { st: 'back', text: 'Sent back: not found in the chart. ' + USER + ', today at ' + now() }; s.t1 = false;
+    toast('Sent back to the To file list for Documents duty.', function () { s.pkg = was; render(); });
+  },
+  ack: function (d) { var s = byId(d.id); s.ack = true; toast('Cleared. ' + name(s) + ' now shows as ' + STATUS[status(s)][0] + '.', function () { s.ack = false; render(); }); },
+  flag: function (d) { S.modal = { type: 'flag', id: d.id, reason: '', note: '' }; },
+  freason: function (d) { S.modal.reason = d.v; },
+  fsave: function () { var m = S.modal, s = byId(m.id); if (!m.reason) return; s.flag = { reason: m.reason, note: String(m.note || '').trim(), by: USER, at: 'today, ' + now() }; S.modal = null; toast(name(s) + ' flagged as a problem.'); },
+  unflag: function (d) { byId(d.id).flag = null; },
+  print: function (d) { S.modal = { type: 'print', id: d.id || '' }; },
+  doPrint: function () { try { window.print(); } catch (e) { } return false; },
+  csv: function () {
+    var c = csvText();
+    try {
+      var blob = new Blob([c.text], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'imaging-charges-demo-' + (S.f.day === 'all' ? 'last-3-days' : S.f.day.replace(/\//g, '-')) + '.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { } }, 2000);
+      toast('Downloaded ' + c.lines + ' charge lines from ' + c.studies + ' studies. The file was made in this browser.');
+    } catch (e) { toast('This browser blocked the download.'); }
+  }
+};
+function doAct(a, d) { var fn = ACT[a]; if (!fn) return; if (fn(d || {}) !== false) render(); }
+function setInput(k, v) {
+  if (k === 'note') { if (S.modal) S.modal.note = v; return; }
+  if (k === 'q') {
+    S.f.q = v; render();
+    var n = $('fq'); if (n && n.focus) { n.focus(); try { n.setSelectionRange(v.length, v.length); } catch (e) { } }
+  }
+}
+function setSel(k, v) { S.f[k] = v; render(); }
+function boot() {
+  S = fresh();
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el || el.disabled) return;
+    var d = {}, k; for (k in el.dataset) d[k] = el.dataset[k];
+    doAct(d.act, d);
+  });
+  document.addEventListener('input', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-inp'); if (k) setInput(k, e.target.value); });
+  document.addEventListener('change', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-sel'); if (k) setSel(k, e.target.value); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !S.auth && e.target && (e.target.id === 'u' || e.target.id === 'pw')) doAct('login', {});
+    if (e.key === 'Escape' && S.modal) doAct('mclose', {});
+  });
+  render();
+}
+if (typeof window !== 'undefined') window.__demo = { S: function () { return S; }, doAct: doAct, setInput: setInput, setSel: setSel, render: render, csvText: csvText, status: status };
+boot();
+</script>
+</body>
+</html>
