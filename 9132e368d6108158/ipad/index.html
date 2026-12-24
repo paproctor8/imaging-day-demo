@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>NovaScribe Imaging (demo)</title>
+<title>Imaging Day (demo)</title>
 <style>
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -177,7 +177,7 @@ a{color:#1466C8}
 <body>
 <div id="banner">Demo with made-up patients. Nothing is saved or sent.</div>
 <div id="bar">
-<div class="logo"><i></i>NovaScribe Imaging <small>Demo</small> <em>AHVM imaging day</em></div>
+<div class="logo"><i></i>Imaging Day <small>Demo</small> <em>AHVM</em></div>
 <div class="modes" id="modes"></div>
 <button class="barbtn" data-act="help">What to try</button>
 <button class="barbtn" data-act="reset">Reset demo</button>
@@ -186,7 +186,7 @@ a{color:#1466C8}
 <noscript><p style="padding:20px">This demo needs JavaScript.</p></noscript>
 <script>
 'use strict';
-/* NovaScribe Imaging demo. Made-up patients only. Nothing is stored or sent: all state is in memory. */
+/* Imaging Day demo. Made-up patients only. Nothing is stored or sent: all state is in memory. */
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 var fmt = function (m) { m = ((Math.round(m) % 1440) + 1440) % 1440; var h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + ':' + (mm < 10 ? '0' : '') + mm + ' ' + (h < 12 ? 'AM' : 'PM'); };
@@ -846,7 +846,7 @@ function deskCheckin() {
 function viewModal() {
   var m = S.modal; if (!m) return '';
   var h = '<div id="modal"><div class="mbox">';
-  if (m.type === 'welcome') h += '<div class="mh">NovaScribe Imaging: demo for AHVM</div><div class="mb"><p style="margin-top:0">One app for the imaging day, with no connection to eCW. Every patient here is made up. Nothing you tap is saved or sent, and Reset demo puts everything back.</p><div class="b">Things to try</div><ol class="steps"><li><span class="b">Tech iPad:</span> open Example, Ray (CCTA). Read his flagged answers, then walk the five steps. Step 3 has a hard stop until an eGFR is entered. Sign off and see the package. Back on the list, click his Read status and pick Ready.</li><li><span class="b">Reader:</span> sign in as the reader. It is the same list, from any computer. See how many studies of each test are ready, then mark one Read.</li><li><span class="b">Sign-in iPad:</span> enter any PIN, pick Mockley, Eve or Placeholder, Dot (she has an ABN), hand the iPad over and answer as the patient.</li><li><span class="b">Desk PC:</span> load the sample schedule, add a PET stress test for Mon, Dec 21 at 3:30 PM, and check in Fakename, Gus.</li><li><span class="b">Billing:</span> has its own page, the <a href="../billing/">billing dashboard demo</a>. There a study moves from Waiting on report to Ready to bill when billing does the report check from the signed report in eCW.</li></ol><p class="small muted" style="margin-bottom:0">Best on an iPad held sideways. It also works with a mouse.</p></div><div class="mf">' + btn('Start', 'mclose', null, 'pri') + '</div>';
+  if (m.type === 'welcome') h += '<div class="mh">Imaging Day: demo for AHVM</div><div class="mb"><p style="margin-top:0">One app for the imaging day, with no connection to eCW. Every patient here is made up. Nothing you tap is saved or sent, and Reset demo puts everything back.</p><div class="b">Things to try</div><ol class="steps"><li><span class="b">Tech iPad:</span> open Example, Ray (CCTA). Read his flagged answers, then walk the five steps. Step 3 has a hard stop until an eGFR is entered. Sign off and see the package. Back on the list, click his Read status and pick Ready.</li><li><span class="b">Reader:</span> sign in as the reader. It is the same list, from any computer. See how many studies of each test are ready, then mark one Read.</li><li><span class="b">Sign-in iPad:</span> enter any PIN, pick Mockley, Eve or Placeholder, Dot (she has an ABN), hand the iPad over and answer as the patient.</li><li><span class="b">Desk PC:</span> load the sample schedule, add a PET stress test for Mon, Dec 21 at 3:30 PM, and check in Fakename, Gus.</li><li><span class="b">Billing:</span> has its own page, the <a href="../billing/">billing dashboard demo</a>. There a study moves from Waiting on report to Ready to bill when billing does the report check from the signed report in eCW.</li></ol><p class="small muted" style="margin-bottom:0">Best on an iPad held sideways. It also works with a mouse.</p></div><div class="mf">' + btn('Start', 'mclose', null, 'pri') + '</div>';
   if (m.type === 'pad') {
     var p = byId(m.pid), ok = inkOk() && (m.ctx !== 'abn' || S.abnChoice);
     var ttl = m.ctx === 'sup' ? 'Supervising provider signature' : m.ctx === 'abn' ? 'ABN: the patient chooses and signs' : 'Consent: the patient signs';

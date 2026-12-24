@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
-<title>NovaScribe Imaging billing (demo)</title>
+<title>Imaging Day billing (demo)</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -91,7 +91,7 @@ body{background:#fff}
 <noscript><p style="padding:20px">This demo needs JavaScript.</p></noscript>
 <script>
 'use strict';
-/* NovaScribe Imaging billing dashboard demo. Made-up patients only. Nothing is stored or sent: all state is in memory. */
+/* Imaging Day billing dashboard demo. Made-up patients only. Nothing is stored or sent: all state is in memory. */
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 var now = function () { var d = new Date(), h = d.getHours(), m = d.getMinutes(); return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM'); };
@@ -186,7 +186,7 @@ function abnText(s) { return !s.abn ? 'Not needed' : s.abn.st === 'signed' ? 'Si
 function outcome(s) { return s.stopped ? 'Stopped early: ' + s.stopped : 'Completed'; }
 
 function viewLogin() {
-  return '<div class="login"><div class="logo" style="margin-bottom:6px"><i></i>NovaScribe Imaging <small>Demo</small></div><h1 style="margin:10px 0 2px">Billing sign-in</h1><div class="muted small" style="margin-bottom:14px">AHVM imaging billing dashboard</div><label class="small b" for="u">User name</label><input class="inp" id="u" type="text" autocomplete="off" placeholder="Any name works"><label class="small b" for="pw">Password</label><input class="inp" id="pw" type="password" autocomplete="off" placeholder="Any entry works"><button class="btn pri" style="width:100%;min-height:44px" data-act="login">Sign in</button><p class="small muted" style="margin:14px 0 0">This is a demo. Any entry works, or leave both boxes empty. Nothing you type is checked, saved or sent. In the real app each billing person has their own login, and it opens only this dashboard.</p></div>';
+  return '<div class="login"><div class="logo" style="margin-bottom:6px"><i></i>Imaging Day <small>Demo</small></div><h1 style="margin:10px 0 2px">Billing sign-in</h1><div class="muted small" style="margin-bottom:14px">AHVM imaging billing dashboard</div><label class="small b" for="u">User name</label><input class="inp" id="u" type="text" autocomplete="off" placeholder="Any name works"><label class="small b" for="pw">Password</label><input class="inp" id="pw" type="password" autocomplete="off" placeholder="Any entry works"><button class="btn pri" style="width:100%;min-height:44px" data-act="login">Sign in</button><p class="small muted" style="margin:14px 0 0">This is a demo. Any entry works, or leave both boxes empty. Nothing you type is checked, saved or sent. In the real app each billing person has their own login, and it opens only this dashboard.</p></div>';
 }
 function card(s) {
   var st = status(s), ST = STATUS[st], pr = problems(s), ce = canEnter(s);
@@ -224,7 +224,7 @@ function card(s) {
 function viewDash() {
   var f = S.f, scope = S.B.filter(inScope), cnt = { wait: 0, ready: 0, prob: 0, ent: 0 }, rows = visible();
   scope.forEach(function (s) { cnt[status(s)]++; });
-  var h = '<div class="bar"><div class="logo"><i></i>NovaScribe Imaging <small>Demo</small></div><span class="t">AHVM imaging billing</span><span class="sp"></span><a href="../ipad/">Open the iPad demo</a><span class="t">' + USER + ', billing login</span><button class="barbtn" data-act="reset">Reset demo</button><button class="barbtn" data-act="logout">Sign out</button></div><div class="wrap">';
+  var h = '<div class="bar"><div class="logo"><i></i>Imaging Day <small>Demo</small></div><span class="t">AHVM imaging billing</span><span class="sp"></span><a href="../ipad/">Open the iPad demo</a><span class="t">' + USER + ', billing login</span><button class="barbtn" data-act="reset">Reset demo</button><button class="barbtn" data-act="logout">Sign out</button></div><div class="wrap">';
   h += '<div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:10px"><div><h1>Imaging charges</h1><div class="muted small">One card per signed-off study, in the order you key a claim. For each one: do the report check from the signed report in eCW, key the claim, tick the package, then mark it entered.</div><div class="small" style="margin-top:6px;color:#7A4B00;background:#FFF3D9;border-radius:8px;padding:5px 10px;display:inline-block">Demo: try Report check on Test, Pam. For a CCTA, pick Wed Dec 16 and try Dummy, Val.</div></div></div>';
   h += '<div class="filters"><div><label for="fday">Day</label><select id="fday" data-sel="day">' + DAYS.map(function (d) { return '<option value="' + d[0] + '"' + (f.day === d[0] ? ' selected' : '') + '>' + d[1] + '</option>'; }).join('') + '</select></div>' +
     '<div><label for="ftest">Test</label><select id="ftest" data-sel="test"><option value="All"' + (f.test === 'All' ? ' selected' : '') + '>All tests</option>' + Object.keys(TESTS).map(function (k) { return '<option value="' + k + '"' + (f.test === k ? ' selected' : '') + '>' + TESTS[k] + '</option>'; }).join('') + '</select></div>' +
@@ -238,7 +238,7 @@ function viewDash() {
   return h;
 }
 function superbill(s) {
-  return '<div class="sb"><div style="display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #17212B;padding-bottom:6px;margin-bottom:10px"><h2>Imaging superbill</h2><span class="sp"></span><span class="small">AHVM . NovaScribe Imaging . Demo, made-up patient</span></div><div class="kv">' +
+  return '<div class="sb"><div style="display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #17212B;padding-bottom:6px;margin-bottom:10px"><h2>Imaging superbill</h2><span class="sp"></span><span class="small">AHVM . Imaging Day . Demo, made-up patient</span></div><div class="kv">' +
     '<span class="k">Patient</span><span class="b">' + esc(name(s)) + '</span><span class="k">Date of birth</span><span>' + s.dob + '</span><span class="k">Account number</span><span class="code">' + s.acct + '</span>' +
     '<span class="k">Date of service</span><span>' + s.dos + '</span><span class="k">Test</span><span>' + esc(TLONG[s.test]) + '</span><span class="k">Place of service</span><span>11, office</span><span class="k">Outcome</span><span>' + esc(outcome(s)) + '</span>' +
     '<span class="k">Payer</span><span>' + esc(s.payer) + '</span><span class="k">Authorization</span><span>' + esc(s.auth || 'None needed') + '</span><span class="k">ABN</span><span>' + esc(abnText(s)) + '</span>' +
