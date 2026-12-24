@@ -123,19 +123,23 @@ function L(code, units, mod, ptr) { return { code: code, units: units, mod: mod 
 function sig(seed) { var a = [], i; for (i = 0; i <= 44; i++) a.push((16 + i * 3.7).toFixed(1) + ',' + (30 + 15 * Math.sin(i * 0.55 + seed) * Math.cos(i * 0.21 + seed * 2)).toFixed(1)); return '<svg width="200" height="60" viewBox="0 0 200 60" aria-label="Signature"><polyline fill="none" stroke="#14202B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' + a.join(' ') + '"/></svg>'; }
 function fresh() {
   var D17 = '12/17/2026', D16 = '12/16/2026', D15 = '12/15/2026';
+  var R = function (i, d, t) { return { by: READERS[i], at: d + ' at ' + t }; };
   var B = [
-    { id: 's1', dos: D17, time: '7:00 AM', last: 'Blank', first: 'Zed', dob: '12/12/1960', acct: '900100', test: 'CAC', payer: 'Self-pay', auth: '', abn: null, ord: ORD[1], sup: '', lines: [L('75571', 1, '', 'A, B')], dx: ['Z13.6', 'E78.5'], rep: { by: USER, at: '8:40 AM', reader: READERS[0] }, entered: { by: USER, at: 'today, 11:02 AM' }, t1: true },
-    { id: 's2', dos: D17, time: '7:30 AM', last: 'Sample', first: 'Otto', dob: '01/01/1950', acct: '900101', test: 'PET', payer: 'Medicare', auth: '', abn: null, ord: ORD[1], sup: SUP, lines: [L('78431', 1), L('78434', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['I25.10'], rep: { by: USER, at: '10:05 AM', reader: READERS[0] } },
+    { id: 's1', read: R(0, D17, '8:20 AM'), dos: D17, time: '7:00 AM', last: 'Blank', first: 'Zed', dob: '12/12/1960', acct: '900100', test: 'CAC', payer: 'Self-pay', auth: '', abn: null, ord: ORD[1], sup: '', lines: [L('75571', 1, '', 'A, B')], dx: ['Z13.6', 'E78.5'], rep: { by: USER, at: '8:40 AM', reader: READERS[0] }, entered: { by: USER, at: 'today, 11:02 AM' }, t1: true },
+    { id: 's2', read: R(0, D17, '9:50 AM'), dos: D17, time: '7:30 AM', last: 'Sample', first: 'Otto', dob: '01/01/1950', acct: '900101', test: 'PET', payer: 'Medicare', auth: '', abn: null, ord: ORD[1], sup: SUP, lines: [L('78431', 1), L('78434', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['I25.10'], rep: { by: USER, at: '10:05 AM', reader: READERS[0] } },
     { id: 's3', dos: D17, time: '8:15 AM', last: 'Demo', first: 'Ima', dob: '02/02/1948', acct: '900102', test: 'SPECT', payer: 'BCBS of Alabama', auth: 'BA-0000102', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9500', 2)], dx: ['R06.02'], rep: null },
-    { id: 's4', dos: D17, time: '9:00 AM', last: 'Test', first: 'Pam', dob: '03/03/1952', acct: '900103', test: 'CAC', payer: 'Medicare', auth: '', abn: { st: 'signed', choice: 1, at: '12/17/2026, 8:49 AM', seed: 4 }, ord: ORD[1], sup: '', lines: [L('75571', 1, 'GA', 'A, B')], dx: ['Z13.6', 'E78.5'], rep: null },
-    { id: 's5', dos: D17, time: '9:20 AM', last: 'Tryout', first: 'Bea', dob: '09/09/1959', acct: '900109', test: 'CCTA', payer: 'Humana', auth: 'HU-0000109', abn: null, ord: ORD[0], sup: SUP, stopped: 'IV infiltrated before contrast. No contrast given.', lines: [], dx: ['R07.9'], rep: { by: USER, at: '10:50 AM', reader: READERS[0] }, tnote: 'No contrast was given, so the app lists no charge lines.' },
-    { id: 's6', dos: D16, time: '8:00 AM', last: 'Bogus', first: 'Art', dob: '04/14/1954', acct: '900090', test: 'PET', payer: 'UnitedHealthcare', auth: 'UH-0000090', abn: null, ord: ORD[0], sup: SUP, lines: [L('78431', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['I25.119'], rep: { by: USER, at: '12/16, 11:20 AM', reader: READERS[0] }, entered: { by: USER, at: '12/16, 4:40 PM' }, t1: true },
-    { id: 's7', dos: D16, time: '9:30 AM', last: 'Dummy', first: 'Val', dob: '05/15/1963', acct: '900093', test: 'CCTA', payer: 'BCBS of Alabama', auth: 'BA-0000093', abn: null, ord: ORD[1], sup: SUP, lines: [L('75574', 1), L('Q9967', 75)], dx: ['R07.89'], rep: null },
-    { id: 's8', dos: D16, time: '10:45 AM', last: 'Madeup', first: 'Lou', dob: '06/16/1951', acct: '900095', test: 'CAC', payer: 'Medicare', auth: '', abn: { st: 'declined', choice: 2, at: '12/16/2026, 10:31 AM', seed: 8 }, ord: ORD[1], sup: '', lines: [L('75571', 1)], dx: ['Z13.6'], rep: { by: USER, at: '12/16, 2:10 PM', reader: READERS[0] } },
+    { id: 's13', dos: D17, time: '8:30 AM', last: 'Mimic', first: 'Roy', dob: '03/18/1949', acct: '900113', test: 'PET', payer: 'Medicare', auth: '', abn: null, ord: ORD[0], sup: SUP, lines: [L('78431', 1), L('78434', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['I25.119'], rep: null },
+    { id: 's14', dos: D17, time: '8:45 AM', last: 'Notional', first: 'Kay', dob: '02/20/1962', acct: '900114', test: 'CAC', payer: 'Self-pay', auth: '', abn: null, ord: ORD[1], sup: '', lines: [L('75571', 1)], dx: ['E78.5'], rep: null },
+    { id: 's4', read: R(1, D17, '10:12 AM'), dos: D17, time: '9:00 AM', last: 'Test', first: 'Pam', dob: '03/03/1952', acct: '900103', test: 'CAC', payer: 'Medicare', auth: '', abn: { st: 'signed', choice: 1, at: '12/17/2026, 8:49 AM', seed: 4 }, ord: ORD[1], sup: '', lines: [L('75571', 1, 'GA', 'A, B')], dx: ['Z13.6', 'E78.5'], rep: null },
+    { id: 's5', read: R(0, D17, '10:35 AM'), dos: D17, time: '9:20 AM', last: 'Tryout', first: 'Bea', dob: '09/09/1959', acct: '900109', test: 'CCTA', payer: 'Humana', auth: 'HU-0000109', abn: null, ord: ORD[0], sup: SUP, stopped: 'IV infiltrated before contrast. No contrast given.', lines: [], dx: ['R07.9'], rep: { by: USER, at: '10:50 AM', reader: READERS[0] }, tnote: 'No contrast was given, so the app lists no charge lines.' },
+    { id: 's6', read: R(0, D16, '10:55 AM'), dos: D16, time: '8:00 AM', last: 'Bogus', first: 'Art', dob: '04/14/1954', acct: '900090', test: 'PET', payer: 'UnitedHealthcare', auth: 'UH-0000090', abn: null, ord: ORD[0], sup: SUP, lines: [L('78431', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['I25.119'], rep: { by: USER, at: '12/16, 11:20 AM', reader: READERS[0] }, entered: { by: USER, at: '12/16, 4:40 PM' }, t1: true },
+    { id: 's7', read: R(1, D16, '4:18 PM'), dos: D16, time: '9:30 AM', last: 'Dummy', first: 'Val', dob: '05/15/1963', acct: '900093', test: 'CCTA', payer: 'BCBS of Alabama', auth: 'BA-0000093', abn: null, ord: ORD[1], sup: SUP, lines: [L('75574', 1), L('Q9967', 75)], dx: ['R07.89'], rep: null },
+    { id: 's8', read: R(0, D16, '1:30 PM'), dos: D16, time: '10:45 AM', last: 'Madeup', first: 'Lou', dob: '06/16/1951', acct: '900095', test: 'CAC', payer: 'Medicare', auth: '', abn: { st: 'declined', choice: 2, at: '12/16/2026, 10:31 AM', seed: 8 }, ord: ORD[1], sup: '', lines: [L('75571', 1)], dx: ['Z13.6'], rep: { by: USER, at: '12/16, 2:10 PM', reader: READERS[0] } },
     { id: 's9', dos: D16, time: '1:30 PM', last: 'Pretend', first: 'Joy', dob: '10/10/1949', acct: '900088', test: 'SPECT', payer: 'Medicare', auth: '', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93016', 1), L('93017', 1), L('93018', 1), L('J2785', 4, 'JZ'), L('A9500', 2), L('J0280', 1)], dx: ['R94.31', 'R07.9'], rep: null, tnote: 'Stress supervised and ECG interpreted by different providers.' },
-    { id: 's10', dos: D15, time: '8:30 AM', last: 'Mock', first: 'Ada', dob: '07/17/1946', acct: '900064', test: 'SPECT', payer: 'Humana', auth: 'HU-0000064', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9500', 2)], dx: ['I20.9'], rep: { by: USER, at: '12/15, 1:15 PM', reader: READERS[0] }, entered: { by: USER, at: '12/16, 9:15 AM' }, t1: true },
-    { id: 's11', dos: D15, time: '10:00 AM', last: 'Faux', first: 'Ned', dob: '01/02/1953', acct: '900066', test: 'PET', payer: 'Medicare', auth: '', abn: null, ord: ORD[1], sup: SUP, lines: [L('78431', 1), L('78434', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['R94.39', 'I25.10'], rep: { by: USER, at: '12/15, 2:45 PM', reader: READERS[0] }, back: { by: USER, at: 'today, 9:02 AM' } },
-    { id: 's12', dos: D15, time: '2:00 PM', last: 'Notreal', first: 'Sue', dob: '11/11/1956', acct: '900071', test: 'CCTA', payer: 'VIVA Health', auth: 'VH-0000071', abn: null, ord: ORD[0], sup: SUP, lines: [L('75574', 1), L('Q9967', 80)], dx: ['R07.9'], rep: { by: USER, at: '12/15, 4:55 PM', reader: READERS[0] }, tnote: 'Contrast wasted: none.' }
+    { id: 's15', dos: D16, time: '2:15 PM', last: 'Phony', first: 'Abe', dob: '08/21/1958', acct: '900097', test: 'CCTA', payer: 'Medicare', auth: '', abn: null, ord: ORD[0], sup: SUP, lines: [L('75574', 1), L('Q9967', 80)], dx: ['R07.9'], rep: null },
+    { id: 's10', read: R(0, D15, '12:40 PM'), dos: D15, time: '8:30 AM', last: 'Mock', first: 'Ada', dob: '07/17/1946', acct: '900064', test: 'SPECT', payer: 'Humana', auth: 'HU-0000064', abn: null, ord: ORD[0], sup: SUP, lines: [L('78452', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9500', 2)], dx: ['I20.9'], rep: { by: USER, at: '12/15, 1:15 PM', reader: READERS[0] }, entered: { by: USER, at: '12/16, 9:15 AM' }, t1: true },
+    { id: 's11', read: R(0, D15, '2:20 PM'), dos: D15, time: '10:00 AM', last: 'Faux', first: 'Ned', dob: '01/02/1953', acct: '900066', test: 'PET', payer: 'Medicare', auth: '', abn: null, ord: ORD[1], sup: SUP, lines: [L('78431', 1), L('78434', 1), L('93015', 1), L('J2785', 4, 'JZ'), L('A9555', 2)], dx: ['R94.39', 'I25.10'], rep: { by: USER, at: '12/15, 2:45 PM', reader: READERS[0] }, back: { by: USER, at: 'today, 9:02 AM' } },
+    { id: 's12', read: R(0, D15, '4:30 PM'), dos: D15, time: '2:00 PM', last: 'Notreal', first: 'Sue', dob: '11/11/1956', acct: '900071', test: 'CCTA', payer: 'VIVA Health', auth: 'VH-0000071', abn: null, ord: ORD[0], sup: SUP, lines: [L('75574', 1), L('Q9967', 80)], dx: ['R07.9'], rep: { by: USER, at: '12/15, 4:55 PM', reader: READERS[0] }, tnote: 'Contrast wasted: none.' }
   ];
   return { auth: false, B: B, f: { day: '12/17/2026', test: 'All', status: 'open', q: '' }, modal: null, toast: null, openOnly: true };
 }
@@ -171,7 +175,7 @@ function inScope(s) {
 }
 function visible() {
   var st = S.f.status;
-  return S.B.filter(function (s) { if (!inScope(s)) return false; var x = status(s); return st === 'all' ? true : st === 'open' ? x !== 'ent' : x === st; });
+  return S.B.filter(function (s) { if (!inScope(s)) return false; var x = status(s); return st === 'all' ? true : st === 'open' ? x !== 'ent' : x === st; }).sort(function (a, b) { return st === 'wait' ? (b.read ? 1 : 0) - (a.read ? 1 : 0) : 0; });
 }
 function btn(label, act, data, cls, dis) {
   var d = ''; if (data) Object.keys(data).forEach(function (k) { d += ' data-' + k + '="' + esc(data[k]) + '"'; });
@@ -195,7 +199,7 @@ function card(s) {
     '<span class="k">ABN</span><span>' + esc(abnText(s)) + (s.abn ? ' ' + btn('View ABN', 'abn', { id: s.id }, 'sm') : '') + '</span>' +
     '<span class="k">Ordering</span><span>' + esc(s.ord) + '</span>' +
     (s.sup ? '<span class="k">Supervising</span><span>' + esc(s.sup) + '</span>' : '') +
-    '<span class="k">Reading</span><span' + (s.rep ? '>' + esc(s.rep.reader) : ' class="muted">From the report, at the report check') + '</span>' +
+    '<span class="k">Reading</span><span' + (s.rep ? '>' + esc(s.rep.reader) : '>' + (s.read ? esc(s.read.by) + '<br><span class="muted small">Marked read ' + esc(s.read.at) + '</span>' : '<span class="muted">Not read yet</span>')) + '</span>' +
     '<span class="k">Report</span><span class="' + (s.rep ? '' : 'b') + '">' + esc(repText(s)) + (s.rep && !s.entered ? ' <button class="cp" data-act="repcheck" data-id="' + s.id + '">Change</button>' : '') + '</span>' + '</div></div>';
   h += '<div><table class="t"><tr><th>Code</th><th>Description</th><th>Mod</th><th>Units</th><th>Dx</th></tr>' + (linesOf(s).length ? '' : '<tr><td colspan="5" class="muted">No charge lines.</td></tr>') + linesOf(s).map(function (l) { return '<tr><td style="white-space:nowrap"><span class="code">' + l.code + '</span>' + cp(l.code, 'code') + '</td><td>' + esc(CPT[l.code]) + '</td><td class="code">' + l.mod + '</td><td class="b">' + l.units + '</td><td>' + ptr(s, l) + '</td></tr>'; }).join('') + '</table>' +
     (s.test === 'CCTA' && !s.rep ? '<div class="small muted" style="margin-top:6px">75577 (plaque analysis) and 75580 (FFR-CT) are added only at the report check, if the signed report includes them.</div>' : '') +
@@ -238,7 +242,7 @@ function superbill(s) {
     '<span class="k">Patient</span><span class="b">' + esc(name(s)) + '</span><span class="k">Date of birth</span><span>' + s.dob + '</span><span class="k">Account number</span><span class="code">' + s.acct + '</span>' +
     '<span class="k">Date of service</span><span>' + s.dos + '</span><span class="k">Test</span><span>' + esc(TLONG[s.test]) + '</span><span class="k">Place of service</span><span>11, office</span><span class="k">Outcome</span><span>' + esc(outcome(s)) + '</span>' +
     '<span class="k">Payer</span><span>' + esc(s.payer) + '</span><span class="k">Authorization</span><span>' + esc(s.auth || 'None needed') + '</span><span class="k">ABN</span><span>' + esc(abnText(s)) + '</span>' +
-    '<span class="k">Ordering</span><span>' + esc(s.ord) + '</span>' + (s.sup ? '<span class="k">Supervising</span><span>' + esc(s.sup) + '</span>' : '') + '<span class="k">Reading</span><span>' + esc(s.rep ? s.rep.reader : 'From the report. Not checked yet.') + '</span></div>' +
+    '<span class="k">Ordering</span><span>' + esc(s.ord) + '</span>' + (s.sup ? '<span class="k">Supervising</span><span>' + esc(s.sup) + '</span>' : '') + '<span class="k">Reading</span><span>' + esc(s.rep ? s.rep.reader : s.read ? s.read.by + '. Not checked against the report yet.' : 'Not read yet') + '</span></div>' +
     '<table class="t" style="margin-top:12px"><tr><th>Code</th><th>Description</th><th>Modifier</th><th>Units</th><th>Dx pointers</th></tr>' + (linesOf(s).length ? '' : '<tr><td colspan="5">No charge lines.</td></tr>') + linesOf(s).map(function (l) { return '<tr><td class="code">' + l.code + '</td><td>' + esc(CPT[l.code]) + '</td><td class="code">' + l.mod + '</td><td>' + l.units + '</td><td>' + ptr(s, l) + '</td></tr>'; }).join('') + '</table>' +
     '<table class="t" style="margin-top:12px"><tr><th style="width:40px">Dx</th><th>ICD-10</th><th>Label</th></tr>' + s.dx.map(function (d, i) { return '<tr><td>' + 'ABCD'.charAt(i) + '</td><td class="code">' + d + '</td><td>' + esc(DXL[d]) + '</td></tr>'; }).join('') + '</table>' +
     '<div class="kv" style="margin-top:12px"><span class="k">Report</span><span>' + (s.rep ? esc(repText(s)) : 'Report check not done. Do not file yet.') + '</span>' + (s.tnote ? '<span class="k">For billing</span><span>' + esc(s.tnote) + '</span>' : '') + '<span class="k">Status</span><span>' + stLabel(s) + (s.entered ? ', by ' + esc(s.entered.by) + ', ' + esc(s.entered.at) : '') + '</span></div></div>';
@@ -253,7 +257,7 @@ function viewModal() {
   if (m.type === 'rep') {
     var ccta = s.test === 'CCTA', dxo = s.dx0 || s.dx, codes = DXS[s.test].slice();
     m.dx.forEach(function (d) { if (codes.indexOf(d) < 0) codes.push(d); });
-    var ok = m.dx.length > 0 && (!ccta || (m.r77 !== null && m.r80 !== null));
+    var ok = !!m.reader && m.dx.length > 0 && (!ccta || (m.r77 !== null && m.r80 !== null));
     var yn = function (k) { return '<div class="opts">' + btn('Yes', 'rq', { k: k, v: '1' }, m[k] === true ? 'on' : '') + btn('No', 'rq', { k: k, v: '' }, m[k] === false ? 'on' : '') + '</div>'; };
     h += '<div class="mbox"><div class="mh">Report check: ' + esc(name(s)) + '</div><div class="mb"><p class="small" style="margin-top:0">Open this chart in eCW (account <span class="code">' + s.acct + '</span>' + cp(s.acct, 'account number') + ') and find the signed report for the ' + esc(TLONG[s.test]) + ' of ' + s.dos + '. Answer from what the report says.</p>' +
       '<div class="small b" style="margin:12px 0 5px">Read by (the name signed on the report)</div><div class="opts">' + READERS.map(function (r) { return btn(r, 'rreader', { v: r }, m.reader === r ? 'on' : ''); }).join('') + '</div>' +
@@ -309,14 +313,14 @@ var ACT = {
   tick: function (d) { var s = byId(d.id); if (!canEnter(s)) return; s.t1 = !s.t1; },
   repcheck: function (d) {
     var s = byId(d.id), r = s.rep; if (s.entered) return;
-    S.modal = { type: 'rep', id: s.id, reader: r ? r.reader : READERS[0], dx: s.dx.slice(), r77: r ? !!r.r77 : null, r80: r ? !!r.r80 : null };
+    S.modal = { type: 'rep', id: s.id, reader: r ? r.reader : (s.read ? s.read.by : ''), dx: s.dx.slice(), r77: r ? !!r.r77 : null, r80: r ? !!r.r80 : null };
   },
   rreader: function (d) { S.modal.reader = d.v; },
   rdx: function (d) { var a = S.modal.dx, i = a.indexOf(d.v); if (i >= 0) a.splice(i, 1); else if (a.length < 4) a.push(d.v); else toast('A claim takes up to 4 diagnoses. Remove one first.'); },
   rq: function (d) { S.modal[d.k] = !!d.v; },
   rsave: function () {
     var m = S.modal, s = byId(m.id), ccta = s.test === 'CCTA';
-    if (!m.dx.length || (ccta && (m.r77 === null || m.r80 === null))) return;
+    if (!m.reader || !m.dx.length || (ccta && (m.r77 === null || m.r80 === null))) return;
     var was = { rep: s.rep, dx: s.dx, dx0: s.dx0 };
     s.dx0 = s.dx0 || s.dx.slice(); s.dx = m.dx.slice();
     s.rep = { by: USER, at: 'today, ' + now(), reader: m.reader, r77: ccta && m.r77, r80: ccta && m.r80 };

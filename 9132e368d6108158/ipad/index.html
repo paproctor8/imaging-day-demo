@@ -52,9 +52,25 @@ h1{font-size:22px;margin:0}h2{font-size:17px;margin:0}
 .filters{display:flex;gap:6px}
 .filters button{min-height:36px;padding:0 13px;border-radius:99px;border:1px solid #C3CBD5;background:#fff;font-weight:600;font-size:13px}
 .filters button.on{background:#0F2A43;border-color:#0F2A43;color:#fff}
-.row{display:grid;grid-template-columns:74px minmax(170px,1.2fr) 112px minmax(130px,.9fr) minmax(170px,1.5fr) 150px;gap:10px;align-items:center;width:100%;min-height:70px;padding:8px 14px;margin:0 0 6px;background:#fff;border:1px solid #D9DFE7;border-radius:12px;text-align:left}
-.rowhead{display:grid;grid-template-columns:74px minmax(170px,1.2fr) 112px minmax(130px,.9fr) minmax(170px,1.5fr) 150px;gap:10px;padding:0 15px 5px;font-size:12px;font-weight:700;color:#5B6877;flex:none;text-transform:uppercase;letter-spacing:.03em}
+.row{display:grid;grid-template-columns:66px minmax(150px,1.2fr) 88px minmax(118px,.9fr) minmax(150px,1.4fr) 112px 156px;gap:9px;align-items:center;width:100%;min-height:70px;padding:8px 14px;margin:0 0 6px;background:#fff;border:1px solid #D9DFE7;border-radius:12px;text-align:left}
+.rowhead{display:grid;grid-template-columns:66px minmax(150px,1.2fr) 88px minmax(118px,.9fr) minmax(150px,1.4fr) 112px 156px;gap:9px;padding:0 15px 5px;font-size:12px;font-weight:700;color:#5B6877;flex:none;text-transform:uppercase;letter-spacing:.03em}
 .row .nm{font-size:16px;font-weight:700;display:block}
+.row{cursor:default}.row[data-act]{cursor:pointer}
+.nmb{border:0;background:transparent;padding:0;text-align:left;width:100%}
+.rs{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 11px;border-radius:9px;border:1px solid #8A96A3;background:#fff;color:#3D4A57;font-weight:700;font-size:13.5px;white-space:nowrap}
+.rs.ready{background:#1466C8;border-color:#1466C8;color:#fff}.rs.read{background:#E0F3E7;border-color:#8CC7A1;color:#1B5E34}
+.rs i{font-style:normal;font-size:10px;opacity:.75}
+.rcell{position:relative}.rby{font-size:11.5px;line-height:1.3;color:#4A5766;margin-top:4px}
+.rmenu{position:absolute;right:0;top:42px;z-index:12;width:172px;background:#fff;border:1px solid #8A96A3;border-radius:12px;box-shadow:0 12px 30px rgba(15,42,67,.28);padding:5px}
+.rmenu.up{top:auto;bottom:100%;margin-bottom:4px}
+.rmenu button{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;border:0;border-radius:8px;background:#fff;font-weight:600;font-size:15px;text-align:left;padding:0 10px}
+.rmenu button.on{background:#ECEFF3}.rmenu button b{width:11px;height:11px;border-radius:50%;background:#B4BEC9;flex:none}
+.rmenu button.ready b{background:#1466C8}.rmenu button.read b{background:#1B6B3A}
+.daynav{display:flex;align-items:center;gap:6px}.daynav .btn{min-width:40px}.daynav input{min-height:36px;border:1px solid #C3CBD5;border-radius:8px;padding:0 8px;background:#fff;font-size:14px}
+.rtr{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rtr button{display:flex;align-items:center;gap:7px;min-height:38px;padding:0 13px 0 6px;border-radius:99px;border:1px solid #C3CBD5;background:#fff;font-weight:600;font-size:13px}
+.rtr button em{font-style:normal;font-weight:800;min-width:26px;height:26px;line-height:26px;border-radius:99px;text-align:center;background:#E1EDFB;color:#0B4A8F;font-size:14px}
+.rtr button.on{background:#0F2A43;border-color:#0F2A43;color:#fff}
 .row span{display:block}.row .chip,.row .tag{display:inline-block;margin:1px 3px 1px 0}
 /* visit */
 .vhead{flex:none;display:flex;align-items:center;gap:18px;padding:10px 20px;background:#fff;border-bottom:1px solid #D9DFE7}
@@ -147,7 +163,7 @@ table.t td{padding:8px;border-bottom:1px solid #EDF0F4;vertical-align:middle}
 ol.steps{margin:6px 0 0;padding-left:20px}ol.steps li{margin-bottom:5px}
 a{color:#1466C8}
 @media (max-width:1100px){.logo em{display:none}.modes button{padding:0 10px;font-size:13px}}
-@media (max-width:900px){.rowhead{display:none}.row{display:block}.row>span{margin-bottom:4px}.grid{grid-template-columns:1fr}.f.wide,.fh,.stop{grid-column:1}.rail{width:170px}.cols{flex-direction:column;overflow-y:auto}}
+@media (max-width:900px){.rowhead{display:none}.row{display:block}.row>span,.row>div{margin-bottom:4px}.rmenu{right:auto;left:0}.pagehead{flex-wrap:wrap}.filters{flex-wrap:wrap}.grid{grid-template-columns:1fr}.f.wide,.fh,.stop{grid-column:1}.rail{width:170px}.cols{flex-direction:column;overflow-y:auto}}
 @media (max-width:760px){
 #bar{height:auto;flex-wrap:wrap;padding:8px 10px;gap:8px}
 .modes{order:3;width:100%;margin:0;overflow-x:auto}.modes button{flex:1}
@@ -180,7 +196,14 @@ var fmt = function (m) { m = ((Math.round(m) % 1440) + 1440) % 1440; var h = Mat
 var toMin = function (s) { var r = /^(\d+):(\d+) (AM|PM)$/.exec(s || ''); if (!r) return 0; return (Number(r[1]) % 12 + (r[3] === 'PM' ? 12 : 0)) * 60 + Number(r[2]); };
 var now = function () { var d = new Date(); return fmt(d.getHours() * 60 + d.getMinutes()); };
 
-var DAY = 'Thu, Dec 17, 2026', DOS = '12/17/2026';
+var TODAY = '2026-12-17', WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var dOf = function (iso) { var a = iso.split('-'); return new Date(Date.UTC(Number(a[0]), Number(a[1]) - 1, Number(a[2]))); };
+var dayAdd = function (iso, n) { var d = dOf(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+var dayShort = function (iso) { var d = dOf(iso); return WD[d.getUTCDay()] + ', ' + MO[d.getUTCMonth()] + ' ' + d.getUTCDate(); };
+var dayLong = function (iso) { return dayShort(iso) + ', ' + iso.slice(0, 4); };
+var dayNum = function (iso) { var a = iso.split('-'); return a[1] + '/' + a[2] + '/' + a[0]; };
+var READERS = ['Dr. Mara Southwell', 'Dr. Sol Midland'];
+var RD = { not: 'Not ready', ready: 'Ready', read: 'Read' };
 var STAFF = { tech: 'Tess Rivers, RT', tech2: 'Cal Stone, CNMT', nurse: 'Kit Meadows, RN', desk: 'Jo Field', sup: 'Dr. Ellis Northgate' };
 var INT_SITE = 'Supervising provider, on site', INT_REMOTE = 'Reading physician, in the report';
 var ORD = ['Dr. Owen Eastman', 'Dr. Priya Westfield'];
@@ -229,7 +252,7 @@ function sigSvg(s, w, h) {
 }
 
 function mkP(o) {
-  var p = { vals: {}, qsrc: {}, late: {}, stage: 'sched', si: { state: 'none', pos: 1, consent: null, consentQ: false, abn: null, confirm: null }, sig: {}, abn: false, auth: '', h: 68, w: 180, hr: 68, sys: 128, dia: 76 };
+  var p = { vals: {}, qsrc: {}, late: {}, stage: 'sched', si: { state: 'none', pos: 1, consent: null, consentQ: false, abn: null, confirm: null }, sig: {}, day: TODAY, read: { st: 'not', by: '', at: '' }, abn: false, auth: '', h: 68, w: 180, hr: 68, sys: 128, dia: 76 };
   Object.keys(o).forEach(function (k) { p[k] = o[k]; });
   if (p.pre) {
     p.stage = 'done';
@@ -240,18 +263,31 @@ function mkP(o) {
   }
   return p;
 }
+function sortP(a) { a.sort(function (x, y) { return x.day === y.day ? x.time - y.time : (x.day < y.day ? -1 : 1); }); return a; }
 function fresh() {
+  var YD = dayAdd(TODAY, -1), RDY = { st: 'ready', by: STAFF.tech, at: '' };
+  var R = function (i, day, t) { return { st: 'read', by: READERS[i], at: dayNum(day) + ' at ' + t }; };
   var P = [
-    mkP({ id: 'p1', time: 420, last: 'Blank', first: 'Zed', sex: 'M', dob: '12/12/1960', acct: '900100', test: 'CAC', payer: 'Self-pay', ord: ORD[1], dx: 'Z13.6', pre: true }),
-    mkP({ id: 'p2', time: 450, last: 'Sample', first: 'Otto', sex: 'M', dob: '01/01/1950', acct: '900101', test: 'PET', payer: 'Medicare', ord: ORD[1], dx: 'I25.10', pre: true, h: 70, w: 212, hr: 66 }),
-    mkP({ id: 'p3', time: 495, last: 'Demo', first: 'Ima', sex: 'F', dob: '02/02/1948', acct: '900102', test: 'SPECT', payer: 'BCBS of Alabama', auth: 'BA-0000102', ord: ORD[0], dx: 'R06.02', pre: true, h: 63, w: 158, hr: 72 }),
-    mkP({ id: 'p4', time: 540, last: 'Test', first: 'Pam', sex: 'F', dob: '03/03/1952', acct: '900103', test: 'CAC', payer: 'Medicare', abn: true, ord: ORD[1], dx: 'Z13.6', pre: true }),
-    mkP({ id: 'p5', time: 560, last: 'Tryout', first: 'Bea', sex: 'F', dob: '09/09/1959', acct: '900109', test: 'CCTA', payer: 'Humana', auth: 'HU-0000109', ord: ORD[0], dx: 'R07.9', pre: true, vals: { outcome: 'Stopped early', reason: 'IV infiltrated before contrast. No contrast given.', cv: 0, 'Nitroglycerin 0.4 mg SL': 'Not given', 'Reason not given': 'Other' } }),
+    mkP({ id: 'p1', time: 420, last: 'Blank', first: 'Zed', sex: 'M', dob: '12/12/1960', acct: '900100', test: 'CAC', payer: 'Self-pay', ord: ORD[1], dx: 'Z13.6', pre: true, read: R(0, TODAY, '8:20 AM') }),
+    mkP({ id: 'p2', time: 450, last: 'Sample', first: 'Otto', sex: 'M', dob: '01/01/1950', acct: '900101', test: 'PET', payer: 'Medicare', ord: ORD[1], dx: 'I25.10', pre: true, read: R(0, TODAY, '9:50 AM'), h: 70, w: 212, hr: 66 }),
+    mkP({ id: 'p3', time: 495, last: 'Demo', first: 'Ima', sex: 'F', dob: '02/02/1948', acct: '900102', test: 'SPECT', payer: 'BCBS of Alabama', auth: 'BA-0000102', ord: ORD[0], dx: 'R06.02', pre: true, read: RDY, h: 63, w: 158, hr: 72 }),
+    mkP({ id: 'p4', time: 540, last: 'Test', first: 'Pam', sex: 'F', dob: '03/03/1952', acct: '900103', test: 'CAC', payer: 'Medicare', abn: true, ord: ORD[1], dx: 'Z13.6', pre: true, read: R(1, TODAY, '10:12 AM') }),
+    mkP({ id: 'p5', time: 560, last: 'Tryout', first: 'Bea', sex: 'F', dob: '09/09/1959', acct: '900109', test: 'CCTA', payer: 'Humana', auth: 'HU-0000109', ord: ORD[0], dx: 'R07.9', pre: true, read: R(0, TODAY, '10:35 AM'), vals: { outcome: 'Stopped early', reason: 'IV infiltrated before contrast. No contrast given.', cv: 0, 'Nitroglycerin 0.4 mg SL': 'Not given', 'Reason not given': 'Other' } }),
     mkP({ id: 'p6', time: 585, last: 'Example', first: 'Ray', sex: 'M', dob: '04/04/1961', acct: '900104', test: 'CCTA', payer: 'BCBS of Alabama', auth: 'BA-0000104', ord: ORD[0], dx: 'R07.89', stage: 'in', h: 71, w: 198, hr: 64 }),
     mkP({ id: 'p7', time: 630, last: 'Mockley', first: 'Eve', sex: 'F', dob: '05/05/1947', acct: '900105', test: 'SPECT', payer: 'Medicare', ord: ORD[1], dx: 'R07.9', stage: 'in', h: 62, w: 149, hr: 70 }),
     mkP({ id: 'p8', time: 675, last: 'Placeholder', first: 'Dot', sex: 'F', dob: '06/06/1955', acct: '900106', test: 'CAC', payer: 'Medicare', abn: true, ord: ORD[1], dx: 'Z13.6', stage: 'in', h: 64, w: 162 }),
     mkP({ id: 'p9', time: 750, last: 'Fakename', first: 'Gus', sex: 'M', dob: '07/07/1957', acct: '900107', test: 'PET', payer: '', ord: '', dx: '', h: 69, w: 240, hr: 74 }),
-    mkP({ id: 'p10', time: 795, last: 'Specimen', first: 'Nan', sex: 'F', dob: '08/08/1970', acct: '900108', test: 'CCTA', payer: '', ord: '', dx: '', h: 66, w: 150 })
+    mkP({ id: 'p10', time: 795, last: 'Specimen', first: 'Nan', sex: 'F', dob: '08/08/1970', acct: '900108', test: 'CCTA', payer: '', ord: '', dx: '', h: 66, w: 150 }),
+    mkP({ id: 'p11', time: 510, last: 'Mimic', first: 'Roy', sex: 'M', dob: '03/18/1949', acct: '900113', test: 'PET', payer: 'Medicare', ord: ORD[0], dx: 'I25.119', pre: true, read: RDY, h: 69, w: 205, hr: 70 }),
+    mkP({ id: 'p12', time: 525, last: 'Notional', first: 'Kay', sex: 'F', dob: '02/20/1962', acct: '900114', test: 'CAC', payer: 'Self-pay', ord: ORD[1], dx: 'E78.5', pre: true, read: RDY }),
+    mkP({ id: 'y1', day: YD, time: 480, last: 'Bogus', first: 'Art', sex: 'M', dob: '04/14/1954', acct: '900090', test: 'PET', payer: 'UnitedHealthcare', auth: 'UH-0000090', ord: ORD[0], dx: 'I25.119', pre: true, read: R(0, YD, '10:55 AM') }),
+    mkP({ id: 'y2', day: YD, time: 570, last: 'Dummy', first: 'Val', sex: 'F', dob: '05/15/1963', acct: '900093', test: 'CCTA', payer: 'BCBS of Alabama', auth: 'BA-0000093', ord: ORD[1], dx: 'R07.89', pre: true, read: R(1, YD, '4:18 PM') }),
+    mkP({ id: 'y3', day: YD, time: 645, last: 'Madeup', first: 'Lou', sex: 'M', dob: '06/16/1951', acct: '900095', test: 'CAC', payer: 'Medicare', abn: true, ord: ORD[1], dx: 'Z13.6', pre: true, read: R(0, YD, '1:30 PM') }),
+    mkP({ id: 'y4', day: YD, time: 810, last: 'Pretend', first: 'Joy', sex: 'F', dob: '10/10/1949', acct: '900088', test: 'SPECT', payer: 'Medicare', ord: ORD[0], dx: 'R94.31', pre: true, read: RDY }),
+    mkP({ id: 'y5', day: YD, time: 855, last: 'Phony', first: 'Abe', sex: 'M', dob: '08/21/1958', acct: '900097', test: 'CCTA', payer: 'Medicare', ord: ORD[0], dx: 'R07.9', pre: true, read: RDY, hr: 61 }),
+    mkP({ id: 'f1', day: '2026-12-18', time: 540, last: 'Invented', first: 'Al', sex: 'M', dob: '01/23/1964', acct: '900120', test: 'CCTA', payer: '', ord: '', dx: '' }),
+    mkP({ id: 'f2', day: '2026-12-18', time: 585, last: 'Proxy', first: 'Fay', sex: 'F', dob: '07/30/1956', acct: '900121', test: 'CAC', payer: '', ord: '', dx: '' }),
+    mkP({ id: 'f3', day: '2026-12-21', time: 480, last: 'Filler', first: 'Tom', sex: 'M', dob: '09/12/1950', acct: '900122', test: 'PET', payer: '', ord: '', dx: '' })
   ];
   var ray = P[5];
   ray.vals = { q_allergy: 'No', q_contrast: 'No', q_kidney: 'Not sure', q_met: 'Yes', q_pde: 'No', q_asthma: 'No', q_why: 'Chest pain or pressure' };
@@ -260,12 +296,15 @@ function fresh() {
   var dot = P[7];
   dot.vals = { q_allergy: 'No', q_flat: 'Yes' }; dot.qsrc = { q_allergy: 'Patient', q_flat: 'Patient' };
   dot.si.state = 'prog'; dot.si.pos = 3;
+  P[14].si.abn.choice = 2;
+  sortP(P);
   return {
-    mode: 'tech', P: P, n: 20,
+    mode: 'tech', P: P, n: 20, menu: null,
+    rd: { user: '', scr: 'login', pid: null, filter: 'All', day: TODAY, ready: false },
     si: { scr: 'pin', pid: null, pt: null },
     pin: { buf: '', ctx: 'staff' },
-    tech: { scr: 'list', pid: null, step: 0, filter: 'All' },
-    desk: { tab: 'list', sched: { state: 'none', rows: [] }, add: { name: '', dob: '', acct: '', time: '', test: 'CCTA', err: '' }, ci: null },
+    tech: { scr: 'list', pid: null, step: 0, filter: 'All', day: TODAY, ready: false },
+    desk: { tab: 'list', sched: { state: 'none', rows: [] }, add: { name: '', dob: '', acct: '', day: TODAY, time: '', test: 'PET', err: '' }, ci: null },
     ink: [], inkCtx: '', modal: { type: 'welcome' }, toast: null
   };
 }
@@ -332,7 +371,7 @@ function flags(p) {
 }
 function name(p) { return p.last + ', ' + p.first; }
 function byId(id) { for (var i = 0; i < S.P.length; i++) if (S.P[i].id === id) return S.P[i]; return null; }
-function fileName(p, dos) { return (p.last + ', ' + p.first).toUpperCase() + ' - DOB ' + p.dob.replace(/\//g, '-') + ' - ACCT ' + (p.acct || 'NONE') + ' - ' + TESTS[p.test].name + ' - ' + (dos || DOS).replace(/\//g, '-') + ' - file in ' + TESTS[p.test].folder.replace(/\//g, '-') + '.pdf'; }
+function fileName(p, dos) { return (p.last + ', ' + p.first).toUpperCase() + ' - DOB ' + p.dob.replace(/\//g, '-') + ' - ACCT ' + (p.acct || 'NONE') + ' - ' + TESTS[p.test].name + ' - ' + (dos || dayNum(p.day)).replace(/\//g, '-') + ' - file in ' + TESTS[p.test].folder.replace(/\//g, '-') + '.pdf'; }
 
 /* ---------- the visit: fields per step ---------- */
 function val(p, f) {
@@ -361,7 +400,7 @@ function steps(p) {
 
   var s1 = [
     H('From the schedule', 'Read from the schedule and confirmed by a person.'),
-    A('Date of service', DAY + ', ' + fmt(p.time), 'From the schedule'),
+    A('Date of service', dayLong(p.day) + ', ' + fmt(p.time), 'From the schedule'),
     A('Study', T0.long, 'From the schedule'),
     H('From the front desk', 'Entered at check-in.'),
     A('Payer', p.payer || 'Not picked yet', 'Front desk'),
@@ -578,36 +617,59 @@ function fieldHtml(p, f) {
   return o + '</div>';
 }
 
-function viewTechList() {
-  var fl = S.tech.filter, rows = S.P.filter(function (p) { return fl === 'All' || p.test === fl; });
-  var done = S.P.filter(function (p) { return p.stage === 'done'; }).length;
-  var h = '<div class="page"><div class="pagehead"><div><h1>Today\'s imaging list</h1><div class="small muted">' + DAY + '. Signed in: ' + esc(STAFF.tech) + '. This list is also the daily imaging log. Tap a patient to open the visit.</div></div><div class="sp"></div>' + btn('Build today\'s list', 'tbuild', null, 'ghost sm') + '<div class="filters">' +
-    ['All', 'CAC', 'CCTA', 'PET', 'SPECT'].map(function (t) { return '<button data-act="tfilter" data-v="' + t + '" class="' + (fl === t ? 'on' : '') + '">' + (t === 'All' ? 'All tests' : TESTS[t].name) + '</button>'; }).join('') + '</div></div>';
-  h += '<div class="rowhead"><div>Time</div><div>Patient</div><div>Test</div><div>Payer, authorization</div><div>Sign-in and flagged answers</div><div>Visit</div></div><div class="scroll" data-sc="tl" style="flex:1">';
-  if (!S.P.length) h += '<div class="info">No patients on today\'s list yet. Tap Build today\'s list.</div>';
-  rows.forEach(function (p) {
-    var fg = flags(p), st;
+/* the shared list: the same rows on a tech iPad and for a reader on any computer */
+function lv() { return S.mode === 'reader' ? S.rd : S.tech; }
+function me() { return S.mode === 'reader' ? S.rd.user : STAFF.tech; }
+function readyP(t) { return S.P.filter(function (p) { return p.read.st === 'ready' && p.day <= TODAY && (t === 'All' || p.test === t); }); }
+function readCell(p, up) {
+  var x = p.read, h = '<div class="rcell"><button class="rs ' + x.st + '" data-act="rmenu" data-id="' + p.id + '" aria-haspopup="true" aria-expanded="' + (S.menu === p.id) + '" aria-label="Read status for ' + esc(name(p)) + ': ' + RD[x.st] + '">' + RD[x.st] + '<i>&#9662;</i></button>';
+  if (x.st === 'read') h += '<div class="rby">By ' + esc(x.by) + '<br>' + esc(x.at) + '</div>';
+  if (S.menu === p.id) h += '<div class="rmenu' + (up ? ' up' : '') + '">' + Object.keys(RD).map(function (k) { return '<button class="' + k + (x.st === k ? ' on' : '') + '" data-act="rset" data-id="' + p.id + '" data-v="' + k + '"><b></b>' + RD[k] + '</button>'; }).join('') + '</div>';
+  return h + '</div>';
+}
+function viewList() {
+  var v = lv(), rdr = S.mode === 'reader', fl = v.filter;
+  var dayP = S.P.filter(function (p) { return p.day === v.day; }), done = dayP.filter(function (p) { return p.stage === 'done'; }).length;
+  var rows = v.ready ? readyP(fl) : dayP.filter(function (p) { return fl === 'All' || p.test === fl; });
+  var h = '<div class="page"><div class="pagehead" style="align-items:center"><div><h1>' + (v.ready ? 'Ready to read' : dayLong(v.day)) + '</h1><div class="small muted">Signed in: ' + esc(me()) + '</div></div><div class="sp"></div><div class="daynav">' +
+    (v.day !== TODAY || v.ready ? btn('Today', 'dayGo', { v: TODAY }, 'sm') : '') + '<button class="btn sm" data-act="dayGo" data-v="' + dayAdd(v.day, -1) + '" aria-label="Day before">&#8249;</button><input type="date" data-inp="vday" value="' + v.day + '" aria-label="Pick a day"><button class="btn sm" data-act="dayGo" data-v="' + dayAdd(v.day, 1) + '" aria-label="Day after">&#8250;</button></div>' +
+    (rdr ? btn('Sign out', 'rdOut', null, 'ghost sm') : btn('Build the list', 'tbuild', null, 'ghost sm')) + '</div>';
+  h += '<div class="pagehead" style="align-items:center;flex-wrap:wrap"><div class="rtr"><span class="small b">Ready to read</span>' + Object.keys(TESTS).map(function (t) { return '<button data-act="rready" data-v="' + t + '" class="' + (v.ready && fl === t ? 'on' : '') + '"><em>' + readyP(t).length + '</em>' + TESTS[t].name + '</button>'; }).join('') + '</div><div class="sp"></div><div class="filters">' +
+    ['All', 'CAC', 'CCTA', 'PET', 'SPECT'].map(function (t) { return '<button data-act="tfilter" data-v="' + t + '" class="' + (!v.ready && fl === t ? 'on' : '') + '">' + (t === 'All' ? 'All tests' : TESTS[t].name) + '</button>'; }).join('') + '</div></div>';
+  h += '<div class="rowhead"><div>Time</div><div>Patient</div><div>Test</div><div>Payer, auth</div><div>Sign-in, flagged answers</div><div>Visit</div><div>Read status</div></div><div class="scroll" data-sc="tl" style="flex:1">';
+  if (!rows.length) h += '<div class="info">' + (v.ready ? 'Nothing is waiting to be read.' : dayP.length ? 'No ' + TESTS[fl].name + ' on this day.' : 'No patients on this day yet.') + '</div>';
+  rows.forEach(function (p, i) {
+    var fg = flags(p), st, go = !rdr || p.stage === 'done';
     if (p.stage === 'sched') st = '<span class="chip">Scheduled</span>';
     else if (p.stage === 'in') st = p.started ? '<span class="chip solid">In progress</span>' : '<span class="chip blue">Checked in</span>';
     else st = p.vals.outcome === 'Stopped early' ? '<span class="chip red">Stopped early</span>' : '<span class="chip green">Signed off</span>';
-    var a = authText(p);
-    h += '<button class="row" data-act="open" data-id="' + p.id + '"><span class="b">' + fmt(p.time) + '</span><span><span class="nm">' + esc(name(p)) + '</span><span class="small muted">DOB ' + p.dob + ' . Acct ' + esc(p.acct || 'none') + '</span></span><span class="b">' + TESTS[p.test].name + '</span>' +
+    var a = authText(p), nm = '<span class="nm">' + esc(name(p)) + '</span><span class="small muted">DOB ' + p.dob + '<br>Acct ' + esc(p.acct || 'none') + '</span>';
+    h += '<div class="row"' + (go ? ' data-act="open" data-id="' + p.id + '"' : '') + '><span class="b">' + fmt(p.time) + (v.ready && p.day !== TODAY ? '<span class="small red">' + dayShort(p.day) + '</span>' : '') + '</span>' + (go ? '<button class="nmb" data-act="open" data-id="' + p.id + '">' + nm + '</button>' : '<span>' + nm + '</span>') + '<span class="b">' + TESTS[p.test].name + '</span>' +
       '<span><span>' + esc(p.payer || 'Payer at check-in') + '</span><span class="small ' + (a === 'Missing' && p.stage !== 'sched' ? 'red b' : 'muted') + '">Auth: ' + esc(a) + '</span></span>' +
-      '<span>' + siChip(p) + (p.abn ? '<span class="chip purple">ABN</span>' : '') + (fg.length ? '<br>' + fg.map(function (x) { return '<span class="chip red">' + esc(x) + '</span>'; }).join('') : '') + '</span>' +
-      '<span>' + st + (taskOpen(p) ? '<span class="chip amber">Row held open</span>' : '') + '</span></button>';
+      '<span>' + siChip(p) + (p.abn ? '<span class="chip purple">ABN</span>' : '') + (fg.length ? '<br>' + fg.map(function (x) { return '<span class="chip red" style="white-space:normal">' + esc(x) + '</span>'; }).join('') : '') + '</span>' +
+      '<span>' + st + (taskOpen(p) ? '<span class="chip amber">Row held open</span>' : '') + '</span>' + readCell(p, i > 2 && i > rows.length - 4) + '</div>';
   });
-  h += '<div class="small muted" style="padding:6px 2px 14px"><span class="b">' + done + ' of ' + S.P.length + ' signed off.</span></div></div></div>';
-  return h;
+  if (!v.ready && dayP.length) h += '<div class="small muted" style="padding:6px 2px 14px"><span class="b">' + done + ' of ' + dayP.length + ' signed off.</span></div>';
+  return h + '</div></div>';
+}
+function viewReader() {
+  var r = S.rd, p;
+  if (r.scr === 'login') return '<div class="page scroll"><div class="card pad16" style="max-width:420px;width:100%;margin:40px auto"><h1>Imaging list</h1><div class="small muted" style="margin:4px 0 14px">Opens in a browser on any computer. Each reader has their own login.</div>' + READERS.map(function (x) { return '<button class="btn pri" style="width:100%;margin-bottom:8px" data-act="rdIn" data-v="' + x + '">Sign in as ' + x + '</button>'; }).join('') + '<div class="small muted">Demo: no password needed.</div></div></div>';
+  if (r.scr === 'sum') {
+    p = byId(r.pid);
+    return '<div class="vhead">' + btn('List', 'rdList', null, 'ghost') + '<div class="n">' + esc(name(p)) + '</div><div class="d">DOB ' + p.dob + '</div><div class="sp"></div>' + readCell(p) + '</div><div class="scroll" data-sc="sum" style="flex:1;padding:18px 20px"><div style="max-width:560px;margin:0 auto">' + pkgPage(p, steps(p)) + '</div></div>';
+  }
+  return viewList();
 }
 
 /* the day list builder, opened on a tech iPad: the same screen as the Desk PC tab */
 function viewTechBuild() {
-  return '<div class="desk"><div class="tabs" style="align-items:center;gap:12px;padding-bottom:8px">' + btn('Today\'s list', 'tlist', null, 'ghost sm') + '<span class="b">Build today\'s list</span></div>' + deskList() + '</div>';
+  return '<div class="desk"><div class="tabs" style="align-items:center;gap:12px;padding-bottom:8px">' + btn('List', 'tlist', null, 'ghost sm') + '<span class="b">Build the list</span></div>' + deskList() + '</div>';
 }
 
 function viewVisit() {
   var p = byId(S.tech.pid), st = steps(p), i = S.tech.step, s = st.all[i], lock = lockReason(p, i);
-  var h = '<div class="vhead">' + btn('Today\'s list', 'tlist', null, 'ghost') + '<div class="n">' + esc(name(p)) + '</div><div class="d">DOB ' + p.dob + '</div><div class="small muted">Acct ' + esc(p.acct || 'none') + (p.sex ? ' . ' + p.sex : '') + '</div><div class="sp"></div><div class="right"><div class="b">' + esc(TESTS[p.test].long) + '</div><div class="small muted">' + fmt(p.time) + ' . ' + esc(STAFF.tech) + '</div></div></div><div class="vbody"><div class="rail">';
+  var h = '<div class="vhead">' + btn('List', 'tlist', null, 'ghost') + '<div class="n">' + esc(name(p)) + '</div><div class="d">DOB ' + p.dob + '</div><div class="small muted">Acct ' + esc(p.acct || 'none') + (p.sex ? ' . ' + p.sex : '') + '</div><div class="sp"></div><div class="right"><div class="b">' + esc(TESTS[p.test].long) + '</div><div class="small muted">' + (p.day === TODAY ? '' : dayShort(p.day) + ', ') + fmt(p.time) + ' . ' + esc(STAFF.tech) + '</div></div></div><div class="vbody"><div class="rail">';
   st.all.forEach(function (x, k) {
     var inf = stepInfo(p, x), ok, sub;
     if (k === 4) { ok = p.stage === 'done'; sub = ok ? 'Signed' : 'Not signed'; }
@@ -669,8 +731,8 @@ function pkgPage(p, st) {
   add('Flagged answers', fg.length ? fg.join('; ') : 'None');
   add('Consent', p.si.consent ? 'Signed ' + p.si.consent.at : 'Not signed');
   if (p.abn) add('ABN', abnText(p));
-  var ft = esc(name(p).toUpperCase()) + ' . DOB ' + p.dob + ' . ACCT ' + esc(p.acct || 'NONE') + ' . ' + TESTS[p.test].name + ' . ' + DOS;
-  return '<div class="pkg"><div class="big">' + esc(name(p).toUpperCase()) + '</div><div class="big">DOB ' + p.dob + ' &nbsp; ACCT ' + esc(p.acct || 'NONE') + '</div><div class="b" style="margin:4px 0 8px">' + esc(TESTS[p.test].long) + ' . ' + DOS + '</div><div class="small b" style="border-top:1px solid #D9DFE7;padding-top:6px">Tech summary</div><table class="t" style="font-size:13px">' + rows.join('') + '</table>' +
+  var ft = esc(name(p).toUpperCase()) + ' . DOB ' + p.dob + ' . ACCT ' + esc(p.acct || 'NONE') + ' . ' + TESTS[p.test].name + ' . ' + dayNum(p.day);
+  return '<div class="pkg"><div class="big">' + esc(name(p).toUpperCase()) + '</div><div class="big">DOB ' + p.dob + ' &nbsp; ACCT ' + esc(p.acct || 'NONE') + '</div><div class="b" style="margin:4px 0 8px">' + esc(TESTS[p.test].long) + ' . ' + dayNum(p.day) + '</div><div class="small b" style="border-top:1px solid #D9DFE7;padding-top:6px">Tech summary</div><table class="t" style="font-size:13px">' + rows.join('') + '</table>' +
     '<div class="small" style="margin-top:8px">Tech: ' + (p.sig.tech ? esc(p.sig.tech.by) + ', ' + p.sig.tech.at : 'not signed') + (p.test === 'CAC' ? '' : '<br>Supervising: ' + (p.sig.sup ? esc(p.sig.sup.by) + ', ' + p.sig.sup.at : 'not signed')) + '</div><div class="small muted">Next pages: full worksheet, consent with signature' + (p.abn ? ', ABN' : '') + ', signature record.</div><div class="ft"><span>' + ft + '</span><span>page 1 of ' + (p.abn ? 5 : 4) + '</span></div></div>';
 }
 
@@ -698,7 +760,7 @@ function viewSignin() {
   var si = S.si, h;
   if (si.scr === 'pin') return '<div class="pt">' + pinPad('Staff PIN', 'Sign-in iPad. A staff member starts each patient.') + '</div>';
   if (si.scr === 'list') {
-    var rows = S.P.filter(function (p) { return p.stage === 'in'; });
+    var rows = S.P.filter(function (p) { return p.stage === 'in' && p.day === TODAY; });
     h = '<div class="pt scroll"><div class="staffpanel"><div class="pagehead"><div><h1>Checked in today</h1><div class="small muted">Tap the patient you are handing this iPad to.</div></div><div class="sp"></div>' + btn('Lock', 'siLock', null, 'ghost sm') + '</div><div class="plist">';
     rows.forEach(function (p) { h += '<button data-act="siPick" data-id="' + p.id + '"><span style="flex:1"><span class="b" style="font-size:17px;display:block">' + esc(name(p)) + '</span><span class="small muted">DOB ' + p.dob + ' . ' + TESTS[p.test].name + ' at ' + fmt(p.time) + '</span></span>' + (p.abn ? '<span class="chip purple">ABN</span>' : '') + siChip(p) + '</button>'; });
     if (!rows.length) h += '<div class="info">Nobody is checked in and waiting. Check a patient in on the Desk PC.</div>';
@@ -750,7 +812,7 @@ function deskList() {
   else if (sc.state === 'reading') h += '<div class="drop"><span class="spin"></span><span class="b">' + (sc.src === 'photo' ? 'Reading the photo of the schedule screen (pretend photo in this demo)' : 'Reading AHVM-imaging-schedule-sample.pdf, 2 pages') + '</span></div>';
   else {
     var nw = sc.rows.filter(function (r) { return r.st === 'new'; }), ok = sc.rows.filter(function (r) { return r.st === 'ok'; }).length, dup = sc.rows.filter(function (r) { return r.st === 'dup'; }).length;
-    h += '<div class="okbox" style="margin-bottom:8px"><span class="b">' + sc.rows.length + ' rows read.</span> ' + dup + ' are already on today\'s list and were not added twice. ' + (nw.length ? nw.length + ' new rows wait for a person to confirm.' : 'All new rows are confirmed (' + ok + ').') + '</div><div class="card"><table class="t"><tr><th>Time</th><th>Patient</th><th>Date of birth</th><th>Acct</th><th>Test</th><th></th></tr>';
+    h += '<div class="okbox" style="margin-bottom:8px"><span class="b">' + sc.rows.length + ' rows read.</span> ' + dup + ' are already on the list and were not added twice. ' + (nw.length ? nw.length + ' new rows wait for a person to confirm.' : 'All new rows are confirmed (' + ok + ').') + '</div><div class="card"><table class="t"><tr><th>Time</th><th>Patient</th><th>Date of birth</th><th>Acct</th><th>Test</th><th></th></tr>';
     sc.rows.forEach(function (r, i) {
       var act = r.st === 'dup' ? '<span class="chip">Already on the list</span>' : r.st === 'ok' ? '<span class="chip green">Confirmed</span>' : btn('Confirm', 'schedOk', { i: i }, 'sm pri', !!r.flag && !r.dobPick);
       var dob = r.flag && r.st === 'new' ? '<span class="chip red">Check date of birth</span><div class="small" style="margin:4px 0">The last digit was hard to read. Pick the right one:</div>' + r.dobOpts.map(function (d) { return btn(d, 'schedDob', { i: i, v: d }, 'sm ' + (r.dobPick === d ? 'on' : '')); }).join(' ') : esc(r.dob);
@@ -758,11 +820,15 @@ function deskList() {
     });
     h += '</table></div><div class="small muted" style="margin-top:8px">' + (sc.src === 'photo' ? 'The photo is kept in the app, never the camera roll, and deleted once the rows are confirmed. ' : '') + 'A second upload or photo the same day adds new rows, flags changes and never makes a duplicate.</div>';
   }
-  h += '</div><div class="col scroll" data-sc="dl2"><h2>2. Add a patient</h2><div class="small muted" style="margin:2px 0 8px">For a late add-on, or when there is no schedule to read.</div><div class="card pad16"><div class="small b">Name (last, first)</div><input class="inp" data-inp="add.name" value="' + esc(a.name) + '" placeholder="Standin, Moe" autocomplete="off"><div style="display:flex;gap:8px;margin-top:8px"><div style="flex:1"><div class="small b">Date of birth</div><input class="inp" data-inp="add.dob" value="' + esc(a.dob) + '" placeholder="MM/DD/YYYY" autocomplete="off"></div><div style="flex:1"><div class="small b">Account number</div><input class="inp" data-inp="add.acct" value="' + esc(a.acct) + '" placeholder="Copy from eCW" autocomplete="off"></div><div style="flex:1"><div class="small b">Time</div><input class="inp" data-inp="add.time" value="' + esc(a.time) + '" placeholder="3:30 PM" autocomplete="off"></div></div><div class="small b" style="margin-top:8px">Test</div><div class="opts">' + Object.keys(TESTS).map(function (k) { return btn(TESTS[k].name, 'addTest', { v: k }, a.test === k ? 'on' : ''); }).join('') + '</div>' + (a.err ? '<div class="red b small" style="margin-top:8px">' + esc(a.err) + '</div>' : '') + '<div style="margin-top:12px">' + btn('Add to today\'s list', 'addPt', null, 'pri') + '</div></div><h2 style="margin-top:16px">Today\'s list</h2><div class="small muted" style="margin:2px 0 8px">' + S.P.length + ' patients. The tech iPads show the same list.</div><div class="card"><table class="t">' + S.P.map(function (p) { return '<tr><td>' + fmt(p.time) + '</td><td class="b">' + esc(name(p)) + '</td><td>' + TESTS[p.test].name + '</td><td class="right">' + (p.stage === 'sched' ? '<span class="chip">Scheduled</span>' : p.stage === 'in' ? '<span class="chip blue">Checked in</span>' : '<span class="chip green">Signed off</span>') + '</td></tr>'; }).join('') + '</table></div></div></div>';
+  h += '</div><div class="col scroll" data-sc="dl2"><h2>2. Add a patient</h2><div class="small muted" style="margin:2px 0 8px">For a late add-on, or a patient on a later day.</div><div class="card pad16"><div class="small b">Name (last, first)</div><input class="inp" data-inp="add.name" value="' + esc(a.name) + '" placeholder="Standin, Moe" autocomplete="off"><div style="display:flex;gap:8px;margin-top:8px"><div style="flex:1"><div class="small b">Date of birth</div><input class="inp" data-inp="add.dob" value="' + esc(a.dob) + '" placeholder="MM/DD/YYYY" autocomplete="off"></div><div style="flex:1"><div class="small b">Account number</div><input class="inp" data-inp="add.acct" value="' + esc(a.acct) + '" placeholder="Copy from eCW" autocomplete="off"></div></div><div style="display:flex;gap:8px;margin-top:8px"><div style="flex:1"><div class="small b">Day of the test</div><input class="inp" type="date" min="' + TODAY + '" data-inp="add.day" value="' + a.day + '"></div><div style="flex:1"><div class="small b">Time</div><input class="inp" data-inp="add.time" value="' + esc(a.time) + '" placeholder="3:30 PM" autocomplete="off"></div></div><div class="small b" style="margin-top:8px">Test</div><div class="opts">' + Object.keys(TESTS).map(function (k) { return btn(TESTS[k].name, 'addTest', { v: k }, a.test === k ? 'on' : ''); }).join('') + '</div>' + (a.err ? '<div class="red b small" style="margin-top:8px">' + esc(a.err) + '</div>' : '') + '<div style="margin-top:12px">' + btn('Add to the list', 'addPt', null, 'pri') + '</div></div><div id="addlist">' + addList() + '</div></div></div>';
   return h;
 }
+function addList() {
+  var d = S.desk.add.day, rows = S.P.filter(function (p) { return p.day === d; });
+  return '<h2 style="margin:16px 0 8px">' + dayLong(d) + '</h2>' + (rows.length ? '<div class="card"><table class="t">' + rows.map(function (p) { return '<tr><td>' + fmt(p.time) + '</td><td class="b">' + esc(name(p)) + '</td><td>' + TESTS[p.test].name + '</td><td class="right">' + (p.stage === 'sched' ? '<span class="chip">Scheduled</span>' : p.stage === 'in' ? '<span class="chip blue">Checked in</span>' : '<span class="chip green">Signed off</span>') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="info">No patients on this day yet.</div>');
+}
 function deskCheckin() {
-  var ci = S.desk.ci, rows = S.P.filter(function (p) { return p.stage !== 'done'; });
+  var ci = S.desk.ci, rows = S.P.filter(function (p) { return p.stage !== 'done' && p.day === TODAY; });
   var h = '<div class="cols"><div class="col scroll" data-sc="ci1" style="flex:.8"><h2>Arrivals</h2><div class="small muted" style="margin:2px 0 8px">Tap a patient to check them in or to fix their check-in.</div><div class="plist">';
   rows.forEach(function (p) { h += '<button data-act="ciPick" data-id="' + p.id + '" style="' + (ci && ci.pid === p.id ? 'border-color:#1466C8;box-shadow:0 0 0 2px #1466C8' : '') + '"><span style="flex:1"><span class="b" style="display:block">' + esc(name(p)) + '</span><span class="small muted">' + fmt(p.time) + ' . ' + TESTS[p.test].name + ' . DOB ' + p.dob + '</span></span>' + (p.stage === 'sched' ? '<span class="chip">Scheduled</span>' : '<span class="chip blue">Checked in</span>') + (p.stage === 'in' && authText(p) === 'Missing' ? '<span class="chip red">No auth</span>' : '') + '</button>'; });
   h += '</div></div><div class="col scroll" data-sc="ci2" style="flex:1.4">';
@@ -783,7 +849,7 @@ function deskCheckin() {
 function viewModal() {
   var m = S.modal; if (!m) return '';
   var h = '<div id="modal"><div class="mbox">';
-  if (m.type === 'welcome') h += '<div class="mh">NovaScribe Imaging: demo for AHVM</div><div class="mb"><p style="margin-top:0">One app for the imaging day, with no connection to eCW. Every patient here is made up. Nothing you tap is saved or sent, and Reset demo puts everything back.</p><div class="b">Things to try</div><ol class="steps"><li><span class="b">Tech iPad:</span> open Example, Ray (CCTA). Read his flagged answers, then walk the five steps. Step 3 has a hard stop until an eGFR is entered. Sign off and see the package.</li><li><span class="b">Sign-in iPad:</span> enter any PIN, pick Mockley, Eve or Placeholder, Dot (she has an ABN), hand the iPad over and answer as the patient.</li><li><span class="b">Desk PC:</span> load the sample schedule (the same builder opens on the Tech iPad from Build today\'s list, with Take photo) and check in Fakename, Gus.</li><li><span class="b">Billing:</span> has its own page, the <a href="../billing/">billing dashboard demo</a>. There a study moves from Waiting on report to Ready to bill when billing does the report check from the signed report in eCW.</li></ol><p class="small muted" style="margin-bottom:0">Best on an iPad held sideways. It also works with a mouse.</p></div><div class="mf">' + btn('Start', 'mclose', null, 'pri') + '</div>';
+  if (m.type === 'welcome') h += '<div class="mh">NovaScribe Imaging: demo for AHVM</div><div class="mb"><p style="margin-top:0">One app for the imaging day, with no connection to eCW. Every patient here is made up. Nothing you tap is saved or sent, and Reset demo puts everything back.</p><div class="b">Things to try</div><ol class="steps"><li><span class="b">Tech iPad:</span> open Example, Ray (CCTA). Read his flagged answers, then walk the five steps. Step 3 has a hard stop until an eGFR is entered. Sign off and see the package. Back on the list, click his Read status and pick Ready.</li><li><span class="b">Reader:</span> sign in as the reader. It is the same list, from any computer. See how many studies of each test are ready, then mark one Read.</li><li><span class="b">Sign-in iPad:</span> enter any PIN, pick Mockley, Eve or Placeholder, Dot (she has an ABN), hand the iPad over and answer as the patient.</li><li><span class="b">Desk PC:</span> load the sample schedule, add a PET stress test for Mon, Dec 21 at 3:30 PM, and check in Fakename, Gus.</li><li><span class="b">Billing:</span> has its own page, the <a href="../billing/">billing dashboard demo</a>. There a study moves from Waiting on report to Ready to bill when billing does the report check from the signed report in eCW.</li></ol><p class="small muted" style="margin-bottom:0">Best on an iPad held sideways. It also works with a mouse.</p></div><div class="mf">' + btn('Start', 'mclose', null, 'pri') + '</div>';
   if (m.type === 'pad') {
     var p = byId(m.pid), ok = inkOk() && (m.ctx !== 'abn' || S.abnChoice);
     var ttl = m.ctx === 'sup' ? 'Supervising provider signature' : m.ctx === 'abn' ? 'ABN: the patient chooses and signs' : 'Consent: the patient signs';
@@ -794,17 +860,17 @@ function viewModal() {
 
 function view() {
   var m = S.mode;
-  return (m === 'signin' ? viewSignin() : m === 'tech' ? (S.tech.scr === 'visit' ? viewVisit() : S.tech.scr === 'build' ? viewTechBuild() : viewTechList()) : viewDesk()) + viewModal() + (S.toast ? '<div id="toast"><span>' + esc(S.toast.msg) + '</span>' + (S.toast.undo ? '<button data-act="undo">Undo</button>' : '') + '</div>' : '');
+  return (m === 'signin' ? viewSignin() : m === 'tech' ? (S.tech.scr === 'visit' ? viewVisit() : S.tech.scr === 'build' ? viewTechBuild() : viewList()) : m === 'reader' ? viewReader() : viewDesk()) + viewModal() + (S.toast ? '<div id="toast"><span>' + esc(S.toast.msg) + '</span>' + (S.toast.undo ? '<button data-act="undo">Undo</button>' : '') + '</div>' : '');
 }
 var lastKey = '', toastT = null;
 function render() {
-  var app = $('app'), sc = {}, key = S.mode + '|' + S.si.scr + '|' + (S.si.pt ? S.si.pt.i : '') + '|' + S.tech.scr + '|' + S.tech.pid + '|' + S.tech.step + '|' + S.desk.tab;
+  var app = $('app'), sc = {}, key = S.mode + '|' + S.si.scr + '|' + (S.si.pt ? S.si.pt.i : '') + '|' + S.tech.scr + '|' + S.tech.pid + '|' + S.tech.step + '|' + S.desk.tab + '|' + S.rd.scr + '|' + lv().day + '|' + lv().ready + '|' + lv().filter;
   if (app.querySelectorAll) [].forEach.call(app.querySelectorAll('[data-sc]'), function (e) { sc[e.getAttribute('data-sc')] = e.scrollTop; });
   app.innerHTML = view();
   if (key === lastKey && app.querySelectorAll) [].forEach.call(app.querySelectorAll('[data-sc]'), function (e) { var v = sc[e.getAttribute('data-sc')]; if (v) e.scrollTop = v; });
   lastKey = key;
   var mb = $('modes');
-  if (mb) mb.innerHTML = [['signin', 'Sign-in iPad'], ['tech', 'Tech iPad'], ['desk', 'Desk PC']].map(function (x) { return '<button data-act="mode" data-v="' + x[0] + '" class="' + (S.mode === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('');
+  if (mb) mb.innerHTML = [['signin', 'Sign-in iPad'], ['tech', 'Tech iPad'], ['desk', 'Desk PC'], ['reader', 'Reader']].map(function (x) { return '<button data-act="mode" data-v="' + x[0] + '" class="' + (S.mode === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('');
   mountPad();
 }
 function toast(msg, undo) {
@@ -859,10 +925,21 @@ var ACT = {
     say(done);
   },
   /* tech */
-  tfilter: function (d) { S.tech.filter = d.v; },
-  open: function (d) { var p = byId(d.id); S.tech.pid = d.id; S.tech.scr = 'visit'; S.tech.step = p.stage === 'done' ? 4 : 0; },
+  tfilter: function (d) { var v = lv(); v.filter = d.v; v.ready = false; },
+  rready: function (d) { var v = lv(); if (v.ready && v.filter === d.v) { v.ready = false; v.filter = 'All'; } else { v.ready = true; v.filter = d.v; } },
+  dayGo: function (d) { var v = lv(); v.day = d.v; if (v.ready) { v.ready = false; v.filter = 'All'; } },
+  rmenu: function (d) { S.menu = S.menuWas === d.id ? null : d.id; },
+  rset: function (d) {
+    var p = byId(d.id), was = p.read; if (was.st === d.v) return;
+    p.read = { st: d.v, by: me(), at: dayNum(TODAY) + ' at ' + now() };
+    toast(name(p) + ': ' + RD[d.v] + '.', function () { p.read = was; render(); });
+  },
+  rdIn: function (d) { S.rd.user = d.v; S.rd.scr = 'list'; },
+  rdOut: function () { S.rd = { user: '', scr: 'login', pid: null, filter: 'All', day: TODAY, ready: false }; },
+  rdList: function () { S.rd.scr = 'list'; },
+  open: function (d) { var p = byId(d.id); if (S.mode === 'reader') { if (p.stage === 'done') { S.rd.pid = d.id; S.rd.scr = 'sum'; } return; } S.tech.pid = d.id; S.tech.scr = 'visit'; S.tech.step = p.stage === 'done' ? 4 : 0; },
   tlist: function () { S.tech.scr = 'list'; },
-  tbuild: function () { S.tech.scr = 'build'; },
+  tbuild: function () { S.tech.scr = 'build'; S.desk.add.day = S.tech.day < TODAY ? TODAY : S.tech.day; },
   step: function (d) { var i = Math.max(0, Math.min(4, Number(d.i))); S.tech.step = i; },
   set: function (d) {
     var p = curP(), f = steps(p).map[d.f]; if (!f || p.stage === 'done') return;
@@ -970,19 +1047,21 @@ var ACT = {
     var r = S.desk.sched.rows[Number(d.i)]; if (!r || r.st !== 'new' || (r.flag && !r.dobPick)) return;
     r.st = 'ok'; if (r.dobPick) r.dob = r.dobPick;
     S.P.push(mkP({ id: 'n' + (S.n++), time: r.time, last: r.last, first: r.first, sex: r.sex, dob: r.dob, acct: r.acct, test: r.test, payer: '', ord: '', dx: '' }));
-    S.P.sort(function (a, b) { return a.time - b.time; });
-    toast(r.last + ', ' + r.first + ' added to today\'s list.');
+    sortP(S.P);
+    toast(r.last + ', ' + r.first + ' added to the list.');
   },
   addTest: function (d) { S.desk.add.test = d.v; },
   addPt: function () {
     var a = S.desk.add, nm = a.name.split(','), last = (nm[0] || '').trim(), first = (nm[1] || '').trim();
     if (!last || !first) { a.err = 'Type the name as last, first.'; return; }
     if (!/^\d{2}\/\d{2}\/\d{4}$/.test(a.dob.trim())) { a.err = 'Type the date of birth as MM/DD/YYYY.'; return; }
-    var t = toMin(a.time.trim().toUpperCase().replace(/\s*(AM|PM)$/, ' $1')) || 960;
-    S.P.push(mkP({ id: 'n' + (S.n++), time: t, last: last, first: first, sex: '', dob: a.dob.trim(), acct: a.acct.trim(), test: a.test, payer: '', ord: '', dx: '' }));
-    S.P.sort(function (x, y) { return x.time - y.time; });
-    S.desk.add = { name: '', dob: '', acct: '', time: '', test: a.test, err: '' };
-    toast(last + ', ' + first + ' added to today\'s list.');
+    if (!a.day || a.day < TODAY) { a.err = 'Pick today or a later day.'; return; }
+    if (!/^\d{1,2}:\d{2}\s*(AM|PM)$/i.test(a.time.trim())) { a.err = 'Type the time, for example 3:30 PM.'; return; }
+    var t = toMin(a.time.trim().toUpperCase().replace(/\s*(AM|PM)$/, ' $1'));
+    S.P.push(mkP({ id: 'n' + (S.n++), day: a.day, time: t, last: last, first: first, sex: '', dob: a.dob.trim(), acct: a.acct.trim(), test: a.test, payer: '', ord: '', dx: '' }));
+    sortP(S.P);
+    S.desk.add = { name: '', dob: '', acct: '', day: a.day, time: '', test: a.test, err: '' }; S.tech.day = a.day; S.tech.ready = false; S.tech.filter = 'All';
+    toast(last + ', ' + first + ' added to ' + dayShort(a.day) + '.');
   },
   ciPick: function (d) { var p = byId(d.id); S.desk.ci = { pid: p.id, ident: p.stage !== 'sched', payer: p.payer, auth: p.auth, abn: p.abn, ord: p.ord, dx: p.dx, err: '' }; },
   ciSet: function (d) {
@@ -1003,6 +1082,7 @@ var ACT = {
 function doAct(a, d) {
   lastTouch = Date.now();
   var fn = ACT[a]; if (!fn) return;
+  S.menuWas = S.menu; S.menu = null;
   if (fn(d || {}) !== false) render();
 }
 function setInput(k, v, at) {
@@ -1028,18 +1108,26 @@ function setInput(k, v, at) {
       [].forEach.call(els, function (n) { if (n.getAttribute('data-inp') === k) { n.focus(); try { n.setSelectionRange(v.length, v.length); } catch (e) { } } });
     }
   }
+  else if (k === 'vday' || k === 'add.day') {
+    if (!/^20\d\d-\d\d-\d\d$/.test(v)) return;
+    if (k === 'vday') ACT.dayGo({ v: v }); else S.desk.add.day = v;
+    if (k === 'vday') render(); else { var al = $('addlist'); if (al) al.innerHTML = addList(); }
+  }
   else if (k.indexOf('add.') === 0) S.desk.add[k.slice(4)] = v;
   else if (k === 'ci.auth' && S.desk.ci) S.desk.ci.auth = v;
 }
 var lastTouch = Date.now();
 function boot() {
   S = fresh();
+  if (typeof location !== 'undefined' && location.hash === '#reader') { S.mode = 'reader'; S.modal = null; }
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if (S.menu && (!el || el.disabled)) { S.menu = null; render(); return; }
     if (!el || el.disabled) return;
     var d = {}, k; for (k in el.dataset) d[k] = el.dataset[k];
     doAct(d.act, d);
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.menu) { S.menu = null; render(); } });
   document.addEventListener('input', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-inp'); if (k) setInput(k, e.target.value, e.target.selectionStart); });
   setInterval(function () {
     var pt = S.si.pt; if (S.mode !== 'signin' || S.si.scr !== 'pt' || !pt || pt.idle || pt.handback || pt.exit) return;
