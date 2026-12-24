@@ -628,7 +628,7 @@ function viewList() {
   var v = lv(), rdr = S.mode === 'reader', fl = v.filter;
   var dayP = S.P.filter(function (p) { return p.day === v.day; }), done = dayP.filter(function (p) { return p.stage === 'done'; }).length;
   var rows = dayP.filter(function (p) { return fl === 'All' || p.test === fl; });
-  if (fl !== 'All' && v.day === TODAY) rows = readyP(fl).filter(function (p) { return p.day < TODAY; }).concat(rows);
+  if (fl !== 'All' && v.day === TODAY) rows = S.P.filter(function (p) { return p.test === fl && p.day < TODAY && (p.read.st === 'ready' || (p.read.st === 'read' && p.read.at.indexOf(dayNum(TODAY)) === 0)); }).concat(rows);
   var h = '<div class="page"><div class="pagehead" style="align-items:center"><div><h1>' + dayLong(v.day) + '</h1><div class="small muted">Signed in: ' + esc(me()) + '</div></div><div class="sp"></div><div class="daynav">' +
     (v.day !== TODAY ? btn('Today', 'dayGo', { v: TODAY }, 'sm') : '') + '<button class="btn sm" data-act="dayGo" data-v="' + dayAdd(v.day, -1) + '" aria-label="Day before">&#8249;</button><input type="date" data-inp="vday" value="' + v.day + '" aria-label="Pick a day"><button class="btn sm" data-act="dayGo" data-v="' + dayAdd(v.day, 1) + '" aria-label="Day after">&#8250;</button></div>' +
     (rdr ? btn('Sign out', 'rdOut', null, 'ghost sm') : btn('Build the list', 'tbuild', null, 'ghost sm')) + '</div>';
